@@ -1,0 +1,7 @@
+notes/
+venv/
+.venv-eval/
+__pycache__/
+*.gguf
+*.safetensors
+*.bin
