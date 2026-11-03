@@ -5,3 +5,8 @@ __pycache__/
 *.gguf
 *.safetensors
 *.bin
+eval/gorilla/
+models/
+eval/bfcl_runs/.env
+eval/bfcl_runs/.file_locks/
+llama.cpp
