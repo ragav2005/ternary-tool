@@ -10,3 +10,11 @@ models/
 eval/bfcl_runs/.env
 eval/bfcl_runs/.file_locks/
 llama.cpp
+export/tiny-qwen3-ternary-hf/
+export/*.gguf
+export/*.pt
+export/*.bin
+export/ids.txt
+export/dump_logits
+export/sample_tool.gbnf
+export/sample_tq2_out.txt
