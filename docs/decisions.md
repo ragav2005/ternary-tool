@@ -11,3 +11,9 @@
 ## Phase 2 Week 4: `BitLinear` & `SubLN` Notes
 - **Activation scale granularity:** Training uses per-token 8-bit `absmax` scaling while `llama.cpp` `TQ2_0` kernels quantize activations per 256-value block. Keeping per-token for now; if Phase 5 parity degrades noticeably, switch `absmax_quantize_activations` to 256-element blocks.
 - **BF16 autocast rounding:** Under BF16 autocast, quantized activations are cast to BF16 (~0.4% relative rounding error), which is acceptable for QAT while shadow weights remain in FP32.
+
+## Phase 2 Week 5: Gate Pass & Parity Baseline
+- **Gate status:** Passed. PyTorch FP32, `llama.cpp` `F16` GGUF, and `llama.cpp` `TQ2_0` (`+ Q6_K` embeddings) all achieved **98/100** exact greedy sequence matches with identical failures (`best_avg_loss=0.002481` at step 290, `min_loss=0.000123`, final `ternary_flip_rate=1.58e-05`), confirming zero drift across `HF -> F16 -> TQ2_0` export and `SubLN` inference.
+- **Root cause of 2 misses:** Confirmed zero duplicate prompts (`[]`); the 2 misses are thin logit margins from the 300-step overfit budget, identical across FP32, F16, and TQ2_0.
+- **Schedule carried into Phase 4:** Gradient clipping (`max_norm=1.0` after `scaler.unscale_`), cosine LR decay all the way to `0.0`, and exporting the lowest trailing-loss checkpoint rather than the final step.
+- **Tesla T4 hardware baseline (for Phase 4 GPU budgeting):** `752.1 tokens/sec` at `11.87 GB` peak VRAM (`FP16 + GradScaler`, `seq_len=384`, `batch_tokens_per_step=8`), projecting `11.08 hrs` per 30M-token distillation run (`184.66 hrs` per 0.5B-token warm-up) on a T4.
