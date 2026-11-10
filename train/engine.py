@@ -54,7 +54,7 @@ def _lr_multiplier(step: int, total_steps: int, warmup_steps: int) -> float:
     if step < warmup_steps:
         return float(step + 1) / float(max(1, warmup_steps))
     progress = float(step - warmup_steps) / float(max(1, total_steps - warmup_steps))
-    return max(0.1, 0.5 * (1.0 + math.cos(math.pi * min(1.0, progress))))
+    return 0.5 * (1.0 + math.cos(math.pi * min(1.0, progress)))
 
 
 def _init_wandb(cfg: TrainConfig):
@@ -157,6 +157,11 @@ def train_overfit(
     history: list[dict[str, Any]] = []
     timed_tokens, timed_seconds, timing_skip = 0, 0.0, min(5, cfg.max_steps - 1)
     tok_per_sec = 0.0
+    loss_window = max(1, math.ceil(len(loader) / max(1, cfg.grad_accum_steps)))
+    recent_losses: list[float] = []
+    best_avg_loss = float("inf")
+    best_step = 0
+    best_state_path = out_dir / "best_state.pt"
 
     for step in range(1, cfg.max_steps + 1):
         if device.type == "cuda":
@@ -228,6 +233,18 @@ def train_overfit(
             else 0.0
         )
 
+        recent_losses.append(step_loss)
+        if len(recent_losses) > loss_window:
+            recent_losses.pop(0)
+        avg_loss = sum(recent_losses) / len(recent_losses)
+        if (step >= loss_window or step == cfg.max_steps) and (
+            step % cfg.log_every == 0 or step == cfg.max_steps
+        ):
+            if avg_loss < best_avg_loss:
+                best_avg_loss = avg_loss
+                best_step = step
+                torch.save(model.state_dict(), best_state_path)
+
         record = {
             "step": step,
             "loss": round(step_loss, 6),
@@ -258,6 +275,10 @@ def train_overfit(
     model.save_pretrained(final_ckpt, safe_serialization=True)
     tokenizer.save_pretrained(final_ckpt)
 
+    if best_state_path.exists():
+        model.load_state_dict(torch.load(best_state_path, map_location=device, weights_only=True))
+        best_state_path.unlink()
+
     export_path = export_ternary_checkpoint(model, cfg.export_dir, dtype=torch.float16)
     tokenizer.save_pretrained(export_path)
 
@@ -275,6 +296,8 @@ def train_overfit(
         "batch_tokens_per_step": cfg.batch_size * cfg.grad_accum_steps,
         "final_loss": history[-1]["loss"],
         "min_loss": min(r["loss"] for r in history),
+        "best_avg_loss": round(best_avg_loss, 6),
+        "best_step": best_step,
         "tokens_per_sec": round(tok_per_sec, 1),
         "peak_vram_gb": round(peak_vram_gb, 2),
         "phase4_target_tokens": cfg.phase4_target_tokens,
