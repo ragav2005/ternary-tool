@@ -26,3 +26,12 @@
   - Intra-train exact rendered-prompt duplicates removed: `16` (`0` render errors).
   - Length filtering (no truncation): `p50=439`, `p90=840`, `p95=986`, `p99=1245`, `max=2493` → dropped `125` rows above `max_seq_len=1245`.
 - **Supervision structure:** `7,593` tool-call rows (`29.5%` average assistant tokens weighted `2.0` on function names and argument values via rendered-JSON character offsets) and `2,407` no-tool/refusal rows (`242` unique refusal responses).
+
+## Phase 3 Week 6: Training Dataset & BFCL Dedupe (`week6_v1`)
+- **Sources & sampling (`seed=42`, `Qwen/Qwen3-0.6B` fast tokenizer):** `6,000` `Salesforce/xlam-function-calling-60k` (`3,150` parallel) + `2,000` `MadeAgents/xlam-irrelevance-7.5k` + `2,000` `NousResearch/hermes-function-calling-v1` (`func_calling_singleturn` + `glaive_func_calling`, `311` parallel) = **10,000** rows (`5,076,973` total tokens, `450,277` supervised assistant tokens).
+- **Filtering & dedupe counts removed:**
+  - Conversion & strict schema validation skipped: `43` xLAM-60k, `701` xLAM-irrelevance, `1,941` Hermes (upstream malformed/no-tool/schema-violating rows).
+  - BFCL overlap (`5,251` items checked): `3` exact normalized query matches, `22` general near-duplicates (TF-IDF cosine >= 0.90), `25` shared-function near-duplicates (>= 0.75). Automated `data.verify_no_bfcl` gate passed with `0` remaining overlaps.
+  - Intra-train exact and normalized `(query + sorted tool names)` duplicates removed: `450` (`0` render errors).
+  - Length filtering (dropped, no truncation): `p50=456`, `p90=862`, `p95=1013`, `p99=1284`, `max=2493` -> dropped `144` rows above `max_seq_len=1284`.
+- **Integrity audit (`data.audit_dataset`):** `PASS` — zero BPE boundary splits, zero undeclared tools or arg keys, zero missing required arguments, zero non-standard JSON Schema types, zero span-weight defects, and zero intra-train prompt collisions.

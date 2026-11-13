@@ -3,7 +3,7 @@ import ast
 import json
 import re
 from typing import Any
-from data.schema import ToolExample, normalize_tool
+from data.schema import ToolExample, normalize_tool, validate_tool_call_schema
 
 REFUSAL_TEMPLATES = (
     "None of the available tools can fulfill this request.",
@@ -58,13 +58,15 @@ def convert_xlam_60k(raw: dict[str, Any], idx: int) -> ToolExample:
     calls = _parse_tool_calls(raw["answers"])
     if not query or not tools or not calls:
         raise ValueError(f"Incomplete xLAM-60k record at idx={idx}")
-    return ToolExample(
+    ex = ToolExample(
         id=f"xlam60k_{raw.get('id', idx)}",
         source="xlam_60k",
         query=query,
         tools=tools,
         tool_calls=calls,
     )
+    validate_tool_call_schema(ex)
+    return ex
 
 
 def convert_xlam_irrelevance(raw: dict[str, Any], idx: int) -> ToolExample:
@@ -78,7 +80,7 @@ def convert_xlam_irrelevance(raw: dict[str, Any], idx: int) -> ToolExample:
         refusal = REFUSAL_TEMPLATES[idx % len(REFUSAL_TEMPLATES)]
     if not query or not tools:
         raise ValueError(f"Incomplete xLAM-irrelevance record at idx={idx}")
-    return ToolExample(
+    ex = ToolExample(
         id=f"xlamirrel_{raw.get('id', idx)}",
         source="xlam_irrelevance",
         query=query,
@@ -86,6 +88,8 @@ def convert_xlam_irrelevance(raw: dict[str, Any], idx: int) -> ToolExample:
         tool_calls=[],
         refusal_text=refusal,
     )
+    validate_tool_call_schema(ex)
+    return ex
 
 
 def _extract_hermes_tools(raw: dict[str, Any], system_msg: str) -> list[dict[str, Any]]:
@@ -122,22 +126,15 @@ def convert_hermes(raw: dict[str, Any], idx: int) -> ToolExample:
 
     tools = _extract_hermes_tools(raw, system_msg)
     call_matches = _TOOL_CALL_RE.findall(gpt_msg)
-    if call_matches:
-        calls = _parse_tool_calls([_parse_structured(block) for block in call_matches])
-        return ToolExample(
-            id=f"hermes_{raw.get('id', idx)}",
-            source="hermes",
-            query=user_msg,
-            tools=tools,
-            tool_calls=calls,
-        )
-    if "<tool_call>" in gpt_msg:
-        raise ValueError(f"Malformed <tool_call> block in Hermes at idx={idx}")
-    return ToolExample(
+    if not call_matches:
+        raise ValueError(f"No <tool_call> block in Hermes row at idx={idx}")
+    calls = _parse_tool_calls([_parse_structured(block) for block in call_matches])
+    ex = ToolExample(
         id=f"hermes_{raw.get('id', idx)}",
         source="hermes",
         query=user_msg,
         tools=tools,
-        tool_calls=[],
-        refusal_text=gpt_msg,
+        tool_calls=calls,
     )
+    validate_tool_call_schema(ex)
+    return ex

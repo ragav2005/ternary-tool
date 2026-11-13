@@ -21,7 +21,7 @@ def _sample_converted(
     converter,
     target_n: int,
     rng: random.Random,
-    oversample_factor: float = 1.25,
+    oversample_factor: float = 1.5,
 ) -> tuple[list[ToolExample], int]:
     """Shuffle indices with fixed seed and convert up to target_n * oversample_factor valid rows."""
     indices = list(range(len(ds)))

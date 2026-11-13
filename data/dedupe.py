@@ -153,15 +153,18 @@ def dedupe_against_bfcl(
 def dedupe_within_train(
     rendered_records: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], int]:
-    """Drop duplicate rendered prompts (prevents conflicting labels for identical prompts)."""
-    seen: set[str] = set()
+    """Drop exact and normalized (query + sorted tool names) prompt collisions."""
+    seen_prompts: set[str] = set()
+    seen_norm: set[tuple[str, tuple[str, ...]]] = set()
     kept: list[dict[str, Any]] = []
     removed = 0
     for rec in rendered_records:
-        key = rec["prompt_text"]
-        if key in seen:
+        p_key = rec["prompt_text"]
+        n_key = (normalize_query(rec["query"]), tuple(sorted(extract_tool_names(rec["tools"]))))
+        if p_key in seen_prompts or n_key in seen_norm:
             removed += 1
             continue
-        seen.add(key)
+        seen_prompts.add(p_key)
+        seen_norm.add(n_key)
         kept.append(rec)
-    return kept, removedw
+    return kept, removed
