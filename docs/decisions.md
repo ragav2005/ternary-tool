@@ -17,3 +17,12 @@
 - **Root cause of 2 misses:** Confirmed zero duplicate prompts (`[]`); the 2 misses are thin logit margins from the 300-step overfit budget, identical across FP32, F16, and TQ2_0.
 - **Schedule carried into Phase 4:** Gradient clipping (`max_norm=1.0` after `scaler.unscale_`), cosine LR decay all the way to `0.0`, and exporting the lowest trailing-loss checkpoint rather than the final step.
 - **Tesla T4 hardware baseline (for Phase 4 GPU budgeting):** `752.1 tokens/sec` at `11.87 GB` peak VRAM (`FP16 + GradScaler`, `seq_len=384`, `batch_tokens_per_step=8`), projecting `11.08 hrs` per 30M-token distillation run (`184.66 hrs` per 0.5B-token warm-up) on a T4.
+
+## Phase 3 Week 6: Training Dataset & BFCL Dedupe (`week6_v1`)
+- **Sources & sampling (`seed=42`, `Qwen/Qwen3-0.6B` fast tokenizer):** `6,000` `Salesforce/xlam-function-calling-60k` + `2,000` `MadeAgents/xlam-irrelevance-7.5k` + `2,000` `NousResearch/hermes-function-calling-v1` (`func_calling_singleturn` + `glaive_func_calling`) = **10,000** rows (`4,969,529` total tokens, `435,847` supervised assistant tokens).
+- **Filtering & dedupe counts removed:**
+  - Conversion malformed rows skipped: `0` xLAM-60k, `600` xLAM-irrelevance (empty query/tools), `789` Hermes (upstream `ExpertQAExtractor` rows with `"name"` misplaced inside `"arguments"`).
+  - BFCL overlap (`5,251` items checked): `2` exact normalized query matches, `18` general near-duplicates (TF-IDF cosine $\ge 0.90$), `16` shared-function near-duplicates ($\ge 0.75$). Automated `data.verify_no_bfcl` gate passed with `0` remaining overlaps.
+  - Intra-train exact rendered-prompt duplicates removed: `16` (`0` render errors).
+  - Length filtering (no truncation): `p50=439`, `p90=840`, `p95=986`, `p99=1245`, `max=2493` → dropped `125` rows above `max_seq_len=1245`.
+- **Supervision structure:** `7,593` tool-call rows (`29.5%` average assistant tokens weighted `2.0` on function names and argument values via rendered-JSON character offsets) and `2,407` no-tool/refusal rows (`242` unique refusal responses).
