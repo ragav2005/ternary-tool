@@ -1,0 +1,173 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "add_rectangle",
+      "description": "Draw a rectangle on the whiteboard canvas.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "x": {"type": "number", "description": "Top-left X coordinate in pixels."},
+          "y": {"type": "number", "description": "Top-left Y coordinate in pixels."},
+          "width": {"type": "number", "description": "Width in pixels."},
+          "height": {"type": "number", "description": "Height in pixels."},
+          "fill_color": {"type": "string", "description": "Fill color name or hex code."},
+          "stroke_color": {"type": "string", "description": "Border color name or hex code."},
+          "label": {"type": "string", "description": "Optional text label centered inside the rectangle."}
+        },
+        "required": ["x", "y", "width", "height"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "add_circle",
+      "description": "Draw a circle on the whiteboard canvas.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "cx": {"type": "number", "description": "Center X coordinate in pixels."},
+          "cy": {"type": "number", "description": "Center Y coordinate in pixels."},
+          "radius": {"type": "number", "description": "Radius in pixels."},
+          "fill_color": {"type": "string", "description": "Fill color name or hex code."},
+          "label": {"type": "string", "description": "Optional text label inside the circle."}
+        },
+        "required": ["cx", "cy", "radius"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "add_sticky_note",
+      "description": "Place a colored sticky note with text on the whiteboard.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {"type": "string", "description": "Note text content."},
+          "x": {"type": "number", "description": "X coordinate in pixels."},
+          "y": {"type": "number", "description": "Y coordinate in pixels."},
+          "color": {"type": "string", "enum": ["yellow", "pink", "blue", "green", "orange"], "description": "Sticky note background color."}
+        },
+        "required": ["text", "x", "y"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "add_text",
+      "description": "Add free-floating plain text or a heading onto the canvas.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "content": {"type": "string", "description": "Text string to render."},
+          "x": {"type": "number", "description": "X coordinate in pixels."},
+          "y": {"type": "number", "description": "Y coordinate in pixels."},
+          "font_size": {"type": "integer", "description": "Font size in points."},
+          "bold": {"type": "boolean", "description": "Whether text is bold."}
+        },
+        "required": ["content", "x", "y"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "connect_elements",
+      "description": "Draw a line or arrow connecting two existing canvas elements by ID.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "from_id": {"type": "string", "description": "Source element ID."},
+          "to_id": {"type": "string", "description": "Target element ID."},
+          "arrow_style": {"type": "string", "enum": ["none", "single", "double"], "description": "Arrowhead style."},
+          "label": {"type": "string", "description": "Optional connector label."}
+        },
+        "required": ["from_id", "to_id"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "move_element",
+      "description": "Move an existing element to a new position on the canvas.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "element_id": {"type": "string", "description": "ID of the element to move."},
+          "x": {"type": "number", "description": "New X coordinate in pixels."},
+          "y": {"type": "number", "description": "New Y coordinate in pixels."}
+        },
+        "required": ["element_id", "x", "y"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "resize_element",
+      "description": "Resize an existing element by setting new width and height.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "element_id": {"type": "string", "description": "ID of the element to resize."},
+          "width": {"type": "number", "description": "New width in pixels."},
+          "height": {"type": "number", "description": "New height in pixels."}
+        },
+        "required": ["element_id", "width", "height"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "update_style",
+      "description": "Update fill color, stroke color, or opacity of an existing element.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "element_id": {"type": "string", "description": "ID of the element to restyle."},
+          "fill_color": {"type": "string", "description": "New fill color."},
+          "stroke_color": {"type": "string", "description": "New stroke color."},
+          "opacity": {"type": "number", "description": "Opacity between 0.0 and 1.0."}
+        },
+        "required": ["element_id"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "delete_elements",
+      "description": "Remove one or more elements from the whiteboard by their IDs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "element_ids": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "List of element IDs to delete."
+          }
+        },
+        "required": ["element_ids"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "clear_canvas",
+      "description": "Delete all elements and reset the whiteboard to an empty state.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "confirm": {"type": "boolean", "description": "Must be true to clear the entire board."}
+        },
+        "required": ["confirm"]
+      }
+    }
+  }
+]

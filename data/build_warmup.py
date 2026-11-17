@@ -1,10 +1,12 @@
-# data/build_warmup.py
 from __future__ import annotations
 import argparse
 import gc
 import hashlib
 import json
+import os
 import random
+import sys
+import time
 from pathlib import Path
 from typing import Callable, Iterator
 
@@ -30,15 +32,14 @@ def _iter_code(seed: int) -> Iterator[str]:
     langs = ["python", "javascript", "typescript", "go", "rust"]
     factories: list[tuple[str, Callable[[], Iterator]]] = []
     for i, lang in enumerate(langs):
-        def _make(l=lang, s=seed + i):
-            return iter(
-                load_dataset(
-                    "bigcode/the-stack-smol-xl",
-                    data_dir=f"data/{l}",
-                    split="train",
-                    streaming=True,
-                ).shuffle(seed=s, buffer_size=64)
-            )
+        def _make(l=lang, s=seed + i) -> Iterator:
+            ds = load_dataset(
+                "bigcode/the-stack-smol-xl",
+                data_dir=f"data/{l}",
+                split="train",
+                streaming=True,
+            ).shuffle(seed=s, buffer_size=64)
+            return iter(ds)
         factories.append((lang, _make))
 
     active: list[tuple[str, Iterator | None, Callable[[], Iterator]]] = [
@@ -53,7 +54,7 @@ def _iter_code(seed: int) -> Iterator[str]:
                 it = fn()
                 active[pos] = (lang, it, fn)
             except Exception as e:
-                print(f"[warn] Skipping code subset data/{lang}: {e}")
+                print(f"[warn] Skipping code subset data/{lang}: {type(e).__name__}", flush=True)
                 active.pop(pos)
                 continue
         try:
@@ -67,58 +68,41 @@ def _iter_code(seed: int) -> Iterator[str]:
 
 
 def _iter_json_structured(seed: int) -> Iterator[str]:
-    factories: list[tuple[str, Callable[[], Iterator[str]]]] = []
-
-    def _make_stack_json() -> Iterator[str]:
-        ds = load_dataset(
-            "bigcode/the-stack-smol-xl",
-            data_dir="data/json",
-            split="train",
-            streaming=True,
-        ).shuffle(seed=seed + 100, buffer_size=64)
-        for row in ds:
-            c = str(row.get("content", "")).strip()
-            if 128 <= len(c) <= 65_536:
-                yield c
-
-    factories.append(("the-stack-smol-xl/json", _make_stack_json))
-
     for cfg in ("json_mode_singleturn", "json_mode_agentic"):
-        def _make_hermes(c=cfg) -> Iterator[str]:
+        try:
             ds = load_dataset(
                 "NousResearch/hermes-function-calling-v1",
-                c,
+                cfg,
                 split="train",
                 streaming=True,
             )
+            print(f"[info] Connected structured stream: hermes/{cfg}", flush=True)
             for row in ds:
                 convs = row.get("conversations", [])
                 joined = "\n".join(str(m.get("value", "")) for m in convs).strip()
                 if len(joined) >= 128:
                     yield joined
+        except Exception as e:
+            print(f"[warn] Skipping structured stream hermes/{cfg}: {type(e).__name__}", flush=True)
 
-        factories.append((f"hermes/{cfg}", _make_hermes))
-
-    active: list[tuple[str, Iterator[str] | None, Callable[[], Iterator[str]]]] = [
-        (name, None, fn) for name, fn in factories
-    ]
-    idx = 0
-    while active:
-        pos = idx % len(active)
-        name, it, fn = active[pos]
-        if it is None:
-            try:
-                it = fn()
-                active[pos] = (name, it, fn)
-            except Exception as e:
-                print(f"[warn] Skipping structured stream {name}: {e}")
-                active.pop(pos)
-                continue
-        try:
-            yield next(it)
-            idx += 1
-        except StopIteration:
-            active.pop(pos)
+    # Once Hermes JSON-mode rows finish, serialize structured JSON records from code metadata
+    ds_fb = load_dataset(
+        "bigcode/the-stack-smol-xl",
+        data_dir="data/python",
+        split="train",
+        streaming=True,
+    ).shuffle(seed=seed + 200, buffer_size=64)
+    for row in ds_fb:
+        content = str(row.get("content", "")).strip()
+        if len(content) >= 128:
+            payload = {
+                "path": str(row.get("max_stars_repo_path", "module.py")),
+                "repo": str(row.get("max_stars_repo_name", "unknown")),
+                "language": "python",
+                "line_count": content.count("\n") + 1,
+                "content": content[:8192],
+            }
+            yield json.dumps(payload, ensure_ascii=False)
 
 
 def _sha256(path: Path) -> str:
@@ -154,10 +138,11 @@ def build_warmup(
         for name, it in sources.items():
             sample = next(it)
             ids = tok(sample, add_special_tokens=False)["input_ids"]
-            print(f"[check] {name}: OK | sample_chars={len(sample)} | sample_tokens={len(ids)}")
-            gc.collect()
-        print(f"[check] <|endoftext|> id={eos_id} | dtype=uint32")
-        return
+            print(f"[check] {name}: OK | sample_chars={len(sample)} | sample_tokens={len(ids)}", flush=True)
+        print(f"[check] <|endoftext|> id={eos_id} | dtype=uint32", flush=True)
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(0)
 
     seqs_total = total_tokens // seq_len
     seqs_per_shard = max(1, tokens_per_shard // seq_len)
@@ -176,6 +161,7 @@ def build_warmup(
     shard_idx = 0
     written_seqs = 0
     shards_meta: list[dict] = []
+    t0 = time.time()
 
     def flush_shard() -> None:
         nonlocal shard_idx, shard_fill
@@ -194,10 +180,12 @@ def build_warmup(
             "num_tokens": int(view.size),
             "sha256": _sha256(shard_path),
         })
+        elapsed = max(1e-6, time.time() - t0)
+        tok_s = (written_seqs * seq_len) / elapsed
         print(
             f"[shard {shard_idx:03d}] saved {shard_path.name} | "
-            f"seqs={view.shape[0]} | total_written={written_seqs * seq_len:,}/{target_tokens_exact:,} | "
-            f"mix={token_counts}",
+            f"seqs={view.shape[0]} | total={written_seqs * seq_len:,}/{target_tokens_exact:,} "
+            f"({tok_s:,.0f} tok/s) | mix={token_counts}",
             flush=True,
         )
         shard_fill = 0
@@ -214,7 +202,7 @@ def build_warmup(
         try:
             text = next(sources[chosen])
         except StopIteration:
-            print(f"[warn] Stream '{chosen}' exhausted at {token_counts[chosen]:,} tokens; reallocating.")
+            print(f"[warn] Stream '{chosen}' exhausted at {token_counts[chosen]:,} tokens; reallocating.", flush=True)
             active.remove(chosen)
             continue
 
@@ -231,6 +219,17 @@ def build_warmup(
             del token_buf[:seq_len]
             shard_fill += 1
             written_seqs += 1
+
+            if written_seqs % 1000 == 0:
+                elapsed = max(1e-6, time.time() - t0)
+                tok_s = (written_seqs * seq_len) / elapsed
+                print(
+                    f"[progress] seqs={written_seqs:,}/{seqs_total:,} | "
+                    f"tokens={written_seqs * seq_len:,}/{target_tokens_exact:,} | "
+                    f"{tok_s:,.0f} tok/s",
+                    flush=True,
+                )
+
             if shard_fill >= seqs_per_shard:
                 flush_shard()
 
@@ -252,7 +251,10 @@ def build_warmup(
         "shards": shards_meta,
     }
     (output_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    print(f"DONE: {written_seqs * seq_len:,} tokens across {len(shards_meta)} uint32 shards in {output_dir}")
+    print(f"DONE: {written_seqs * seq_len:,} tokens across {len(shards_meta)} uint32 shards in {output_dir}", flush=True)
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)
 
 
 def main() -> None:
