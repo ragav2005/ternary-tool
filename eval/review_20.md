@@ -9,7 +9,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 [{"name": "update_style", "arguments": {"element_id": "rect_login", "stroke_color": "navy", "opacity": 0.6}}]
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 2. `wb_016` (simple)
 - **Available tools:** `add_text`
@@ -18,7 +18,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 [{"name": "add_text", "arguments": {"content": "v1.0.4-rc2", "x": 820, "y": 740, "font_size": 12}}]
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 3. `wb_123` (parallel)
 - **Available tools:** `add_rectangle, add_circle, add_sticky_note, add_text, connect_elements, move_element, resize_element, update_style, delete_elements, clear_canvas`
@@ -27,7 +27,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 [{"name": "resize_element", "arguments": {"element_id": "banner_top", "width": 1000, "height": 80}}, {"name": "move_element", "arguments": {"element_id": "banner_top", "x": 0, "y": 0}}]
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 4. `wb_139` (no-tool)
 - **Available tools:** `add_rectangle, add_circle, add_sticky_note, add_text, connect_elements, move_element, resize_element, update_style, delete_elements, clear_canvas`
@@ -36,7 +36,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 []
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 5. `wb_140` (no-tool)
 - **Available tools:** `add_rectangle, add_circle, add_sticky_note, add_text, connect_elements, move_element, resize_element, update_style, delete_elements, clear_canvas`
@@ -45,7 +45,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 []
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 6. `wb_138` (no-tool)
 - **Available tools:** `add_rectangle, add_circle, add_sticky_note, add_text, connect_elements, move_element, resize_element, update_style, delete_elements, clear_canvas`
@@ -54,7 +54,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 []
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 7. `wb_002` (simple)
 - **Available tools:** `add_rectangle`
@@ -63,7 +63,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 [{"name": "add_rectangle", "arguments": {"x": 0, "y": 0, "width": 200, "height": 100}}]
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 8. `wb_113` (parallel)
 - **Available tools:** `add_rectangle, add_circle, add_sticky_note, add_text, connect_elements, move_element, resize_element, update_style, delete_elements, clear_canvas`
@@ -72,7 +72,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 [{"name": "add_rectangle", "arguments": {"x": 20, "y": 20, "width": 900, "height": 600, "stroke_color": "#dadce0"}}, {"name": "add_text", "arguments": {"content": "VPC Private Subnet", "x": 36, "y": 36, "font_size": 18, "bold": true}}]
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 9. `wb_015` (simple)
 - **Available tools:** `add_text`
@@ -81,7 +81,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 [{"name": "add_text", "arguments": {"content": "Latency budget: <50ms", "x": 520, "y": 380, "font_size": 14, "bold": false}}]
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 10. `wb_049` (multiple)
 - **Available tools:** `add_rectangle, add_circle, add_sticky_note, add_text, connect_elements, move_element, resize_element, update_style, delete_elements, clear_canvas`
@@ -90,7 +90,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 [{"name": "add_circle", "arguments": {"cx": 400, "cy": 400, "radius": 60, "fill_color": "lavender"}}]
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 11. `wb_047` (multiple)
 - **Available tools:** `delete_elements, clear_canvas, move_element, update_style`
@@ -99,7 +99,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 [{"name": "delete_elements", "arguments": {"element_ids": ["sticky_old_1", "sticky_old_2"]}}]
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 12. `wb_018` (simple)
 - **Available tools:** `connect_elements`
@@ -108,7 +108,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 [{"name": "connect_elements", "arguments": {"from_id": "node_1", "to_id": "node_2", "arrow_style": "single", "label": "gRPC"}}]
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 13. `wb_008` (simple)
 - **Available tools:** `add_circle`
@@ -117,7 +117,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 [{"name": "add_circle", "arguments": {"cx": 900, "cy": 500, "radius": 50, "label": "End"}}]
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 14. `wb_127` (no-tool)
 - **Available tools:** `move_element, resize_element, delete_elements, clear_canvas`
@@ -126,7 +126,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 []
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 15. `wb_088` (parallel)
 - **Available tools:** `add_rectangle, add_circle, add_sticky_note, add_text, connect_elements, move_element, resize_element, update_style, delete_elements, clear_canvas`
@@ -135,7 +135,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 [{"name": "add_sticky_note", "arguments": {"text": "Went Well", "x": 60, "y": 120, "color": "green"}}, {"name": "add_sticky_note", "arguments": {"text": "To Improve", "x": 300, "y": 120, "color": "pink"}}, {"name": "add_sticky_note", "arguments": {"text": "Action Items", "x": 540, "y": 120, "color": "blue"}}]
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 16. `wb_075` (multiple)
 - **Available tools:** `add_rectangle, add_circle, add_sticky_note, add_text, connect_elements, move_element, resize_element, update_style, delete_elements, clear_canvas`
@@ -144,7 +144,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 [{"name": "clear_canvas", "arguments": {"confirm": true}}]
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 17. `wb_091` (parallel)
 - **Available tools:** `add_rectangle, add_circle, add_sticky_note, add_text, connect_elements, move_element, resize_element, update_style, delete_elements, clear_canvas`
@@ -153,7 +153,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 [{"name": "add_rectangle", "arguments": {"x": 80, "y": 150, "width": 160, "height": 80, "label": "Producer"}}, {"name": "add_rectangle", "arguments": {"x": 340, "y": 150, "width": 160, "height": 80, "label": "Broker"}}]
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 18. `wb_084` (multiple)
 - **Available tools:** `add_sticky_note, add_rectangle, add_text`
@@ -162,7 +162,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 [{"name": "add_sticky_note", "arguments": {"text": "Benchmark p99 latency", "x": 830, "y": 140, "color": "blue"}}]
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 19. `wb_087` (parallel)
 - **Available tools:** `update_style, delete_elements, clear_canvas`
@@ -171,7 +171,7 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 [{"name": "update_style", "arguments": {"element_id": "box_1", "opacity": 0.5}}, {"name": "delete_elements", "arguments": {"element_ids": ["old_box_2", "old_box_3"]}}]
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
 
 ## 20. `wb_158` (no-tool)
 - **Available tools:** `add_rectangle, add_circle, add_sticky_note, add_text, connect_elements, move_element, resize_element, update_style, delete_elements, clear_canvas`
@@ -180,4 +180,4 @@ Check each item: does the gold tool call(s) match the user query given the avail
 ```json
 []
 ```
-- **Check:** [ ] Unambiguous & correct  |  **Notes:**
+- **Check:** [x] Unambiguous & correct  |  **Notes:**
