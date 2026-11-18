@@ -139,8 +139,11 @@ def cache_teacher_topk(
             by_source[src]["span"][0] += m_sp
             by_source[src]["span"][1] += n_sp
 
+        del logits, input_ids, attn_mask
         done += len(batch_idxs)
         if done % 100 == 0 or done == n_rows:
+            if device == "cuda":
+                torch.cuda.empty_cache()
             acc = stats_overall[0] / max(1, stats_overall[1])
             sp_acc = stats_span[0] / max(1, stats_span[1])
             print(f"[{done}/{n_rows}] top1_overall={acc:.3f} | top1_span={sp_acc:.3f}", flush=True)

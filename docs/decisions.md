@@ -35,3 +35,27 @@
   - Intra-train exact and normalized `(query + sorted tool names)` duplicates removed: `450` (`0` render errors).
   - Length filtering (dropped, no truncation): `p50=456`, `p90=862`, `p95=1013`, `p99=1284`, `max=2493` -> dropped `144` rows above `max_seq_len=1284`.
 - **Integrity audit (`data.audit_dataset`):** `PASS` — zero BPE boundary splits, zero undeclared tools or arg keys, zero missing required arguments, zero non-standard JSON Schema types, zero span-weight defects, and zero intra-train prompt collisions.
+
+## Phase 3 (Weeks 6 & 7) Closeout — 2026-11-28
+- **Distillation dataset (`week6_v1`):** 10,000 rows (`6,000` xLAM-60k, `2,000` xLAM-irrelevance, `2,000` Hermes), `450,277` target assistant tokens, `0` BFCL overlap across 5,251 benchmark items.
+- **Warm-up corpus (`warmup_0.5b`):** `499,998,720` tokens across `20` `uint32` shards (`244,140 x 2048`, `<|endoftext|>` ID `151643`), actual mix `69.3%` English / `28.3%` code / `2.5%` JSON-structured; versioned on Hugging Face.
+- **Whiteboard eval (`eval/whiteboard_test.jsonl`):** `160` hand-authored cases (`40` simple, `45` multiple, `40` parallel, `35` no-tool), 20-case review completed (`eval/review_20.md`).
+- **Teacher logit cache (`week7_teacher_cache`):** `Qwen/Qwen3-4B` (`fp16`, full-vocab `log_softmax` top-32, `max_top32_prob_mass=1.0009`), agreement overall `0.9582` / tool-span `0.9813` (`hermes`: `0.9887`, `xlam_60k`: `0.9788`); archived locally and in `ragavvignes/ternary-tool-week6-distill`.
+## Phase 3 (Weeks 6 & 7) Closeout — 2026-11-28
+
+### 1. Training Dataset (`data/processed/week6_v1/train.jsonl`)
+- **Final split & token totals:** `10,000` rows (`6,000` `xlam_60k`, `2,000` `xlam_irrelevance`, `2,000` `hermes`), `5,076,973` total tokens, `450,277` assistant target tokens (`seed=42`).
+- **Deduplication:** Checked against `5,251` BFCL benchmark items and removed `50` overlapping rows (`3` exact query matches, `22` near-general, `25` near-shared-function) plus `450` intra-train prompt duplicates.
+- **Conversion skips (`2,685` total):**
+  - `xlam_60k` (`43`): all `43` failed schema validation due to missing required arguments in source gold calls.
+  - `xlam_irrelevance` (`701`): all `701` had empty query or empty tools fields.
+  - `hermes` (`1,941`): `747` had no `<tool_call>` block (plain chat turns), `637` lacked `<tools>...</tools>` in the system prompt, and `557` had malformed/non-call JSON payloads.
+- **Max sequence length (`max_seq_len = 1284`, padded to `1344` in Phase 4):** Pre-filter 99th percentile (`p50=456`, `p90=862`, `p95=1013`, `p99=1284`, `max=2493`) dropped `144` rows over `1,284` tokens (`by_source={'xlam_60k': 88, 'xlam_irrelevance': 9, 'hermes': 47}`, `by_call_type={'parallel_call': 70, 'single_call': 65, 'no_tool': 9}`, `by_tool_count={'2-4_tools': 78, '5+_tools': 62, '1_tool': 4}`, mean tools `dropped=5.02` vs `kept=2.60`, mean calls `dropped=1.99` vs `kept=1.25`). Post-filter train max is `1,284` (`p50=450`, `p95=975`, `p99=1163`); Phase 4 pads batches to `1344` (nearest multiple of `64` above `1284`) for tensor-core efficiency.
+
+### 2. Teacher Selection & Irrelevance Loss Rule (`week7_teacher_cache`)
+- **Teacher model (`Qwen/Qwen3-4B`, `enable_thinking=False`):** Selected over `Qwen3-4B-Instruct-2507` so teacher and `Qwen/Qwen3-0.6B` student share the exact vocabulary (`151,936`) and chat template (including empty `<think></think>` scaffolding). Full-vocab `fp16` top-32 cache (`450,277 x 32`, `max_top32_prob_mass=1.0009`) achieved `0.9582` overall top-1 agreement (`0.9813` on weight-2 tool spans: `hermes` `0.9887`, `xlam_60k` `0.9788`) and is versioned locally and in `ragavvignes/ternary-tool-week6-distill`.
+- **Irrelevance loss & filtering decision:** Irrelevance rows use CE-only (`kl_weight=0`); teacher top-1 `<tool_call>` on `7.25%` (`145/2000`) and mean `P=0.072` at the first token. Manual audit of 10 of those 145 rows confirmed 6/10 had valid or partial distractor tools (`xlamirrel_6637`, `2425`, `6032`, `6295`, `4274`, `5136`), so Phase 4 drops those `145` flagged rows in the dataloader (retaining `1,855` clean irrelevance rows, `18.8%` of `9,855`), applies CE-only (`kl_weight=0`) with equal `β` to tool rows (`α·KL + β·CE`), and logs first-token no-tool accuracy on the `35` whiteboard `no-tool` cases at every eval step.
+
+### 3. Warm-Up Corpus & Whiteboard Evaluation
+- **Warm-up shards (`warmup_0.5b`):** `499,998,720` tokens across `20` `uint32` shards (`244,140 x 2048`, `<|endoftext|>` ID `151643`), actual mix `69.3%` English / `28.3%` code / `2.5%` JSON-structured; uploaded to private Hugging Face dataset repo.
+- **Whiteboard eval (`eval/whiteboard_test.jsonl`):** `160` hand-written cases (`40` simple, `45` multiple, `40` parallel, `35` no-tool) validated leak-free (`eval/validate_whiteboard.py`). Initial 20-case check saved in `eval/review_20.md`; send a blank copy to a classmate for an independent check before reporting final Phase 4 eval scores.
