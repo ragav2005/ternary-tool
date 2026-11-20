@@ -59,3 +59,16 @@
 ### 3. Warm-Up Corpus & Whiteboard Evaluation
 - **Warm-up shards (`warmup_0.5b`):** `499,998,720` tokens across `20` `uint32` shards (`244,140 x 2048`, `<|endoftext|>` ID `151643`), actual mix `69.3%` English / `28.3%` code / `2.5%` JSON-structured; uploaded to private Hugging Face dataset repo.
 - **Whiteboard eval (`eval/whiteboard_test.jsonl`):** `160` hand-written cases (`40` simple, `45` multiple, `40` parallel, `35` no-tool) validated leak-free (`eval/validate_whiteboard.py`). Initial 20-case check saved in `eval/review_20.md`; send a blank copy to a classmate for an independent check before reporting final Phase 4 eval scores.
+
+- **Loss normalization & temperature details (`train/loss.py`):**
+  - Span-weighted CE divides by `num_ce_tokens` (`sum(w * ce) / n_ce`), so weight-2 tool-span tokens carry exact `2.0x` gradient weight relative to weight-1 tokens (with batch CE scale varying slightly with span fraction).
+  - At `tau = 1.0`, KL uses exact 33-bucket divergence (top-32 rescaled to `<= 1.0` + exact non-top-32 `logsumexp` student tail); at `tau > 1.0`, KL uses support-matched renormalization over the top-32 IDs scaled by `tau**2` (logged as an approximation since teacher tail mass at `tau > 1` is not stored in a `tau = 1` cache).
+
+- **Gradient accumulation & pooled bucketing (`train/distill_data.py`):**
+  - `LengthBucketBatchSampler` uses pooled length bucketing (`pool_batches = 50`, calling `sampler.set_epoch(epoch)` each epoch) so padding stays low without locking identical batches or isolating short `xlam_irrelevance` rows from longer `hermes` rows across epochs.
+  - Gradient accumulation weights each micro-batch by its supervised token count (`num_ce_tokens` / `num_kl_tokens`) rather than taking an unweighted average of micro-batch means, preventing short micro-batches from dominating gradient updates.
+
+- **Dev evaluation & checkpoint selection (`train/dev_eval.py`):**
+  - Checkpoints are selected strictly by unconstrained greedy **`dev_ast_acc`** (never BFCL). `ToolSchemaLogitsProcessor` is logged only as a secondary diagnostic (`dev_ast_acc_grammar` + `dev_grammar_fallbacks`); final grammar-constrained benchmark numbers come from `llama.cpp` with full GBNF in Phase 5.
+  - `dev_ce` is computed as plain unweighted token CE (`target_weights=None`) via hidden-state slicing (`model.model` + `model.lm_head` on supervised positions) to avoid full-vocab logit memory spikes.
+  - Both directional first-token metrics are logged on dev: `dev_first_tok_notool_acc` (irrelevance rows avoiding `<tool_call>`) and `dev_false_refusal_rate` (tool rows failing to emit `<tool_call>` first).
