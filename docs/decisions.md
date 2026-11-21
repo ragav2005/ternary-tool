@@ -72,3 +72,20 @@
   - Checkpoints are selected strictly by unconstrained greedy **`dev_ast_acc`** (never BFCL). `ToolSchemaLogitsProcessor` is logged only as a secondary diagnostic (`dev_ast_acc_grammar` + `dev_grammar_fallbacks`); final grammar-constrained benchmark numbers come from `llama.cpp` with full GBNF in Phase 5.
   - `dev_ce` is computed as plain unweighted token CE (`target_weights=None`) via hidden-state slicing (`model.model` + `model.lm_head` on supervised positions) to avoid full-vocab logit memory spikes.
   - Both directional first-token metrics are logged on dev: `dev_first_tok_notool_acc` (irrelevance rows avoiding `<tool_call>`) and `dev_false_refusal_rate` (tool rows failing to emit `<tool_call>` first).
+
+## Stage 1 Warm-Up LR Pilot Decision
+
+- **Hardware:** 1× NVIDIA L4 (`g2-standard-4`, `us-central1-c`, `$0.71/hr`)
+- **Base / Commit:** `Qwen3-0.6B` (ternary + SubLN, `subln_lr_mult=2.0`), git commit `90ba3cc`
+- **FP16 Baseline Val PPL:** `21.64`
+- **Pilot Budget:** `20M` tokens (`611` steps, effective batch `32,768` tokens/step), seed `42`, total pilot cost `$5.89` (`₹553.49`)
+
+| Peak LR | Config | Throughput | Peak VRAM | 10M Val PPL | 20M Val PPL | Max 2nd-Half Spike | 2nd-Half 50-Step Mean Loss |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `1.5e-4` | `bs=4, ga=4`, grad ckpt ON | `1,689 tok/s` | `16.41 GB` | `57.58` | **`44.24`** | `0.039` | `3.283 → 3.210 → 3.122 → 3.123 → 3.039 → 3.002 → 2.918` |
+| `3e-4` | `bs=1, ga=16`, `--no-grad-checkpointing` | `2,767 tok/s` | `18.43 GB` | `62.47` | `44.89` | `0.021` | `3.373 → 3.278 → 3.170 → 3.155 → 3.062 → 3.019 → 2.931` |
+| `5e-4` | `bs=1, ga=16`, `--no-grad-checkpointing` | `2,735 tok/s` | `18.43 GB` | `89.20` | `57.33` | `0.004` | `3.765 → 3.623 → 3.468 → 3.434 → 3.327 → 3.279 → 3.184` |
+
+- **Selected Peak LR:** `1.5e-4`. Won at both `10M` and `20M` validation checkpoints and led in every 50-step window of the second half. `5e-4` degraded perplexity by ~30% and was eliminated.
+- **Throughput Note:** All three runs ran solo on the L4. The `1,689` vs `~2,750 tok/s` difference came solely from disabling gradient checkpointing (`bs=1, ga=16, --no-grad-checkpointing`) on `3e-4` and `5e-4`. Throughput optimization will be benchmarked before launching the full `500M` warm-up.
+- **Caveat (Lower Grid Edge):** `1.5e-4` is the lowest learning rate tested; `5e-5` from the original plan was not run because the `1.5e-4`–`3e-4` region is already flat (`1.5%` gap), cosine decay naturally spends the second half below `7.5e-5`, and overly small step sizes can stall early ternary flips on a `500M`-token horizon.
