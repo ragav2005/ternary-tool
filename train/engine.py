@@ -1,4 +1,3 @@
-"""QAT training loop with FP32 shadow weights, BF16/FP16 autocast, gradient checkpointing, and W&B."""
 from __future__ import annotations
 
 import json
@@ -18,8 +17,8 @@ from .config import TrainConfig
 from .data import collate_padded
 
 
-def build_optimizer(model: nn.Module, cfg: TrainConfig) -> torch.optim.AdamW:
-    """Create AdamW over FP32 shadow weights with higher LR on SubLN and no decay on 1D params."""
+def build_optimizer(model: nn.Module, cfg: TrainConfig, fused: bool = False) -> torch.optim.AdamW:
+
     decay_params = []
     no_decay_params = []
     subln_params = []
@@ -47,7 +46,12 @@ def build_optimizer(model: nn.Module, cfg: TrainConfig) -> torch.optim.AdamW:
         {"params": no_decay_params, "lr": cfg.lr, "weight_decay": 0.0},
         {"params": subln_params, "lr": cfg.lr * cfg.subln_lr_mult, "weight_decay": 0.0},
     ]
-    return torch.optim.AdamW(param_groups, betas=(0.9, 0.95), eps=1e-8)
+    all_params = decay_params + no_decay_params + subln_params
+    use_fused = bool(fused) and bool(all_params) and all(p.is_cuda for p in all_params)
+    kwargs: dict[str, Any] = {"betas": (0.9, 0.95), "eps": 1e-8}
+    if use_fused:
+        kwargs["fused"] = True
+    return torch.optim.AdamW(param_groups, **kwargs)
 
 
 def _lr_multiplier(step: int, total_steps: int, warmup_steps: int) -> float:
@@ -75,7 +79,7 @@ def _init_wandb(cfg: TrainConfig):
 
 
 def resolve_amp_dtype(requested: str, device: torch.device) -> str:
-    """T4 and P100 (Kaggle) have no native BF16; fall back cleanly to FP16 + GradScaler."""
+
     if device.type != "cuda" or requested != "bf16":
         return requested
     if torch.cuda.is_bf16_supported(including_emulation=False):
@@ -85,31 +89,47 @@ def resolve_amp_dtype(requested: str, device: torch.device) -> str:
 
 
 def estimate_phase4_hours(tokens_per_sec: float, budgets: dict[str, int]) -> dict[str, float]:
-    """Projected wall-clock hours on the measured GPU."""
+
     if tokens_per_sec <= 0:
         return {k: float("inf") for k in budgets}
     return {k: round(v / tokens_per_sec / 3600.0, 2) for k, v in budgets.items()}
 
 
 @torch.no_grad()
-def bitlinear_diagnostics(model: nn.Module, prev_signs: dict[str, torch.Tensor]) -> dict[str, float]:
-    """Gate diagnostics: per-projection gradient norms and ternary sign flip rate."""
-    grad_sq: dict[str, float] = {}
-    flipped = total = 0
+def bitlinear_diagnostics(
+    model: nn.Module,
+    prev_signs: dict[str, torch.Tensor],
+    cpu_cache: bool = False,
+) -> dict[str, float]:
+
+    grad_sq_t: dict[str, torch.Tensor] = {}
+    flipped_gpu: torch.Tensor | None = None
+    flipped_cpu = 0
+    total = 0
     for name, m in model.named_modules():
         if not isinstance(m, BitLinear):
             continue
         kind = name.rsplit(".", 1)[-1]
         if m.weight.grad is not None:
-            grad_sq[kind] = grad_sq.get(kind, 0.0) + float(m.weight.grad.float().pow(2).sum())
+            sq = m.weight.grad.float().pow(2).sum()
+            grad_sq_t[kind] = sq if kind not in grad_sq_t else grad_sq_t[kind] + sq
         w_q, gamma = absmean_quantize_weights(m.weight)
         signs = torch.round(w_q.float() / gamma).to(torch.int8)
-        if name in prev_signs:
-            flipped += int((signs != prev_signs[name]).sum())
-            total += signs.numel()
-        prev_signs[name] = signs
-    out = {f"grad_norm/{k}": v ** 0.5 for k, v in grad_sq.items()}
+        if cpu_cache:
+            signs = signs.cpu()
+            if name in prev_signs:
+                flipped_cpu += int((signs != prev_signs[name]).sum().item())
+                total += signs.numel()
+            prev_signs[name] = signs
+        else:
+            if name in prev_signs:
+                fl = (signs != prev_signs[name]).sum()
+                flipped_gpu = fl if flipped_gpu is None else flipped_gpu + fl
+                total += signs.numel()
+            prev_signs[name] = signs
+    out = {f"grad_norm/{k}": float(v.item()) ** 0.5 for k, v in grad_sq_t.items()}
     if total:
+        flipped = flipped_cpu if cpu_cache else int(flipped_gpu.item())
         out["ternary_flip_rate"] = flipped / total
     return out
 
@@ -120,7 +140,7 @@ def train_overfit(
     dataset: Dataset,
     cfg: TrainConfig,
 ) -> dict[str, Any]:
-    """Train until the 100-example dataset overfits, checkpointing and exporting snapped weights."""
+
     torch.manual_seed(cfg.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to(device=device, dtype=torch.float32)

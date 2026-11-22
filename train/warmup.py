@@ -1,4 +1,3 @@
-"""Stage 1 continued pre-training warm-up on packed uint32 shards with exact stream resume."""
 from __future__ import annotations
 
 import argparse
@@ -7,6 +6,7 @@ import math
 import random
 import shutil
 import time
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -54,13 +54,29 @@ class WarmupConfig:
     wandb_mode: str = "offline"
     hourly_rate_usd: float = 0.71
     inr_per_usd: float = 94.0
+    fast_loop: bool = False
+    frozen_quant_eval: bool = False
+    prefetch: bool = False
+    fused_adamw: bool = False
+    loss_backend: str = "torch"
+    compile_backbone: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
+    def opt_flags(self) -> dict[str, Any]:
+        return {
+            "fast_loop": self.fast_loop,
+            "frozen_quant_eval": self.frozen_quant_eval,
+            "prefetch": self.prefetch,
+            "fused_adamw": self.fused_adamw,
+            "loss_backend": self.loss_backend,
+            "compile_backbone": self.compile_backbone,
+            "grad_checkpointing": self.grad_checkpointing,
+        }
+
 
 class PackedShardStream:
-    """Deterministic uint32 shard reader with held-out tail validation slice and exact cursor."""
 
     def __init__(self, shard_dir: str | Path, val_sequences: int = 1000) -> None:
         self.shard_paths = sorted(Path(shard_dir).glob("shard_*.npy"))
@@ -181,14 +197,14 @@ def _chunked_causal_ce(
     model: nn.Module,
     batch: torch.Tensor,
     pos_chunk_size: int = 256,
+    backbone: nn.Module | None = None,
 ) -> torch.Tensor:
-    """Compute shifted causal CE in position chunks to avoid full-sequence FP32 logit spikes."""
     shift_labels = batch[:, 1:]
     seq_t = shift_labels.shape[1]
-    base_transformer = getattr(model, "model", None)
+    base_transformer = backbone if backbone is not None else getattr(model, "model", None)
     lm_head = getattr(model, "lm_head", None)
 
-    if base_transformer is not None and lm_head is not None and seq_t > pos_chunk_size:
+    if base_transformer is not None and lm_head is not None and (seq_t > pos_chunk_size or backbone is not None):
         hidden = base_transformer(input_ids=batch, use_cache=False).last_hidden_state[:, :-1, :]
         ce_sum = hidden.new_zeros((), dtype=torch.float32)
         for t0 in range(0, seq_t, pos_chunk_size):
@@ -211,8 +227,24 @@ def _chunked_causal_ce(
     )
 
 
+def _liger_causal_ce(
+    model: nn.Module,
+    batch: torch.Tensor,
+    liger_loss_fn: nn.Module,
+    backbone: nn.Module | None = None,
+) -> torch.Tensor:
+    base_transformer = backbone if backbone is not None else model.model
+    lm_head = model.lm_head
+    hidden = base_transformer(input_ids=batch, use_cache=False).last_hidden_state[:, :-1, :]
+    shift_labels = batch[:, 1:]
+    h_flat = hidden.reshape(-1, hidden.size(-1))
+    y_flat = shift_labels.reshape(-1)
+    w = lm_head.weight.to(h_flat.dtype)
+    b = lm_head.bias.to(h_flat.dtype) if lm_head.bias is not None else None
+    return liger_loss_fn(w, h_flat, y_flat, bias=b)
+
+
 def _second_half_window_spike(losses: list[float], window: int = 50) -> float:
-    """Max increase between consecutive rolling window means in the second half of a run."""
     half = len(losses) // 2
     tail = losses[half:]
     w = window if len(tail) >= 2 * window else max(1, len(tail) // 2)
@@ -235,6 +267,12 @@ def run_warmup(cfg: WarmupConfig) -> dict[str, Any]:
     amp_dtype = resolve_amp_dtype(cfg.amp_dtype, device)
     use_amp = device.type == "cuda" and amp_dtype in ("bf16", "fp16")
     amp_torch_dtype = torch.bfloat16 if amp_dtype == "bf16" else torch.float16
+
+    liger_loss_fn: nn.Module | None = None
+    if cfg.loss_backend == "liger":
+        from liger_kernel.transformers import LigerFusedLinearCrossEntropyLoss
+
+        liger_loss_fn = LigerFusedLinearCrossEntropyLoss(reduction="mean")
 
     stream = PackedShardStream(cfg.shard_dir, val_sequences=cfg.val_sequences)
     tokens_per_step = cfg.batch_size * cfg.grad_accum_steps * stream.seq_len
@@ -277,7 +315,7 @@ def run_warmup(cfg: WarmupConfig) -> dict[str, Any]:
         subln_lr_mult=cfg.subln_lr_mult,
         weight_decay=cfg.weight_decay,
     )
-    optimizer = build_optimizer(model, opt_cfg)
+    optimizer = build_optimizer(model, opt_cfg, fused=cfg.fused_adamw)
     base_lrs = [cfg.lr, cfg.lr, cfg.lr * cfg.subln_lr_mult]
     assert len(optimizer.param_groups) == len(base_lrs), (
         f"Expected {len(base_lrs)} optimizer param groups, got {len(optimizer.param_groups)}"
@@ -310,6 +348,11 @@ def run_warmup(cfg: WarmupConfig) -> dict[str, Any]:
     elif metrics_jsonl.exists():
         metrics_jsonl.unlink()
 
+    # Keep compiled handle separate from model.model so state_dict/save/eval stay unwrapped.
+    compiled_backbone: nn.Module | None = None
+    if cfg.compile_backbone and device.type == "cuda":
+        compiled_backbone = torch.compile(model.model)
+
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
 
@@ -320,114 +363,188 @@ def run_warmup(cfg: WarmupConfig) -> dict[str, Any]:
     last_save_wall = time.perf_counter()
     save_interval_sec = max(0.0, cfg.save_every_minutes * 60.0)
 
+    def _fetch_host_batch() -> torch.Tensor:
+        b = stream.next_batch(cfg.batch_size)
+        if cfg.prefetch and device.type == "cuda":
+            b = b.pin_memory()
+        return b
+
     model.train()
-    with metrics_jsonl.open("a", encoding="utf-8", buffering=1) as log_f:
-        for step in range(start_step + 1, total_steps + 1):
-            if device.type == "cuda":
-                torch.cuda.synchronize(device)
-            t_step = time.perf_counter()
+    executor = ThreadPoolExecutor(max_workers=1) if cfg.prefetch else None
+    t_interval = time.perf_counter()
+    interval_tokens = 0
 
-            optimizer.zero_grad(set_to_none=True)
-            scale = _lr_scale(step - 1, total_steps, warmup_steps)
-            for pg, blr in zip(optimizer.param_groups, base_lrs):
-                pg["lr"] = blr * scale
+    try:
+        with metrics_jsonl.open("a", encoding="utf-8", buffering=1) as log_f:
+            for step in range(start_step + 1, total_steps + 1):
+                if not cfg.fast_loop:
+                    if device.type == "cuda":
+                        torch.cuda.synchronize(device)
+                    t_step = time.perf_counter()
 
-            step_loss_sum = 0.0
-            step_toks = 0
-            for _ in range(cfg.grad_accum_steps):
-                batch = stream.next_batch(cfg.batch_size).to(device)
-                amp_ctx = (
-                    torch.amp.autocast(device_type="cuda", dtype=amp_torch_dtype)
-                    if use_amp
-                    else nullcontext()
-                )
-                with amp_ctx:
-                    ce = _chunked_causal_ce(model, batch, pos_chunk_size=cfg.pos_chunk_size)
-                    loss = ce / cfg.grad_accum_steps
+                optimizer.zero_grad(set_to_none=True)
+                scale = _lr_scale(step - 1, total_steps, warmup_steps)
+                for pg, blr in zip(optimizer.param_groups, base_lrs):
+                    pg["lr"] = blr * scale
 
-                scaler.scale(loss).backward()
-                step_loss_sum += float(ce.item())
-                step_toks += int(batch.numel())
+                step_loss_sum = 0.0
+                step_loss_gpu = torch.zeros((), device=device, dtype=torch.float32) if cfg.fast_loop else None
+                step_toks = 0
 
-            scaler.unscale_(optimizer)
-            grad_norm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.max_grad_norm).item())
-            diag = bitlinear_diagnostics(model, prev_signs)
-            scaler.step(optimizer)
-            scaler.update()
+                next_fut = executor.submit(_fetch_host_batch) if executor is not None else None
+                for micro_idx in range(cfg.grad_accum_steps):
+                    if executor is not None and next_fut is not None:
+                        host_batch = next_fut.result()
+                        if micro_idx + 1 < cfg.grad_accum_steps:
+                            next_fut = executor.submit(_fetch_host_batch)
+                        else:
+                            next_fut = None
+                        batch = host_batch.to(device, non_blocking=(device.type == "cuda"))
+                    else:
+                        batch = stream.next_batch(cfg.batch_size).to(device)
 
-            if device.type == "cuda":
-                torch.cuda.synchronize(device)
-            now = time.perf_counter()
-            dt = max(1e-6, now - t_step)
-            tokens_seen += step_toks
-            if step > start_step + 1 or total_steps <= 2:
-                timed_tokens += step_toks
-                timed_sec += dt
+                    amp_ctx = (
+                        torch.amp.autocast(device_type="cuda", dtype=amp_torch_dtype)
+                        if use_amp
+                        else nullcontext()
+                    )
+                    with amp_ctx:
+                        if liger_loss_fn is not None:
+                            ce = _liger_causal_ce(model, batch, liger_loss_fn, backbone=compiled_backbone)
+                        else:
+                            ce = _chunked_causal_ce(
+                                model, batch, pos_chunk_size=cfg.pos_chunk_size, backbone=compiled_backbone
+                            )
+                        loss = ce / cfg.grad_accum_steps
 
-            avg_loss = step_loss_sum / cfg.grad_accum_steps
-            row_log: dict[str, Any] = {
-                "step": step,
-                "tokens_seen": tokens_seen,
-                "lr": optimizer.param_groups[0]["lr"],
-                "train_loss": avg_loss,
-                "grad_norm": grad_norm,
-                "ternary_flip_rate": diag.get("ternary_flip_rate", 0.0),
-                "tokens_per_sec": step_toks / dt,
-            }
+                    scaler.scale(loss).backward()
+                    if cfg.fast_loop and step_loss_gpu is not None:
+                        step_loss_gpu = step_loss_gpu + ce.detach().float()
+                    else:
+                        step_loss_sum += float(ce.item())
+                    step_toks += int(batch.numel())
 
-            is_last = step == total_steps
-            if stream.val_sequences > 0 and (tokens_seen >= next_eval_tokens or is_last):
-                val_ppl = evaluate_shard_ppl(
-                    model, stream.val_data, device=device, batch_size=cfg.batch_size, amp_dtype=amp_dtype
-                )
-                row_log["val_ppl"] = val_ppl
-                while next_eval_tokens <= tokens_seen:
-                    next_eval_tokens += cfg.eval_every_tokens
-                if val_ppl < best_val_ppl:
-                    best_val_ppl = val_ppl
-                    best_step = step
-                    model.save_pretrained(best_hf_dir, safe_serialization=True)
-                    export_ternary_checkpoint(model, best_snapped_dir)
+                scaler.unscale_(optimizer)
+                grad_norm_t = torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.max_grad_norm)
 
-            history.append(row_log)
-            log_f.write(json.dumps(row_log) + "\n")
-            log_f.flush()
-            if wb_run is not None:
-                wb_run.log(row_log, step=step)
+                is_last = step == total_steps
+                is_log_step = (step == start_step + 1) or (step % cfg.log_every_steps == 0) or is_last
+                if cfg.fast_loop:
+                    diag = bitlinear_diagnostics(model, prev_signs, cpu_cache=True) if is_log_step else {}
+                else:
+                    diag = bitlinear_diagnostics(model, prev_signs, cpu_cache=False)
 
-            if step % cfg.log_every_steps == 0 or is_last:
-                ppl_msg = f" | val_ppl={row_log['val_ppl']:.2f}" if "val_ppl" in row_log else ""
-                print(
-                    f"[{cfg.run_name}] step={step}/{total_steps} tokens={tokens_seen:,} "
-                    f"loss={avg_loss:.4f} flip={row_log['ternary_flip_rate']:.5f} "
-                    f"tok/s={row_log['tokens_per_sec']:.0f}{ppl_msg}"
-                )
+                scaler.step(optimizer)
+                scaler.update()
 
-            due_by_time = save_interval_sec > 0.0 and (now - last_save_wall) >= save_interval_sec
-            due_by_step = cfg.save_every_steps is not None and (step % cfg.save_every_steps == 0)
-            if due_by_time or due_by_step or is_last:
-                if not best_hf_dir.exists():
-                    best_step = step
-                    model.save_pretrained(best_hf_dir, safe_serialization=True)
-                    export_ternary_checkpoint(model, best_snapped_dir)
-                _save_atomic_checkpoint(
-                    latest_ckpt,
-                    {
-                        "step": step,
-                        "tokens_seen": tokens_seen,
-                        "next_eval_tokens": next_eval_tokens,
-                        "best_val_ppl": best_val_ppl,
-                        "best_step": best_step,
-                        "fp16_val_ppl": fp16_val_ppl,
-                        "model_state": model.state_dict(),
-                        "optimizer_state": optimizer.state_dict(),
-                        "scaler_state": scaler.state_dict() if scaler.is_enabled() else {},
-                        "stream_state": stream.state_dict(),
-                        "rng_state": _capture_rng_state(),
-                        "history": history,
-                    },
-                )
-                last_save_wall = time.perf_counter()
+                tokens_seen += step_toks
+                if cfg.fast_loop:
+                    interval_tokens += step_toks
+                    if is_log_step:
+                        if device.type == "cuda":
+                            torch.cuda.synchronize(device)
+                        now = time.perf_counter()
+                        dt_int = max(1e-6, now - t_interval)
+                        step_tok_per_sec = interval_tokens / dt_int
+                        if step > start_step + 1 or total_steps <= 2:
+                            timed_tokens += interval_tokens
+                            timed_sec += dt_int
+                        t_interval = now
+                        interval_tokens = 0
+                    else:
+                        now = time.perf_counter()
+                        step_tok_per_sec = timed_tokens / max(1e-6, timed_sec) if timed_tokens > 0 else 0.0
+                    avg_loss = float(step_loss_gpu.item()) / cfg.grad_accum_steps
+                    grad_norm = float(grad_norm_t.item())
+                else:
+                    if device.type == "cuda":
+                        torch.cuda.synchronize(device)
+                    now = time.perf_counter()
+                    dt = max(1e-6, now - t_step)
+                    if step > start_step + 1 or total_steps <= 2:
+                        timed_tokens += step_toks
+                        timed_sec += dt
+                    step_tok_per_sec = step_toks / dt
+                    avg_loss = step_loss_sum / cfg.grad_accum_steps
+                    grad_norm = float(grad_norm_t.item())
+
+                flip_val = diag.get("ternary_flip_rate", 0.0)
+                row_log: dict[str, Any] = {
+                    "step": step,
+                    "tokens_seen": tokens_seen,
+                    "lr": optimizer.param_groups[0]["lr"],
+                    "train_loss": avg_loss,
+                    "grad_norm": grad_norm,
+                    "ternary_flip_rate": flip_val,
+                    "tokens_per_sec": step_tok_per_sec,
+                }
+                if cfg.fast_loop and "ternary_flip_rate" in diag:
+                    row_log["flip_rate_per_interval"] = flip_val
+
+                if stream.val_sequences > 0 and (tokens_seen >= next_eval_tokens or is_last):
+                    val_ppl = evaluate_shard_ppl(
+                        model,
+                        stream.val_data,
+                        device=device,
+                        batch_size=cfg.batch_size,
+                        amp_dtype=amp_dtype,
+                        frozen_quant_eval=cfg.frozen_quant_eval,
+                    )
+                    row_log["val_ppl"] = val_ppl
+                    while next_eval_tokens <= tokens_seen:
+                        next_eval_tokens += cfg.eval_every_tokens
+                    if val_ppl < best_val_ppl:
+                        best_val_ppl = val_ppl
+                        best_step = step
+                        model.save_pretrained(best_hf_dir, safe_serialization=True)
+                        export_ternary_checkpoint(model, best_snapped_dir)
+                    if cfg.fast_loop:
+                        t_interval = time.perf_counter()
+
+                history.append(row_log)
+                log_f.write(json.dumps(row_log) + "\n")
+                log_f.flush()
+                if wb_run is not None:
+                    wb_run.log(row_log, step=step)
+
+                if step % cfg.log_every_steps == 0 or is_last:
+                    ppl_msg = f" | val_ppl={row_log['val_ppl']:.2f}" if "val_ppl" in row_log else ""
+                    print(
+                        f"[{cfg.run_name}] step={step}/{total_steps} tokens={tokens_seen:,} "
+                        f"loss={avg_loss:.4f} flip={row_log['ternary_flip_rate']:.5f} "
+                        f"tok/s={row_log['tokens_per_sec']:.0f}{ppl_msg}"
+                    )
+
+                due_by_time = save_interval_sec > 0.0 and (now - last_save_wall) >= save_interval_sec
+                due_by_step = cfg.save_every_steps is not None and (step % cfg.save_every_steps == 0)
+                if due_by_time or due_by_step or is_last:
+                    if not best_hf_dir.exists():
+                        best_step = step
+                        model.save_pretrained(best_hf_dir, safe_serialization=True)
+                        export_ternary_checkpoint(model, best_snapped_dir)
+                    _save_atomic_checkpoint(
+                        latest_ckpt,
+                        {
+                            "step": step,
+                            "tokens_seen": tokens_seen,
+                            "next_eval_tokens": next_eval_tokens,
+                            "best_val_ppl": best_val_ppl,
+                            "best_step": best_step,
+                            "fp16_val_ppl": fp16_val_ppl,
+                            "model_state": model.state_dict(),
+                            "optimizer_state": optimizer.state_dict(),
+                            "scaler_state": scaler.state_dict() if scaler.is_enabled() else {},
+                            "stream_state": stream.state_dict(),
+                            "rng_state": _capture_rng_state(),
+                            "history": history,
+                        },
+                    )
+                    last_save_wall = time.perf_counter()
+                    if cfg.fast_loop:
+                        t_interval = last_save_wall
+    finally:
+        if executor is not None:
+            executor.shutdown(wait=True)
 
     if wb_run is not None:
         wb_run.finish()
@@ -469,6 +586,7 @@ def run_warmup(cfg: WarmupConfig) -> dict[str, Any]:
         "best_step": best_step,
         "best_checkpoint_dir": str(best_hf_dir),
         "best_snapped_dir": str(best_snapped_dir),
+        "opt_flags": cfg.opt_flags(),
         "metrics": metrics,
     }
     record = write_run_card(cfg.run_name, summary)
@@ -505,6 +623,12 @@ def parse_args(argv: list[str] | None = None) -> WarmupConfig:
     p.add_argument("--wandb-mode", choices=["online", "offline", "disabled"], default=WarmupConfig.wandb_mode)
     p.add_argument("--hourly-rate-usd", type=float, default=WarmupConfig.hourly_rate_usd)
     p.add_argument("--inr-per-usd", type=float, default=WarmupConfig.inr_per_usd)
+    p.add_argument("--fast-loop", action="store_true")
+    p.add_argument("--frozen-quant-eval", action="store_true")
+    p.add_argument("--prefetch", action="store_true")
+    p.add_argument("--fused-adamw", action="store_true")
+    p.add_argument("--loss-backend", choices=["torch", "liger"], default=WarmupConfig.loss_backend)
+    p.add_argument("--compile", dest="compile_backbone", action="store_true")
     args = p.parse_args(argv)
     return WarmupConfig(**vars(args))
 

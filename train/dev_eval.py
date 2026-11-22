@@ -13,6 +13,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from transformers import LogitsProcessor, LogitsProcessorList, PreTrainedTokenizerBase
 
+from model.layers import frozen_quant
 from train.distill_data import DistillCollator, DistillDataset
 
 _TOOL_BLOCK_RE = re.compile(r"<tool_call>\s*(.*?)\s*</tool_call>", flags=re.DOTALL)
@@ -34,13 +35,7 @@ def _normalize_json_value(val: Any) -> Any:
 
 
 def extract_parsed_tool_calls(text: str) -> tuple[list[dict[str, Any]] | None, bool]:
-    """Parse <tool_call> JSON blocks from assistant output.
 
-    Returns (calls, malformed):
-      - If no <tool_call> tag appears at all: ([], False)
-      - If every <tool_call> block parses to a dict with str 'name' and dict 'arguments': (calls, False)
-      - Otherwise (unclosed tag, invalid JSON, or wrong structure): (None, True)
-    """
     cleaned = text.replace("<|im_end|>", "").strip()
     if "<tool_call>" not in cleaned and "</tool_call>" not in cleaned:
         return [], False
@@ -90,7 +85,7 @@ def score_prediction(
     gold_calls: list[dict[str, Any]],
     is_irrelevance: bool,
 ) -> dict[str, Any]:
-    """Score one assistant completion for AST exact match and malformed JSON."""
+
     parsed, malformed = extract_parsed_tool_calls(generated_text)
     if is_irrelevance or len(gold_calls) == 0:
         exact = (not malformed) and (parsed == [])
@@ -135,7 +130,7 @@ def _is_valid_completed_call(inner_json: str, specs: dict[str, dict[str, set[str
 
 
 def _extract_top_level_name(s: str) -> str | None:
-    """Extract top-level JSON string value for key 'name' without matching nested keys."""
+
     depth = 0
     in_str = False
     escape = False
@@ -170,7 +165,7 @@ def _extract_top_level_name(s: str) -> str | None:
 
 
 def _is_viable_call_prefix(inner_prefix: str, specs: dict[str, dict[str, set[str]]]) -> bool:
-    """Fast incremental prefix check for JSON inside an open <tool_call> block."""
+
     s = inner_prefix.lstrip()
     if not s:
         return True
@@ -398,11 +393,10 @@ def evaluate_dev(
     gen_batch_size: int = 32,
     max_new_tokens: int = 192,
     eval_grammar: bool = False,
+    frozen_quant_eval: bool = False,
 ) -> dict[str, float]:
-    """Compute plain dev CE, directional first-token accuracy, and greedy AST exact match.
 
-    Primary checkpoint selection metric is `dev_ast_acc` (unconstrained greedy decoding).
-    """
+
     was_training = model.training
     model.eval()
     prev_use_cache = getattr(model.config, "use_cache", True)
@@ -413,7 +407,46 @@ def evaluate_dev(
 
     use_amp = device.type == "cuda" and amp_dtype in ("bf16", "fp16")
     amp_torch_dtype = torch.bfloat16 if amp_dtype == "bf16" else torch.float16
+    fq_ctx = (
+        frozen_quant(model, dtype=amp_torch_dtype if use_amp else None)
+        if frozen_quant_eval
+        else nullcontext()
+    )
+    with fq_ctx:
+        return _evaluate_dev_impl(
+            model=model,
+            tokenizer=tokenizer,
+            dev_ds=dev_ds,
+            device=device,
+            pad_id=pad_id,
+            tc_id=tc_id,
+            use_amp=use_amp,
+            amp_torch_dtype=amp_torch_dtype,
+            batch_size=batch_size,
+            gen_batch_size=gen_batch_size,
+            max_new_tokens=max_new_tokens,
+            eval_grammar=eval_grammar,
+            prev_use_cache=prev_use_cache,
+            was_training=was_training,
+        )
 
+
+def _evaluate_dev_impl(
+    model: nn.Module,
+    tokenizer: PreTrainedTokenizerBase,
+    dev_ds: DistillDataset,
+    device: torch.device,
+    pad_id: int,
+    tc_id: int,
+    use_amp: bool,
+    amp_torch_dtype: torch.dtype,
+    batch_size: int,
+    gen_batch_size: int,
+    max_new_tokens: int,
+    eval_grammar: bool,
+    prev_use_cache: bool,
+    was_training: bool,
+) -> dict[str, float]:
     collator = DistillCollator(
         pad_token_id=pad_id,
         topk_ids=dev_ds.topk_ids,
@@ -422,7 +455,7 @@ def evaluate_dev(
         max_seq_len=dev_ds.max_seq_len,
     )
 
-    # 1. Plain unweighted dev CE + directional first-token accuracy without full-vocab tensor OOM
+
     ce_sum = 0.0
     ce_tokens_total = 0
     notool_first_hits = 0
@@ -476,7 +509,6 @@ def evaluate_dev(
                 tool_first_hits += int(pred0 == tc_id)
                 tool_first_total += 1
 
-    # 2. Unconstrained greedy AST exact match (primary checkpoint selection metric)
     model.config.use_cache = True
     ast_acc, malformed_rate, by_src_acc, _ = _run_greedy_ast_pass(
         model=model,
@@ -501,7 +533,6 @@ def evaluate_dev(
     for src, acc in by_src_acc.items():
         metrics[f"dev_acc/{src}"] = acc
 
-    # 3. Optional schema-constrained pass (secondary diagnostic only)
     if eval_grammar:
         g_acc, g_mal, _, fallbacks = _run_greedy_ast_pass(
             model=model,
@@ -532,6 +563,7 @@ def evaluate_shard_ppl(
     batch_size: int = 8,
     amp_dtype: str = "bf16",
     pos_chunk_size: int = 256,
+    frozen_quant_eval: bool = False,
 ) -> float:
     """Compute held-out perplexity on a (N, seq_len) token array in memory-safe chunks."""
     was_training = model.training
@@ -545,39 +577,45 @@ def evaluate_shard_ppl(
     base_transformer = getattr(model, "model", None)
     lm_head = getattr(model, "lm_head", None)
 
+    fq_ctx = (
+        frozen_quant(model, dtype=amp_torch_dtype if use_amp else None)
+        if frozen_quant_eval
+        else nullcontext()
+    )
     nll_sum = 0.0
     tok_count = 0
-    for start in range(0, len(sequences), batch_size):
-        batch = torch.from_numpy(
-            np.asarray(sequences[start : start + batch_size], dtype=np.int64)
-        ).to(device)
-        shift_labels = batch[:, 1:]
-        seq_t = shift_labels.shape[1]
+    with fq_ctx:
+        for start in range(0, len(sequences), batch_size):
+            batch = torch.from_numpy(
+                np.asarray(sequences[start : start + batch_size], dtype=np.int64)
+            ).to(device)
+            shift_labels = batch[:, 1:]
+            seq_t = shift_labels.shape[1]
 
-        amp_ctx = torch.amp.autocast(device_type="cuda", dtype=amp_torch_dtype) if use_amp else nullcontext()
-        with amp_ctx:
-            if base_transformer is not None and lm_head is not None:
-                hidden = base_transformer(input_ids=batch, use_cache=False).last_hidden_state[:, :-1, :]
-                for t0 in range(0, seq_t, pos_chunk_size):
-                    t1 = min(t0 + pos_chunk_size, seq_t)
-                    z_chunk = lm_head(hidden[:, t0:t1, :]).float()
-                    y_chunk = shift_labels[:, t0:t1]
+            amp_ctx = torch.amp.autocast(device_type="cuda", dtype=amp_torch_dtype) if use_amp else nullcontext()
+            with amp_ctx:
+                if base_transformer is not None and lm_head is not None:
+                    hidden = base_transformer(input_ids=batch, use_cache=False).last_hidden_state[:, :-1, :]
+                    for t0 in range(0, seq_t, pos_chunk_size):
+                        t1 = min(t0 + pos_chunk_size, seq_t)
+                        z_chunk = lm_head(hidden[:, t0:t1, :]).float()
+                        y_chunk = shift_labels[:, t0:t1]
+                        loss = F.cross_entropy(
+                            z_chunk.reshape(-1, z_chunk.size(-1)),
+                            y_chunk.reshape(-1),
+                            reduction="sum",
+                        )
+                        nll_sum += float(loss.item())
+                        tok_count += int(y_chunk.numel())
+                else:
+                    logits = model(input_ids=batch).logits[:, :-1, :].float()
                     loss = F.cross_entropy(
-                        z_chunk.reshape(-1, z_chunk.size(-1)),
-                        y_chunk.reshape(-1),
+                        logits.reshape(-1, logits.size(-1)),
+                        shift_labels.reshape(-1),
                         reduction="sum",
                     )
                     nll_sum += float(loss.item())
-                    tok_count += int(y_chunk.numel())
-            else:
-                logits = model(input_ids=batch).logits[:, :-1, :].float()
-                loss = F.cross_entropy(
-                    logits.reshape(-1, logits.size(-1)),
-                    shift_labels.reshape(-1),
-                    reduction="sum",
-                )
-                nll_sum += float(loss.item())
-                tok_count += int(shift_labels.numel())
+                    tok_count += int(shift_labels.numel())
 
     model.config.use_cache = prev_use_cache
     if was_training:

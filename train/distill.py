@@ -1,4 +1,3 @@
-"""Stage 2 distillation & baseline runner for variants C (FP16 KL+CE), E (Ternary CE), and F (Ternary KL+CE)."""
 from __future__ import annotations
 
 import argparse
@@ -14,6 +13,7 @@ from typing import Any
 import numpy as np
 import torch
 import torch.nn as nn
+from torch.utils.data import DataLoader
 from transformers import AutoTokenizer, Qwen3ForCausalLM
 
 from model import BitLinear, export_ternary_checkpoint, load_ternary, patch_qwen3
@@ -21,7 +21,7 @@ from train.config import TrainConfig
 from train.dev_eval import evaluate_dev
 from train.distill_data import DistillCollator, DistillDataset, LengthBucketBatchSampler
 from train.engine import bitlinear_diagnostics, build_optimizer, resolve_amp_dtype
-from train.loss import compute_distill_loss
+from train.loss import compute_distill_loss, compute_distill_loss_from_hidden
 from train.run_card import write_run_card
 
 
@@ -61,9 +61,27 @@ class DistillConfig:
     wandb_mode: str = "offline"
     hourly_rate_usd: float = 0.71
     inr_per_usd: float = 94.0
+    # Opt-in Tier A / Tier B performance flags (all off by default)
+    fast_loop: bool = False
+    masked_lm_head: bool = False
+    frozen_quant_eval: bool = False
+    num_workers: int = 0
+    fused_adamw: bool = False
+    compile_backbone: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+    def opt_flags(self) -> dict[str, Any]:
+        return {
+            "fast_loop": self.fast_loop,
+            "masked_lm_head": self.masked_lm_head,
+            "frozen_quant_eval": self.frozen_quant_eval,
+            "num_workers": self.num_workers,
+            "fused_adamw": self.fused_adamw,
+            "compile_backbone": self.compile_backbone,
+            "grad_checkpointing": self.grad_checkpointing,
+        }
 
 
 def _load_variant_model(cfg: DistillConfig) -> Qwen3ForCausalLM:
@@ -99,7 +117,9 @@ def _load_variant_model(cfg: DistillConfig) -> Qwen3ForCausalLM:
     return model
 
 
-def _build_fp16_optimizer(model: nn.Module, lr: float, weight_decay: float) -> torch.optim.AdamW:
+def _build_fp16_optimizer(
+    model: nn.Module, lr: float, weight_decay: float, fused: bool = False
+) -> torch.optim.AdamW:
     decay, no_decay = [], []
     for name, p in model.named_parameters():
         if not p.requires_grad:
@@ -108,13 +128,17 @@ def _build_fp16_optimizer(model: nn.Module, lr: float, weight_decay: float) -> t
             no_decay.append(p)
         else:
             decay.append(p)
+    all_params = decay + no_decay
+    use_fused = bool(fused) and bool(all_params) and all(p.is_cuda for p in all_params)
+    kwargs: dict[str, Any] = {"betas": (0.9, 0.95), "eps": 1e-8}
+    if use_fused:
+        kwargs["fused"] = True
     return torch.optim.AdamW(
         [
             {"params": decay, "lr": lr, "weight_decay": weight_decay},
             {"params": no_decay, "lr": lr, "weight_decay": 0.0},
         ],
-        betas=(0.9, 0.95),
-        eps=1e-8,
+        **kwargs,
     )
 
 
@@ -147,8 +171,7 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
     if variant not in ("C", "E", "F"):
         raise ValueError(f"Unknown variant {cfg.variant!r}; expected 'C', 'E', or 'F'")
 
-    # Variant C (FP16 ceiling) and Variant F (Ternary) share the identical KL+CE loss;
-    # Variant E is the CE-only ternary ablation.
+
     effective_kl_weight = 0.0 if variant == "E" else float(cfg.kl_weight)
     effective_lr = float(cfg.lr) if cfg.lr is not None else (2e-5 if variant == "C" else 2e-4)
 
@@ -208,7 +231,9 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
 
     if variant == "C":
-        optimizer = _build_fp16_optimizer(model, lr=effective_lr, weight_decay=cfg.weight_decay)
+        optimizer = _build_fp16_optimizer(
+            model, lr=effective_lr, weight_decay=cfg.weight_decay, fused=cfg.fused_adamw
+        )
         base_lrs = [effective_lr, effective_lr]
     else:
         opt_cfg = TrainConfig(
@@ -216,7 +241,7 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
             subln_lr_mult=cfg.subln_lr_mult,
             weight_decay=cfg.weight_decay,
         )
-        optimizer = build_optimizer(model, opt_cfg)
+        optimizer = build_optimizer(model, opt_cfg, fused=cfg.fused_adamw)
         base_lrs = [effective_lr, effective_lr, effective_lr * cfg.subln_lr_mult]
 
     assert len(optimizer.param_groups) == len(base_lrs), (
@@ -224,6 +249,10 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
     )
 
     scaler = torch.amp.GradScaler("cuda", enabled=(use_amp and amp_dtype == "fp16"))
+
+    compiled_backbone: nn.Module | None = None
+    if cfg.compile_backbone and device.type == "cuda":
+        compiled_backbone = torch.compile(model.model, dynamic=True)
 
     out_dir = Path(cfg.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -246,18 +275,31 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
 
     epoch = 0
     sampler.set_epoch(epoch)
-    batch_iter = iter(sampler)
+    use_loader = cfg.num_workers > 0
+    loader = (
+        DataLoader(
+            train_ds,
+            batch_sampler=sampler,
+            num_workers=cfg.num_workers,
+            pin_memory=(device.type == "cuda"),
+            collate_fn=collator,
+            persistent_workers=True,
+        )
+        if use_loader
+        else None
+    )
+    batch_iter = iter(loader) if loader is not None else iter(sampler)
 
     def next_micro_batch() -> dict[str, Any]:
         nonlocal epoch, batch_iter
         try:
-            idxs = next(batch_iter)
+            item = next(batch_iter)
         except StopIteration:
             epoch += 1
             sampler.set_epoch(epoch)
-            batch_iter = iter(sampler)
-            idxs = next(batch_iter)
-        return collator([train_ds[i] for i in idxs])
+            batch_iter = iter(loader) if loader is not None else iter(sampler)
+            item = next(batch_iter)
+        return item if use_loader else collator([train_ds[i] for i in item])
 
     prev_signs: dict[str, torch.Tensor] = {}
     history: list[dict[str, Any]] = []
@@ -268,13 +310,17 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
     tokens_seen = 0
     timed_tokens = 0
     timed_sec = 0.0
+    t_interval = time.perf_counter()
+    interval_tokens = 0
+    non_blocking = use_loader and (device.type == "cuda")
 
     model.train()
     with metrics_jsonl.open("a", encoding="utf-8", buffering=1) as log_f:
         for step in range(1, total_steps + 1):
-            if device.type == "cuda":
-                torch.cuda.synchronize(device)
-            t_step = time.perf_counter()
+            if not cfg.fast_loop:
+                if device.type == "cuda":
+                    torch.cuda.synchronize(device)
+                t_step = time.perf_counter()
 
             optimizer.zero_grad(set_to_none=True)
             lr_mult = _lr_scale(step - 1, total_steps, warmup_steps)
@@ -290,18 +336,19 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
 
             ce_weighted_sum = 0.0
             kl_weighted_sum = 0.0
+            ce_weighted_gpu = torch.zeros((), device=device, dtype=torch.float32) if cfg.fast_loop else None
+            kl_weighted_gpu = torch.zeros((), device=device, dtype=torch.float32) if cfg.fast_loop else None
             step_input_tokens = 0
 
             for mb in micro_batches:
-                input_ids = mb["input_ids"].to(device)
-                attention_mask = mb["attention_mask"].to(device)
-                labels = mb["labels"].to(device)
-                weights = mb["target_weights"].to(device)
-                topk_ids = mb["topk_ids"].to(device)
-                topk_lps = mb["topk_logprobs"].to(device)
-                is_irrel = mb["is_irrelevance"].to(device)
-
-                step_input_tokens += int(attention_mask.sum().item())
+                step_input_tokens += int(mb["attention_mask"].sum().item())
+                input_ids = mb["input_ids"].to(device, non_blocking=non_blocking)
+                attention_mask = mb["attention_mask"].to(device, non_blocking=non_blocking)
+                labels = mb["labels"].to(device, non_blocking=non_blocking)
+                weights = mb["target_weights"].to(device, non_blocking=non_blocking)
+                topk_ids = mb["topk_ids"].to(device, non_blocking=non_blocking)
+                topk_lps = mb["topk_logprobs"].to(device, non_blocking=non_blocking)
+                is_irrel = mb["is_irrelevance"].to(device, non_blocking=non_blocking)
 
                 amp_ctx = (
                     torch.amp.autocast(device_type="cuda", dtype=amp_torch_dtype)
@@ -309,18 +356,44 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
                     else nullcontext()
                 )
                 with amp_ctx:
-                    logits = model(input_ids=input_ids, attention_mask=attention_mask, use_cache=False).logits
-                    bd = compute_distill_loss(
-                        logits=logits,
-                        labels=labels,
-                        target_weights=weights,
-                        topk_ids=topk_ids,
-                        topk_logprobs=topk_lps,
-                        is_irrelevance=is_irrel,
-                        ce_weight=cfg.ce_weight,
-                        kl_weight=effective_kl_weight,
-                        temperature=cfg.temperature,
-                    )
+                    if cfg.masked_lm_head:
+                        backbone = compiled_backbone if compiled_backbone is not None else model.model
+                        hidden = backbone(
+                            input_ids=input_ids, attention_mask=attention_mask, use_cache=False
+                        ).last_hidden_state
+                        bd = compute_distill_loss_from_hidden(
+                            hidden=hidden,
+                            lm_head=model.lm_head,
+                            labels=labels,
+                            target_weights=weights,
+                            topk_ids=topk_ids,
+                            topk_logprobs=topk_lps,
+                            is_irrelevance=is_irrel,
+                            ce_weight=cfg.ce_weight,
+                            kl_weight=effective_kl_weight,
+                            temperature=cfg.temperature,
+                        )
+                    else:
+                        if compiled_backbone is not None:
+                            hidden = compiled_backbone(
+                                input_ids=input_ids, attention_mask=attention_mask, use_cache=False
+                            ).last_hidden_state
+                            logits = model.lm_head(hidden)
+                        else:
+                            logits = model(
+                                input_ids=input_ids, attention_mask=attention_mask, use_cache=False
+                            ).logits
+                        bd = compute_distill_loss(
+                            logits=logits,
+                            labels=labels,
+                            target_weights=weights,
+                            topk_ids=topk_ids,
+                            topk_logprobs=topk_lps,
+                            is_irrelevance=is_irrel,
+                            ce_weight=cfg.ce_weight,
+                            kl_weight=effective_kl_weight,
+                            temperature=cfg.temperature,
+                        )
                     ce_scale = bd.num_ce_tokens / max(1, step_ce_tokens)
                     kl_scale = bd.num_kl_tokens / max(1, step_kl_tokens)
                     scaled_loss = (cfg.ce_weight * bd.ce * ce_scale) + (
@@ -328,27 +401,62 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
                     )
 
                 scaler.scale(scaled_loss).backward()
-                ce_weighted_sum += float(bd.ce.item()) * bd.num_ce_tokens
-                kl_weighted_sum += float(bd.kl.item()) * bd.num_kl_tokens
+                if cfg.fast_loop and ce_weighted_gpu is not None and kl_weighted_gpu is not None:
+                    ce_weighted_gpu = ce_weighted_gpu + bd.ce.detach().float() * bd.num_ce_tokens
+                    kl_weighted_gpu = kl_weighted_gpu + bd.kl.detach().float() * bd.num_kl_tokens
+                else:
+                    ce_weighted_sum += float(bd.ce.item()) * bd.num_ce_tokens
+                    kl_weighted_sum += float(bd.kl.item()) * bd.num_kl_tokens
 
             scaler.unscale_(optimizer)
-            grad_norm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.max_grad_norm).item())
-            diag = bitlinear_diagnostics(model, prev_signs) if variant != "C" else {}
+            grad_norm_t = torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.max_grad_norm)
+
+            is_last = step == total_steps
+            is_log_step = (step == 1) or (step % cfg.log_every_steps == 0) or is_last
+            if variant == "C":
+                diag = {}
+            elif cfg.fast_loop:
+                diag = bitlinear_diagnostics(model, prev_signs, cpu_cache=True) if is_log_step else {}
+            else:
+                diag = bitlinear_diagnostics(model, prev_signs, cpu_cache=False)
+
             scaler.step(optimizer)
             scaler.update()
 
-            if device.type == "cuda":
-                torch.cuda.synchronize(device)
-            dt = max(1e-6, time.perf_counter() - t_step)
             tokens_seen += step_input_tokens
-            if step > 1 or total_steps <= 2:
-                timed_tokens += step_input_tokens
-                timed_sec += dt
+            if cfg.fast_loop:
+                interval_tokens += step_input_tokens
+                if is_log_step:
+                    if device.type == "cuda":
+                        torch.cuda.synchronize(device)
+                    now = time.perf_counter()
+                    dt_int = max(1e-6, now - t_interval)
+                    step_tok_per_sec = interval_tokens / dt_int
+                    if step > 1 or total_steps <= 2:
+                        timed_tokens += interval_tokens
+                        timed_sec += dt_int
+                    t_interval = now
+                    interval_tokens = 0
+                else:
+                    step_tok_per_sec = timed_tokens / max(1e-6, timed_sec) if timed_tokens > 0 else 0.0
+                ce_weighted_sum = float(ce_weighted_gpu.item())
+                kl_weighted_sum = float(kl_weighted_gpu.item())
+                grad_norm = float(grad_norm_t.item())
+            else:
+                if device.type == "cuda":
+                    torch.cuda.synchronize(device)
+                dt = max(1e-6, time.perf_counter() - t_step)
+                if step > 1 or total_steps <= 2:
+                    timed_tokens += step_input_tokens
+                    timed_sec += dt
+                step_tok_per_sec = step_input_tokens / dt
+                grad_norm = float(grad_norm_t.item())
 
             step_ce = ce_weighted_sum / max(1, step_ce_tokens)
             step_kl = kl_weighted_sum / max(1, step_kl_tokens) if step_kl_tokens > 0 else 0.0
             step_total = cfg.ce_weight * step_ce + effective_kl_weight * step_kl
 
+            flip_val = diag.get("ternary_flip_rate", 0.0)
             row_log: dict[str, Any] = {
                 "step": step,
                 "epoch": epoch,
@@ -359,11 +467,12 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
                 "num_ce_tokens": step_ce_tokens,
                 "num_kl_tokens": step_kl_tokens,
                 "grad_norm": grad_norm,
-                "ternary_flip_rate": diag.get("ternary_flip_rate", 0.0),
-                "tokens_per_sec": step_input_tokens / dt,
+                "ternary_flip_rate": flip_val,
+                "tokens_per_sec": step_tok_per_sec,
             }
+            if cfg.fast_loop and "ternary_flip_rate" in diag:
+                row_log["flip_rate_per_interval"] = flip_val
 
-            is_last = step == total_steps
             if step % cfg.eval_every_steps == 0 or is_last:
                 dev_metrics = evaluate_dev(
                     model=model,
@@ -375,6 +484,7 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
                     gen_batch_size=cfg.dev_gen_batch_size,
                     max_new_tokens=cfg.dev_max_new_tokens,
                     eval_grammar=cfg.eval_grammar,
+                    frozen_quant_eval=cfg.frozen_quant_eval,
                 )
                 row_log.update(dev_metrics)
 
@@ -388,6 +498,8 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
                     model.save_pretrained(best_hf_dir, safe_serialization=True)
                     if variant != "C":
                         export_ternary_checkpoint(model, best_snapped_dir)
+                if cfg.fast_loop:
+                    t_interval = time.perf_counter()
 
             history.append(row_log)
             log_f.write(json.dumps(row_log) + "\n")
@@ -439,6 +551,7 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
         "best_step": best_step,
         "best_checkpoint_dir": str(best_hf_dir),
         "best_snapped_dir": str(best_snapped_dir) if variant != "C" else None,
+        "opt_flags": cfg.opt_flags(),
         "metrics": best_dev_metrics,
     }
     record = write_run_card(cfg.run_name, summary)
@@ -482,6 +595,12 @@ def parse_args(argv: list[str] | None = None) -> DistillConfig:
     p.add_argument("--wandb-mode", choices=["online", "offline", "disabled"], default=DistillConfig.wandb_mode)
     p.add_argument("--hourly-rate-usd", type=float, default=DistillConfig.hourly_rate_usd)
     p.add_argument("--inr-per-usd", type=float, default=DistillConfig.inr_per_usd)
+    p.add_argument("--fast-loop", action="store_true")
+    p.add_argument("--masked-lm-head", action="store_true")
+    p.add_argument("--frozen-quant-eval", action="store_true")
+    p.add_argument("--num-workers", type=int, default=DistillConfig.num_workers)
+    p.add_argument("--fused-adamw", action="store_true")
+    p.add_argument("--compile", dest="compile_backbone", action="store_true")
     args = p.parse_args(argv)
     return DistillConfig(**vars(args))
 

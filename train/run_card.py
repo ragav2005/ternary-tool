@@ -1,4 +1,3 @@
-"""Run-card serialization (JSON, Markdown, and JSONL ledger) for Phase 4 runs."""
 from __future__ import annotations
 
 import json
@@ -59,13 +58,19 @@ def write_run_card(
         f"- **Loss Weights:** `ce_weight={record.get('ce_weight', 1.0)}`, `kl_weight={record.get('kl_weight', 0.0)}`",
         f"- **Throughput & VRAM:** `{record.get('tokens_per_sec', 0.0):.1f} tok/s`, peak VRAM `{record.get('peak_vram_gb', 0.0):.2f} GB`",
         f"- **Checkpoint:** `{record.get('best_checkpoint_dir', 'N/A')}` (best step `{record.get('best_step', 'N/A')}`)",
-        "",
-        "## Metrics",
-        "```json",
-        json.dumps(record.get("metrics", {}), indent=2),
-        "```",
-        "",
     ]
+    if "opt_flags" in record:
+        md_lines.append(f"- **Opt Flags:** `{json.dumps(record['opt_flags'], sort_keys=True)}`")
+    md_lines.extend(
+        [
+            "",
+            "## Metrics",
+            "```json",
+            json.dumps(record.get("metrics", {}), indent=2),
+            "```",
+            "",
+        ]
+    )
     md_path = out_dir / f"{run_name}.md"
     md_path.write_text("\n".join(md_lines), encoding="utf-8")
 

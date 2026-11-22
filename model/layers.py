@@ -1,5 +1,6 @@
-"""BitLinear and SubLN modules for ternary Qwen3."""
 from __future__ import annotations
+
+from contextlib import contextmanager
 
 import torch
 import torch.nn as nn
@@ -19,9 +20,10 @@ class BitLinear(nn.Linear):
     def __init__(self, in_features, out_features, bias=False, device=None, dtype=None):
         super().__init__(in_features, out_features, bias=bias, device=device, dtype=dtype)
         self.quantize: bool = True
-        # True when self.weight already holds {-gamma, 0, +gamma} (a reloaded export).
-        # Re-running absmean on snapped weights shrinks mean(|w|) by the non-zero fraction (~0.7).
+
         self.weights_snapped: bool = False
+
+        self._frozen_weight: torch.Tensor | None = None
 
     @classmethod
     def from_linear(cls, linear: nn.Linear) -> BitLinear:
@@ -43,10 +45,51 @@ class BitLinear(nn.Linear):
         if not self.quantize:
             return F.linear(x, self.weight.to(x.dtype), b)
 
-        x_q = x + (absmax_quantize_activations(x) - x).detach()
+        with torch.no_grad():
+            x_q_val = absmax_quantize_activations(x)
+        x_q = x + (x_q_val - x).detach()
+
+        if self._frozen_weight is not None:
+            if torch.is_grad_enabled() and self.weight.requires_grad:
+                raise RuntimeError("frozen_quant is active during a grad-enabled forward pass")
+            w_eff = (
+                self._frozen_weight
+                if self._frozen_weight.dtype == x_q.dtype
+                else self._frozen_weight.to(x_q.dtype)
+            )
+            return F.linear(x_q, w_eff, b)
+
         if self.weights_snapped:
             return F.linear(x_q, self.weight.to(x_q.dtype), b)
 
-        w_q, _ = absmean_quantize_weights(self.weight)
-        w_q = self.weight + (w_q - self.weight).detach()
+        with torch.no_grad():
+            w_q_val, _ = absmean_quantize_weights(self.weight)
+        w_q = self.weight + (w_q_val - self.weight).detach()
         return F.linear(x_q, w_q.to(x_q.dtype), b)
+
+
+@contextmanager
+def frozen_quant(model: nn.Module, dtype: torch.dtype | None = None):
+    """Cache quantized ternary weights once across BitLinear modules for eval/generation.
+
+    Does not mutate FP32 shadow weights or alter state_dict() keys. Always clears
+    cached tensors on exit.
+    """
+    bit_layers = [m for m in model.modules() if isinstance(m, BitLinear)]
+    prev_frozen = [m._frozen_weight for m in bit_layers]
+    try:
+        with torch.no_grad():
+            for m in bit_layers:
+                if not m.quantize:
+                    m._frozen_weight = None
+                    continue
+                if m.weights_snapped:
+                    w_eff = m.weight.detach()
+                else:
+                    w_q_val, _ = absmean_quantize_weights(m.weight)
+                    w_eff = (m.weight + (w_q_val - m.weight)).detach()
+                m._frozen_weight = w_eff.to(dtype) if dtype is not None else w_eff
+        yield model
+    finally:
+        for m, prev in zip(bit_layers, prev_frozen):
+            m._frozen_weight = prev
