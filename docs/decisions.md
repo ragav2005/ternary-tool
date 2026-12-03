@@ -36,12 +36,12 @@
   - Length filtering (dropped, no truncation): `p50=456`, `p90=862`, `p95=1013`, `p99=1284`, `max=2493` -> dropped `144` rows above `max_seq_len=1284`.
 - **Integrity audit (`data.audit_dataset`):** `PASS` — zero BPE boundary splits, zero undeclared tools or arg keys, zero missing required arguments, zero non-standard JSON Schema types, zero span-weight defects, and zero intra-train prompt collisions.
 
-## Phase 3 (Weeks 6 & 7) Closeout — 2026-11-28
+## Phase 3 (Weeks 6 & 7) Closeout
 - **Distillation dataset (`week6_v1`):** 10,000 rows (`6,000` xLAM-60k, `2,000` xLAM-irrelevance, `2,000` Hermes), `450,277` target assistant tokens, `0` BFCL overlap across 5,251 benchmark items.
 - **Warm-up corpus (`warmup_0.5b`):** `499,998,720` tokens across `20` `uint32` shards (`244,140 x 2048`, `<|endoftext|>` ID `151643`), actual mix `69.3%` English / `28.3%` code / `2.5%` JSON-structured; versioned on Hugging Face.
 - **Whiteboard eval (`eval/whiteboard_test.jsonl`):** `160` hand-authored cases (`40` simple, `45` multiple, `40` parallel, `35` no-tool), 20-case review completed (`eval/review_20.md`).
 - **Teacher logit cache (`week7_teacher_cache`):** `Qwen/Qwen3-4B` (`fp16`, full-vocab `log_softmax` top-32, `max_top32_prob_mass=1.0009`), agreement overall `0.9582` / tool-span `0.9813` (`hermes`: `0.9887`, `xlam_60k`: `0.9788`); archived locally and in `ragavvignes/ternary-tool-week6-distill`.
-## Phase 3 (Weeks 6 & 7) Closeout — 2026-11-28
+## Phase 3 (Weeks 6 & 7) Closeout
 
 ### 1. Training Dataset (`data/processed/week6_v1/train.jsonl`)
 - **Final split & token totals:** `10,000` rows (`6,000` `xlam_60k`, `2,000` `xlam_irrelevance`, `2,000` `hermes`), `5,076,973` total tokens, `450,277` assistant target tokens (`seed=42`).
@@ -89,3 +89,8 @@
 - **Selected Peak LR:** `1.5e-4`. Won at both `10M` and `20M` validation checkpoints and led in every 50-step window of the second half. `5e-4` degraded perplexity by ~30% and was eliminated.
 - **Throughput Note:** All three runs ran solo on the L4. The `1,689` vs `~2,750 tok/s` difference came solely from disabling gradient checkpointing (`bs=1, ga=16, --no-grad-checkpointing`) on `3e-4` and `5e-4`. Throughput optimization will be benchmarked before launching the full `500M` warm-up.
 - **Caveat (Lower Grid Edge):** `1.5e-4` is the lowest learning rate tested; `5e-5` from the original plan was not run because the `1.5e-4`–`3e-4` region is already flat (`1.5%` gap), cosine decay naturally spends the second half below `7.5e-5`, and overly small step sizes can stall early ternary flips on a `500M`-token horizon.
+
+
+## Stage 1 Full Warm-Up (`stage1-warmup-500m-lr15e4`)
+- **Result:** Completed `500.01M` tokens (`step 15,259`, `lr=1.5e-4`, `seed=42`, git commit `2435ba9`) on NVIDIA L4 (`asia-south1-b`), hitting `best_val_ppl = 22.23` vs FP16 Qwen3-0.6B `21.64` (`+0.58` PPL / `+2.7%`), `final_train_loss = 2.3091`, and `flip = 0.00000`.
+- **Selected checkpoint:** `best_hf` (`step 15,259`) as the Stage 3 distillation initialization checkpoint for Runs F and E.
