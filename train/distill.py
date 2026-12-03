@@ -497,7 +497,7 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
                     best_dev_metrics = dict(dev_metrics)
                     model.save_pretrained(best_hf_dir, safe_serialization=True)
                     if variant != "C":
-                        export_ternary_checkpoint(model, best_snapped_dir)
+                        export_ternary_checkpoint(model, best_snapped_dir, tokenizer=tokenizer)
                 if cfg.fast_loop:
                     t_interval = time.perf_counter()
 

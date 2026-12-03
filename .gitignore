@@ -27,3 +27,4 @@ export/week5*
 data/cache/
 data/processed/
 data/splits/week6_v1_split.json
+eval/bfcl_runs/score/Qwen_Qwen3-0.6B-FC/non_live/
