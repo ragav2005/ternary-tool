@@ -222,3 +222,97 @@ def test_distill_variants_c_e_f_and_checkpoint_export(tmp_path: Path, monkeypatc
         else:
             assert res["kl_weight"] == 0.5
             assert (tmp_path / "out-F/best_snapped/config.json").exists()
+
+
+def test_distill_atomic_checkpoint_and_resume(tmp_path: Path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    model_dir = _tiny_qwen3_dir(tmp_path)
+
+    train_jsonl = tmp_path / "train.jsonl"
+    cache_dir = tmp_path / "cache"
+    split_path = tmp_path / "split.json"
+    cache_dir.mkdir()
+
+    rng = np.random.default_rng(29)
+    rows = []
+    offsets = [0]
+    all_ids, all_lps = [], []
+    for i in range(6):
+        p_ids = [3, 4, 5, 6]
+        t_ids = [9, 10, 11, 2]
+        rows.append(
+            {
+                "id": f"ex_{i}",
+                "source": "xlam_60k",
+                "tools": [{"type": "function", "function": {"name": "f", "parameters": {"type": "object", "properties": {}}}}],
+                "tool_calls": [{"name": "f", "arguments": {}}],
+                "prompt_text": "p",
+                "target_text": '<tool_call>\n{"name": "f", "arguments": {}}\n</tool_call>',
+                "prompt_ids": p_ids,
+                "target_ids": t_ids,
+                "target_weights": [1.0, 2.0, 2.0, 1.0],
+            }
+        )
+        t_len = len(t_ids)
+        row_ids = np.stack([rng.permutation(64)[:32] for _ in range(t_len)]).astype(np.int32)
+        full = rng.normal(0, 1.5, size=(t_len, 64))
+        full = full - np.log(np.exp(full).sum(-1, keepdims=True))
+        all_ids.append(row_ids)
+        all_lps.append(np.take_along_axis(full, row_ids, axis=1).astype(np.float16))
+        offsets.append(offsets[-1] + t_len)
+
+    train_jsonl.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+    np.save(cache_dir / "offsets.npy", np.array(offsets, dtype=np.int64))
+    np.save(cache_dir / "topk_ids.npy", np.concatenate(all_ids, axis=0))
+    np.save(cache_dir / "topk_logprobs.npy", np.concatenate(all_lps, axis=0))
+    split_path.write_text(
+        json.dumps({"train_indices": [0, 1, 2, 3], "dev_indices": [4, 5], "dropped_indices": []}),
+        encoding="utf-8",
+    )
+
+    class DummyTok:
+        pad_token_id = 0
+        eos_token_id = 2
+        def convert_tokens_to_ids(self, tok_str: str) -> int:
+            return 9 if tok_str == "<tool_call>" else 10
+        def decode(self, ids, skip_special_tokens: bool = False) -> str:
+            return "no"
+
+    def _cfg(out_dir: str, max_steps: int) -> DistillConfig:
+        return DistillConfig(
+            run_name=out_dir,
+            variant="F",
+            model_name_or_path=str(model_dir),
+            train_jsonl=str(train_jsonl),
+            cache_dir=str(cache_dir),
+            split_path=str(split_path),
+            max_seq_len=64,
+            max_steps=max_steps,
+            batch_size=2,
+            grad_accum_steps=1,
+            lr=1e-4,
+            amp_dtype="fp32",
+            grad_checkpointing=False,
+            eval_every_steps=2,
+            dev_batch_size=2,
+            dev_gen_batch_size=2,
+            dev_max_new_tokens=4,
+            save_every_minutes=999.0,
+            save_every_steps=2,
+            resume=True,
+            wandb_mode="disabled",
+            output_dir=out_dir,
+        )
+
+    run_distill(_cfg("uninterrupted", max_steps=4), tokenizer=DummyTok())
+    run_distill(_cfg("resumed", max_steps=2), tokenizer=DummyTok())
+    assert (tmp_path / "resumed" / "checkpoint_latest.pt").exists()
+    run_distill(_cfg("resumed", max_steps=4), tokenizer=DummyTok())
+
+    h_full = json.loads((tmp_path / "uninterrupted" / "history.json").read_text(encoding="utf-8"))
+    h_res = json.loads((tmp_path / "resumed" / "history.json").read_text(encoding="utf-8"))
+    assert len(h_full) == len(h_res) == 4
+    for r1, r2 in zip(h_full, h_res):
+        assert r1["step"] == r2["step"]
+        assert r1["epoch"] == r2["epoch"]
+        assert abs(r1["loss_total"] - r2["loss_total"]) < 1e-5

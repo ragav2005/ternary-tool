@@ -68,6 +68,9 @@ class DistillConfig:
     num_workers: int = 0
     fused_adamw: bool = False
     compile_backbone: bool = False
+    save_every_minutes: float = 15.0
+    save_every_steps: int | None = None
+    resume: bool = True
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -147,6 +150,32 @@ def _lr_scale(step: int, total_steps: int, warmup_steps: int) -> float:
         return float(step + 1) / float(max(1, warmup_steps))
     progress = float(step - warmup_steps) / float(max(1, total_steps - warmup_steps))
     return 0.5 * (1.0 + math.cos(math.pi * min(1.0, progress)))
+
+
+def _capture_rng_state() -> dict[str, Any]:
+    state: dict[str, Any] = {
+        "python": random.getstate(),
+        "numpy": np.random.get_state(),
+        "torch": torch.get_rng_state(),
+    }
+    if torch.cuda.is_available():
+        state["cuda"] = torch.cuda.get_rng_state_all()
+    return state
+
+
+def _restore_rng_state(state: dict[str, Any]) -> None:
+    random.setstate(state["python"])
+    np.random.set_state(state["numpy"])
+    torch.set_rng_state(state["torch"])
+    if torch.cuda.is_available() and "cuda" in state:
+        torch.cuda.set_rng_state_all(state["cuda"])
+
+
+def _save_atomic_checkpoint(path: Path, payload: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".pt.tmp")
+    torch.save(payload, tmp)
+    tmp.replace(path)
 
 
 def _init_wandb(cfg: DistillConfig, resolved_config: dict[str, Any]):
@@ -256,10 +285,51 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
 
     out_dir = Path(cfg.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    latest_ckpt = out_dir / "checkpoint_latest.pt"
     best_hf_dir = out_dir / "best_hf"
     best_snapped_dir = out_dir / "best_snapped"
     metrics_jsonl = out_dir / "metrics.jsonl"
-    if metrics_jsonl.exists():
+
+    start_step = 0
+    epoch = 0
+    epoch_batch_idx = 0
+    history: list[dict[str, Any]] = []
+    best_dev_ast_acc = -1.0
+    best_dev_ce = float("inf")
+    best_step = 0
+    best_dev_metrics: dict[str, float] = {}
+    tokens_seen = 0
+
+    if cfg.resume and latest_ckpt.exists():
+        ckpt = torch.load(latest_ckpt, map_location="cpu", weights_only=False)
+        model.load_state_dict(ckpt["model_state"])
+        optimizer.load_state_dict(ckpt["optimizer_state"])
+        if "scaler_state" in ckpt and scaler.is_enabled():
+            scaler.load_state_dict(ckpt["scaler_state"])
+        if "rng_state" in ckpt:
+            _restore_rng_state(ckpt["rng_state"])
+        start_step = int(ckpt["step"])
+        epoch = int(ckpt.get("epoch", 0))
+        epoch_batch_idx = int(ckpt.get("epoch_batch_idx", 0))
+        tokens_seen = int(ckpt.get("tokens_seen", 0))
+        best_dev_ast_acc = float(ckpt.get("best_dev_ast_acc", -1.0))
+        best_dev_ce = float(ckpt.get("best_dev_ce", float("inf")))
+        best_step = int(ckpt.get("best_step", 0))
+        best_dev_metrics = dict(ckpt.get("best_dev_metrics", {}))
+        if metrics_jsonl.exists():
+            kept_lines: list[str] = []
+            for raw_line in metrics_jsonl.read_text(encoding="utf-8").splitlines():
+                if not raw_line.strip():
+                    continue
+                parsed = json.loads(raw_line)
+                if int(parsed.get("step", 0)) <= start_step:
+                    history.append(parsed)
+                    kept_lines.append(raw_line)
+            metrics_jsonl.write_text(
+                ("\n".join(kept_lines) + "\n") if kept_lines else "", encoding="utf-8"
+            )
+        print(f"[{cfg.run_name}] Resumed from {latest_ckpt} at step={start_step}/{total_steps}")
+    elif metrics_jsonl.exists():
         metrics_jsonl.unlink()
 
     if device.type == "cuda":
@@ -273,8 +343,7 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
     }
     wb_run = _init_wandb(cfg, resolved_cfg)
 
-    epoch = 0
-    sampler.set_epoch(epoch)
+    sampler.set_state(epoch, epoch_batch_idx)
     use_loader = cfg.num_workers > 0
     loader = (
         DataLoader(
@@ -289,34 +358,31 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
         else None
     )
     batch_iter = iter(loader) if loader is not None else iter(sampler)
+    total_batches_per_epoch = len(sampler)
 
     def next_micro_batch() -> dict[str, Any]:
-        nonlocal epoch, batch_iter
-        try:
-            item = next(batch_iter)
-        except StopIteration:
+        nonlocal epoch, epoch_batch_idx, batch_iter
+        if epoch_batch_idx >= total_batches_per_epoch:
             epoch += 1
-            sampler.set_epoch(epoch)
+            epoch_batch_idx = 0
+            sampler.set_state(epoch, 0)
             batch_iter = iter(loader) if loader is not None else iter(sampler)
-            item = next(batch_iter)
+        item = next(batch_iter)
+        epoch_batch_idx += 1
         return item if use_loader else collator([train_ds[i] for i in item])
 
     prev_signs: dict[str, torch.Tensor] = {}
-    history: list[dict[str, Any]] = []
-    best_dev_ast_acc = -1.0
-    best_dev_ce = float("inf")
-    best_step = 0
-    best_dev_metrics: dict[str, float] = {}
-    tokens_seen = 0
     timed_tokens = 0
     timed_sec = 0.0
+    last_save_wall = time.perf_counter()
+    save_interval_sec = max(0.0, cfg.save_every_minutes * 60.0)
     t_interval = time.perf_counter()
     interval_tokens = 0
     non_blocking = use_loader and (device.type == "cuda")
 
     model.train()
     with metrics_jsonl.open("a", encoding="utf-8", buffering=1) as log_f:
-        for step in range(1, total_steps + 1):
+        for step in range(start_step + 1, total_steps + 1):
             if not cfg.fast_loop:
                 if device.type == "cuda":
                     torch.cuda.synchronize(device)
@@ -519,6 +585,29 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
                     f"ce={step_ce:.4f} kl={step_kl:.4f} flip={row_log['ternary_flip_rate']:.5f}{dev_msg}"
                 )
 
+            now_wall = time.perf_counter()
+            due_by_time = save_interval_sec > 0.0 and (now_wall - last_save_wall) >= save_interval_sec
+            due_by_step = cfg.save_every_steps is not None and (step % cfg.save_every_steps == 0)
+            if due_by_time or due_by_step or is_last:
+                _save_atomic_checkpoint(
+                    latest_ckpt,
+                    {
+                        "step": step,
+                        "epoch": epoch,
+                        "epoch_batch_idx": epoch_batch_idx,
+                        "tokens_seen": tokens_seen,
+                        "best_dev_ast_acc": best_dev_ast_acc,
+                        "best_dev_ce": best_dev_ce,
+                        "best_step": best_step,
+                        "best_dev_metrics": best_dev_metrics,
+                        "model_state": model.state_dict(),
+                        "optimizer_state": optimizer.state_dict(),
+                        "scaler_state": scaler.state_dict() if scaler.is_enabled() else {},
+                        "rng_state": _capture_rng_state(),
+                    },
+                )
+                last_save_wall = now_wall
+
     if wb_run is not None:
         wb_run.finish()
 
@@ -601,6 +690,9 @@ def parse_args(argv: list[str] | None = None) -> DistillConfig:
     p.add_argument("--num-workers", type=int, default=DistillConfig.num_workers)
     p.add_argument("--fused-adamw", action="store_true")
     p.add_argument("--compile", dest="compile_backbone", action="store_true")
+    p.add_argument("--save-every-minutes", type=float, default=DistillConfig.save_every_minutes)
+    p.add_argument("--save-every-steps", type=int, default=DistillConfig.save_every_steps)
+    p.add_argument("--no-resume", dest="resume", action="store_false")
     args = p.parse_args(argv)
     return DistillConfig(**vars(args))
 

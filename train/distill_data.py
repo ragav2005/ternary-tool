@@ -120,9 +120,15 @@ class LengthBucketBatchSampler(Sampler[list[int]]):
         self.pool_batches = pool_batches
         self.drop_last = drop_last
         self.epoch = 0
+        self._skip_batches = 0
 
     def set_epoch(self, epoch: int) -> None:
         self.epoch = epoch
+        self._skip_batches = 0
+
+    def set_state(self, epoch: int, skip_batches: int = 0) -> None:
+        self.epoch = int(epoch)
+        self._skip_batches = max(0, int(skip_batches))
 
     def __iter__(self) -> Iterator[list[int]]:
         rng = random.Random(self.seed + self.epoch)
@@ -141,7 +147,12 @@ class LengthBucketBatchSampler(Sampler[list[int]]):
             batches = [b for b in batches if len(b) == self.batch_size]
 
         rng.shuffle(batches)
-        yield from batches
+        skip = self._skip_batches
+        self._skip_batches = 0
+        if skip > 0:
+            yield from batches[skip:]
+        else:
+            yield from batches
 
     def __len__(self) -> int:
         if self.drop_last:
