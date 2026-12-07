@@ -301,6 +301,7 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
     tokens_seen = 0
 
     if cfg.resume and latest_ckpt.exists():
+        import gc
         ckpt = torch.load(latest_ckpt, map_location="cpu", weights_only=False)
         model.load_state_dict(ckpt["model_state"])
         optimizer.load_state_dict(ckpt["optimizer_state"])
@@ -316,19 +317,27 @@ def run_distill(cfg: DistillConfig, tokenizer=None) -> dict[str, Any]:
         best_dev_ce = float(ckpt.get("best_dev_ce", float("inf")))
         best_step = int(ckpt.get("best_step", 0))
         best_dev_metrics = dict(ckpt.get("best_dev_metrics", {}))
+        del ckpt
+        gc.collect()
         if metrics_jsonl.exists():
             kept_lines: list[str] = []
-            for raw_line in metrics_jsonl.read_text(encoding="utf-8").splitlines():
-                if not raw_line.strip():
+            for raw_line in metrics_jsonl.read_text(encoding="utf-8", errors="ignore").splitlines():
+                cleaned = raw_line.replace("\x00", "").strip()
+                if not cleaned:
                     continue
-                parsed = json.loads(raw_line)
+                try:
+                    parsed = json.loads(cleaned)
+                except json.JSONDecodeError:
+                    continue
                 if int(parsed.get("step", 0)) <= start_step:
                     history.append(parsed)
-                    kept_lines.append(raw_line)
-            metrics_jsonl.write_text(
+                    kept_lines.append(cleaned)
+            tmp_metrics = metrics_jsonl.with_suffix(".jsonl.tmp")
+            tmp_metrics.write_text(
                 ("\n".join(kept_lines) + "\n") if kept_lines else "", encoding="utf-8"
             )
-        print(f"[{cfg.run_name}] Resumed from {latest_ckpt} at step={start_step}/{total_steps}")
+            tmp_metrics.replace(metrics_jsonl)
+        print(f"[{cfg.run_name}] Resumed from {latest_ckpt} at step={start_step}/{total_steps}", flush=True)
     elif metrics_jsonl.exists():
         metrics_jsonl.unlink()
 

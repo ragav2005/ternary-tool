@@ -1,0 +1,537 @@
+[2026-12-07T16:32:42Z] START F-seed42
+wandb: Tracking run with wandb version 0.31.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/kavearhasi/ternary-tool/wandb/offline-run-20261207_163409-0ton5c92
+wandb: View this run in the terminal with `wandb leet`
+[F-seed42] step=25/1758 tot=1.8693 ce=1.3317 kl=1.0752 flip=0.00245
+[F-seed42] step=50/1758 tot=1.6019 ce=1.1662 kl=0.8714 flip=0.00417
+[F-seed42] step=75/1758 tot=0.8419 ce=0.6378 kl=0.4082 flip=0.00603
+[F-seed42] step=100/1758 tot=0.6911 ce=0.5405 kl=0.3012 flip=0.00806
+[F-seed42] step=125/1758 tot=0.3998 ce=0.3106 kl=0.1785 flip=0.00759
+[F-seed42] step=150/1758 tot=0.5921 ce=0.4573 kl=0.2695 flip=0.00740
+[F-seed42] step=175/1758 tot=0.7232 ce=0.5843 kl=0.2778 flip=0.00696
+[F-seed42] step=200/1758 tot=0.6667 ce=0.5298 kl=0.2738 flip=0.00687
+[F-seed42] step=225/1758 tot=0.3116 ce=0.2406 kl=0.1421 flip=0.00674
+[F-seed42] step=250/1758 tot=0.5363 ce=0.4083 kl=0.2560 flip=0.00679
+[F-seed42] step=275/1758 tot=0.7538 ce=0.5884 kl=0.3309 flip=0.00644
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:09<00:00,  9.69s/it]Writing model shards: 100%|██████████| 1/1 [00:09<00:00,  9.70s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:11<00:00, 11.50s/it]Writing model shards: 100%|██████████| 1/1 [00:11<00:00, 11.50s/it]
+[F-seed42] step=300/1758 tot=0.4975 ce=0.3894 kl=0.2162 flip=0.00646 | dev_ast=0.4848 dev_ce=0.2688 notool=0.8280
+[F-seed42] step=325/1758 tot=0.6596 ce=0.5029 kl=0.3135 flip=0.00630
+[F-seed42] step=350/1758 tot=0.7125 ce=0.5535 kl=0.3180 flip=0.00615
+[F-seed42] step=375/1758 tot=0.2733 ce=0.2104 kl=0.1258 flip=0.00625
+[F-seed42] step=400/1758 tot=0.3532 ce=0.2702 kl=0.1660 flip=0.00585
+[F-seed42] step=425/1758 tot=0.4066 ce=0.3049 kl=0.2034 flip=0.00598
+[F-seed42] step=450/1758 tot=0.4654 ce=0.3634 kl=0.2039 flip=0.00576
+[F-seed42] step=475/1758 tot=0.3265 ce=0.2588 kl=0.1354 flip=0.00554
+[F-seed42] step=500/1758 tot=0.6222 ce=0.5102 kl=0.2241 flip=0.00563
+[F-seed42] step=525/1758 tot=0.8216 ce=0.6380 kl=0.3672 flip=0.00547
+[F-seed42] step=550/1758 tot=0.2432 ce=0.1958 kl=0.0950 flip=0.00526
+[F-seed42] step=575/1758 tot=0.1914 ce=0.1467 kl=0.0893 flip=0.00506
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.05s/it]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.05s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.66s/it]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.66s/it]
+[2026-12-08T05:10:46Z] START F-seed42
+[2026-12-08T05:11:20Z] START F-seed42
+wandb: Tracking run with wandb version 0.31.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/kavearhasi/ternary-tool/wandb/offline-run-20261208_051504-cub8n93q
+wandb: View this run in the terminal with `wandb leet`
+[F-seed42] Resumed from checkpoints/F-seed42/checkpoint_latest.pt at step=600/1758
+[2026-12-08T13:55:53Z] START F-seed42
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/kavearhasi/ternary-tool/train/distill.py", line 707, in <module>
+    main()
+  File "/home/kavearhasi/ternary-tool/train/distill.py", line 702, in main
+    summary = run_distill(cfg)
+  File "/home/kavearhasi/ternary-tool/train/distill.py", line 324, in run_distill
+    parsed = json.loads(raw_line)
+  File "/usr/lib/python3.10/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "/usr/lib/python3.10/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "/usr/lib/python3.10/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[2026-12-08T14:11:05Z] START F-seed42
+[F-seed42] Resumed from checkpoints/F-seed42/checkpoint_latest.pt at step=720/1758
+wandb: Tracking run with wandb version 0.31.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/kavearhasi/ternary-tool/wandb/offline-run-20261208_141628-fu1rgyfv
+wandb: View this run in the terminal with `wandb leet`
+[F-seed42] step=725/1758 tot=0.1237 ce=0.0922 kl=0.0631 flip=0.00000
+[F-seed42] step=750/1758 tot=0.3102 ce=0.2470 kl=0.1264 flip=0.00422
+[2026-12-08T16:14:10Z] START F-seed42
+[F-seed42] Resumed from checkpoints/F-seed42/checkpoint_latest.pt at step=720/1758
+wandb: Tracking run with wandb version 0.31.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/kavearhasi/ternary-tool/wandb/offline-run-20261208_162027-duul6dpv
+wandb: View this run in the terminal with `wandb leet`
+[F-seed42] step=725/1758 tot=0.1235 ce=0.0920 kl=0.0629 flip=0.00000
+[F-seed42] step=750/1758 tot=0.3091 ce=0.2467 kl=0.1248 flip=0.00422
+[F-seed42] step=775/1758 tot=0.1135 ce=0.0803 kl=0.0664 flip=0.00409
+[F-seed42] step=800/1758 tot=0.1358 ce=0.1055 kl=0.0604 flip=0.00393
+[F-seed42] step=825/1758 tot=0.5189 ce=0.4038 kl=0.2302 flip=0.00381
+[F-seed42] step=850/1758 tot=0.2054 ce=0.1468 kl=0.1172 flip=0.00357
+[F-seed42] step=875/1758 tot=0.1709 ce=0.1273 kl=0.0872 flip=0.00344
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.97s/it]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.97s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.81s/it]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.81s/it]
+[F-seed42] step=900/1758 tot=0.0857 ce=0.0730 kl=0.0253 flip=0.00336 | dev_ast=0.5882 dev_ce=0.1834 notool=0.7742
+[F-seed42] step=925/1758 tot=0.0870 ce=0.0742 kl=0.0257 flip=0.00318
+[F-seed42] step=950/1758 tot=0.1419 ce=0.1062 kl=0.0714 flip=0.00308
+[F-seed42] step=975/1758 tot=0.1134 ce=0.0864 kl=0.0539 flip=0.00296
+[F-seed42] step=1000/1758 tot=0.1159 ce=0.0818 kl=0.0681 flip=0.00272
+[F-seed42] step=1025/1758 tot=0.1067 ce=0.0839 kl=0.0456 flip=0.00265
+[F-seed42] step=1050/1758 tot=0.0732 ce=0.0601 kl=0.0262 flip=0.00243
+[F-seed42] step=1075/1758 tot=0.0593 ce=0.0387 kl=0.0413 flip=0.00237
+[F-seed42] step=1100/1758 tot=0.0542 ce=0.0425 kl=0.0234 flip=0.00217
+[F-seed42] step=1125/1758 tot=0.1824 ce=0.1379 kl=0.0891 flip=0.00207
+[F-seed42] step=1150/1758 tot=0.1183 ce=0.0905 kl=0.0556 flip=0.00189
+[F-seed42] step=1175/1758 tot=0.1234 ce=0.0957 kl=0.0555 flip=0.00180
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.11s/it]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.11s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:12<00:00, 12.96s/it]Writing model shards: 100%|██████████| 1/1 [00:12<00:00, 12.96s/it]
+[F-seed42] step=1200/1758 tot=0.0438 ce=0.0339 kl=0.0198 flip=0.00160 | dev_ast=0.6633 dev_ce=0.1560 notool=0.9677
+[F-seed42] step=1225/1758 tot=0.0768 ce=0.0599 kl=0.0339 flip=0.00153
+[F-seed42] step=1250/1758 tot=0.1058 ce=0.0827 kl=0.0462 flip=0.00141
+[2026-12-09T10:53:11Z] START F-seed42
+[F-seed42] Resumed from checkpoints/F-seed42/checkpoint_latest.pt at step=1246/1758
+wandb: Tracking run with wandb version 0.31.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/kavearhasi/ternary-tool/wandb/offline-run-20261209_105946-cj4icild
+wandb: View this run in the terminal with `wandb leet`
+[2026-12-09T11:55:33Z] START F-seed42
+[F-seed42] Resumed from checkpoints/F-seed42/checkpoint_latest.pt at step=1246/1758
+wandb: Tracking run with wandb version 0.31.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/kavearhasi/ternary-tool/wandb/offline-run-20261209_120154-u7vnzyf3
+wandb: View this run in the terminal with `wandb leet`
+[F-seed42] step=1250/1758 tot=0.1077 ce=0.0843 kl=0.0469 flip=0.00000
+[F-seed42] step=1275/1758 tot=0.0914 ce=0.0732 kl=0.0364 flip=0.00125
+[F-seed42] step=1300/1758 tot=0.0404 ce=0.0261 kl=0.0287 flip=0.00112
+[F-seed42] step=1325/1758 tot=0.0724 ce=0.0537 kl=0.0375 flip=0.00107
+[F-seed42] step=1350/1758 tot=0.0502 ce=0.0413 kl=0.0178 flip=0.00095
+[F-seed42] step=1375/1758 tot=0.0471 ce=0.0373 kl=0.0196 flip=0.00084
+[F-seed42] step=1400/1758 tot=0.0778 ce=0.0509 kl=0.0537 flip=0.00075
+[F-seed42] step=1425/1758 tot=0.1480 ce=0.1026 kl=0.0908 flip=0.00066
+[F-seed42] step=1450/1758 tot=0.1135 ce=0.0818 kl=0.0635 flip=0.00056
+[F-seed42] step=1475/1758 tot=0.0870 ce=0.0529 kl=0.0683 flip=0.00049
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.66s/it]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.66s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.96s/it]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.96s/it]
+[F-seed42] step=1500/1758 tot=0.1878 ce=0.1314 kl=0.1128 flip=0.00040 | dev_ast=0.6755 dev_ce=0.1462 notool=0.9355
+[F-seed42] step=1525/1758 tot=0.0632 ce=0.0480 kl=0.0303 flip=0.00035
+[F-seed42] step=1550/1758 tot=0.0716 ce=0.0473 kl=0.0486 flip=0.00027
+[F-seed42] step=1575/1758 tot=0.0511 ce=0.0343 kl=0.0335 flip=0.00022
+[F-seed42] step=1600/1758 tot=0.2321 ce=0.1839 kl=0.0963 flip=0.00017
+[F-seed42] step=1625/1758 tot=0.1110 ce=0.0802 kl=0.0616 flip=0.00012
+[F-seed42] step=1650/1758 tot=0.0229 ce=0.0151 kl=0.0158 flip=0.00009
+[F-seed42] step=1675/1758 tot=0.0439 ce=0.0373 kl=0.0132 flip=0.00005
+[F-seed42] step=1700/1758 tot=0.0614 ce=0.0478 kl=0.0272 flip=0.00003
+[F-seed42] step=1725/1758 tot=0.0317 ce=0.0251 kl=0.0132 flip=0.00001
+[F-seed42] step=1750/1758 tot=0.0288 ce=0.0218 kl=0.0140 flip=0.00000
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:22<00:00, 22.87s/it]Writing model shards: 100%|██████████| 1/1 [00:22<00:00, 22.87s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.68s/it]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.68s/it]
+[F-seed42] step=1758/1758 tot=0.0544 ce=0.0426 kl=0.0236 flip=0.00000 | dev_ast=0.6795 dev_ce=0.1419 notool=0.9462
+wandb: 
+wandb: Run history:
+wandb:           dev_acc/hermes █▁
+wandb:         dev_acc/xlam_60k ▁█
+wandb: dev_acc/xlam_irrelevance ▁█
+wandb:              dev_ast_acc ▁█
+wandb:                   dev_ce █▁
+wandb:   dev_false_refusal_rate ▁▁
+wandb: dev_first_tok_notool_acc ▁█
+wandb:   dev_first_tok_tool_acc ▁▁
+wandb:       dev_malformed_rate █▁
+wandb:                    epoch ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█
+wandb:                      +11 ...
+wandb: 
+wandb: Run summary:
+wandb:           dev_acc/hermes 0.63
+wandb:         dev_acc/xlam_60k 0.61333
+wandb: dev_acc/xlam_irrelevance 0.94624
+wandb:              dev_ast_acc 0.67951
+wandb:                   dev_ce 0.14188
+wandb:   dev_false_refusal_rate 0.0025
+wandb: dev_first_tok_notool_acc 0.94624
+wandb:   dev_first_tok_tool_acc 0.9975
+wandb:       dev_malformed_rate 0.03043
+wandb:                    epoch 3
+wandb:                      +11 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /home/kavearhasi/ternary-tool/wandb/offline-run-20261209_120154-u7vnzyf3
+wandb: Find logs at: ./wandb/offline-run-20261209_120154-u7vnzyf3/logs
+{
+  "timestamp_utc": "2026-12-09T13:07:03.951620+00:00",
+  "git_commit": "2435ba9",
+  "run_name": "F-seed42",
+  "variant": "F",
+  "stage": "distill",
+  "gpu_name": "NVIDIA L4",
+  "hourly_rate_usd": 0.3915,
+  "inr_per_usd": 94.0,
+  "hours": 1.1782553738130555,
+  "seed": 42,
+  "lr": 5e-05,
+  "subln_lr_mult": 2.0,
+  "ce_weight": 1.0,
+  "kl_weight": 0.5,
+  "temperature": 1.0,
+  "max_seq_len": 1344,
+  "tokens_seen": 14268574,
+  "tokens_per_sec": 1532.5816438048912,
+  "peak_vram_gb": 19.1672625541687,
+  "best_step": 1758,
+  "best_checkpoint_dir": "checkpoints/F-seed42/best_hf",
+  "best_snapped_dir": "checkpoints/F-seed42/best_snapped",
+  "opt_flags": {
+    "fast_loop": true,
+    "masked_lm_head": true,
+    "frozen_quant_eval": true,
+    "num_workers": 2,
+    "fused_adamw": true,
+    "compile_backbone": false,
+    "grad_checkpointing": true
+  },
+  "metrics": {
+    "dev_ce": 0.14187840048548486,
+    "dev_ast_acc": 0.6795131845841785,
+    "dev_malformed_rate": 0.030425963488843813,
+    "dev_first_tok_notool_acc": 0.946236559139785,
+    "dev_first_tok_tool_acc": 0.9975,
+    "dev_false_refusal_rate": 0.0024999999999999467,
+    "dev_acc/hermes": 0.63,
+    "dev_acc/xlam_60k": 0.6133333333333333,
+    "dev_acc/xlam_irrelevance": 0.946236559139785
+  },
+  "cost_usd": 0.4613,
+  "cost_inr": 43.36
+}
+[2026-12-09T13:07:17Z] DONE F-seed42
+[2026-12-09T13:07:17Z] START E-seed42
+wandb: Tracking run with wandb version 0.31.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/kavearhasi/ternary-tool/wandb/offline-run-20261209_130809-tpenxhs9
+wandb: View this run in the terminal with `wandb leet`
+[E-seed42] step=25/1758 tot=1.3181 ce=1.3181 kl=0.0000 flip=0.00247
+[E-seed42] step=50/1758 tot=1.1479 ce=1.1479 kl=0.0000 flip=0.00421
+[E-seed42] step=75/1758 tot=0.6673 ce=0.6673 kl=0.0000 flip=0.00602
+[E-seed42] step=100/1758 tot=0.4935 ce=0.4935 kl=0.0000 flip=0.00791
+[E-seed42] step=125/1758 tot=0.3086 ce=0.3086 kl=0.0000 flip=0.00765
+[E-seed42] step=150/1758 tot=0.4819 ce=0.4819 kl=0.0000 flip=0.00729
+[E-seed42] step=175/1758 tot=0.5641 ce=0.5641 kl=0.0000 flip=0.00705
+[E-seed42] step=200/1758 tot=0.5888 ce=0.5888 kl=0.0000 flip=0.00687
+[E-seed42] step=225/1758 tot=0.2434 ce=0.2434 kl=0.0000 flip=0.00674
+[E-seed42] step=250/1758 tot=0.4253 ce=0.4253 kl=0.0000 flip=0.00668
+[E-seed42] step=275/1758 tot=0.6141 ce=0.6141 kl=0.0000 flip=0.00664
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:09<00:00,  9.88s/it]Writing model shards: 100%|██████████| 1/1 [00:09<00:00,  9.88s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:11<00:00, 11.87s/it]Writing model shards: 100%|██████████| 1/1 [00:11<00:00, 11.87s/it]
+[E-seed42] step=300/1758 tot=0.3991 ce=0.3991 kl=0.0000 flip=0.00636 | dev_ast=0.4604 dev_ce=0.2526 notool=0.6022
+[E-seed42] step=325/1758 tot=0.4669 ce=0.4669 kl=0.0000 flip=0.00641
+[E-seed42] step=350/1758 tot=0.4712 ce=0.4712 kl=0.0000 flip=0.00622
+[E-seed42] step=375/1758 tot=0.2176 ce=0.2176 kl=0.0000 flip=0.00599
+[E-seed42] step=400/1758 tot=0.2365 ce=0.2365 kl=0.0000 flip=0.00602
+[E-seed42] step=425/1758 tot=0.3098 ce=0.3098 kl=0.0000 flip=0.00595
+[E-seed42] step=450/1758 tot=0.3175 ce=0.3175 kl=0.0000 flip=0.00575
+[E-seed42] step=475/1758 tot=0.2996 ce=0.2996 kl=0.0000 flip=0.00564
+[E-seed42] step=500/1758 tot=0.4833 ce=0.4833 kl=0.0000 flip=0.00564
+[E-seed42] step=525/1758 tot=0.6012 ce=0.6012 kl=0.0000 flip=0.00542
+[E-seed42] step=550/1758 tot=0.1894 ce=0.1894 kl=0.0000 flip=0.00528
+[E-seed42] step=575/1758 tot=0.1883 ce=0.1883 kl=0.0000 flip=0.00514
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.36s/it]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.36s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.85s/it]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.85s/it]
+[E-seed42] step=600/1758 tot=0.2167 ce=0.2167 kl=0.0000 flip=0.00517 | dev_ast=0.5335 dev_ce=0.2242 notool=0.9355
+[E-seed42] step=625/1758 tot=0.4736 ce=0.4736 kl=0.0000 flip=0.00482
+[E-seed42] step=650/1758 tot=0.3928 ce=0.3928 kl=0.0000 flip=0.00474
+[E-seed42] step=675/1758 tot=0.1182 ce=0.1182 kl=0.0000 flip=0.00463
+[E-seed42] step=700/1758 tot=0.1684 ce=0.1684 kl=0.0000 flip=0.00440
+[E-seed42] step=725/1758 tot=0.1216 ce=0.1216 kl=0.0000 flip=0.00441
+[E-seed42] step=750/1758 tot=0.2762 ce=0.2762 kl=0.0000 flip=0.00416
+[E-seed42] step=775/1758 tot=0.1205 ce=0.1205 kl=0.0000 flip=0.00410
+[E-seed42] step=800/1758 tot=0.1067 ce=0.1067 kl=0.0000 flip=0.00396
+[E-seed42] step=825/1758 tot=0.3702 ce=0.3702 kl=0.0000 flip=0.00383
+[E-seed42] step=850/1758 tot=0.1411 ce=0.1411 kl=0.0000 flip=0.00360
+[E-seed42] step=875/1758 tot=0.0878 ce=0.0878 kl=0.0000 flip=0.00351
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.46s/it]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.46s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.65s/it]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.65s/it]
+[E-seed42] step=900/1758 tot=0.0503 ce=0.0503 kl=0.0000 flip=0.00331 | dev_ast=0.5882 dev_ce=0.1738 notool=0.6237
+[E-seed42] step=925/1758 tot=0.0805 ce=0.0805 kl=0.0000 flip=0.00322
+[E-seed42] step=950/1758 tot=0.1002 ce=0.1002 kl=0.0000 flip=0.00304
+[E-seed42] step=975/1758 tot=0.1166 ce=0.1166 kl=0.0000 flip=0.00291
+[E-seed42] step=1000/1758 tot=0.1095 ce=0.1095 kl=0.0000 flip=0.00267
+[E-seed42] step=1025/1758 tot=0.0806 ce=0.0806 kl=0.0000 flip=0.00267
+[E-seed42] step=1050/1758 tot=0.0586 ce=0.0586 kl=0.0000 flip=0.00247
+[E-seed42] step=1075/1758 tot=0.0488 ce=0.0488 kl=0.0000 flip=0.00235
+[E-seed42] step=1100/1758 tot=0.0476 ce=0.0476 kl=0.0000 flip=0.00217
+[E-seed42] step=1125/1758 tot=0.1539 ce=0.1539 kl=0.0000 flip=0.00204
+[E-seed42] step=1150/1758 tot=0.0827 ce=0.0827 kl=0.0000 flip=0.00190
+[E-seed42] step=1175/1758 tot=0.0801 ce=0.0801 kl=0.0000 flip=0.00182
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:22<00:00, 22.93s/it]Writing model shards: 100%|██████████| 1/1 [00:22<00:00, 22.93s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.78s/it]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.79s/it]
+[E-seed42] step=1200/1758 tot=0.0361 ce=0.0361 kl=0.0000 flip=0.00158 | dev_ast=0.6714 dev_ce=0.1598 notool=0.9892
+[E-seed42] step=1225/1758 tot=0.0467 ce=0.0467 kl=0.0000 flip=0.00155
+[E-seed42] step=1250/1758 tot=0.0419 ce=0.0419 kl=0.0000 flip=0.00137
+[E-seed42] step=1275/1758 tot=0.0786 ce=0.0786 kl=0.0000 flip=0.00130
+[E-seed42] step=1300/1758 tot=0.0309 ce=0.0309 kl=0.0000 flip=0.00113
+[E-seed42] step=1325/1758 tot=0.0604 ce=0.0604 kl=0.0000 flip=0.00105
+[E-seed42] step=1350/1758 tot=0.0358 ce=0.0358 kl=0.0000 flip=0.00091
+[E-seed42] step=1375/1758 tot=0.0413 ce=0.0413 kl=0.0000 flip=0.00084
+[E-seed42] step=1400/1758 tot=0.0251 ce=0.0251 kl=0.0000 flip=0.00076
+[E-seed42] step=1425/1758 tot=0.0998 ce=0.0998 kl=0.0000 flip=0.00064
+[E-seed42] step=1450/1758 tot=0.0694 ce=0.0694 kl=0.0000 flip=0.00056
+[E-seed42] step=1475/1758 tot=0.0374 ce=0.0374 kl=0.0000 flip=0.00048
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.50s/it]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.51s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.73s/it]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.73s/it]
+[E-seed42] step=1500/1758 tot=0.0906 ce=0.0906 kl=0.0000 flip=0.00041 | dev_ast=0.6815 dev_ce=0.1470 notool=0.9892
+[E-seed42] step=1525/1758 tot=0.0263 ce=0.0263 kl=0.0000 flip=0.00036
+[E-seed42] step=1550/1758 tot=0.0362 ce=0.0362 kl=0.0000 flip=0.00025
+[E-seed42] step=1575/1758 tot=0.0410 ce=0.0410 kl=0.0000 flip=0.00023
+[E-seed42] step=1600/1758 tot=0.1444 ce=0.1444 kl=0.0000 flip=0.00017
+[E-seed42] step=1625/1758 tot=0.0873 ce=0.0873 kl=0.0000 flip=0.00012
+[E-seed42] step=1650/1758 tot=0.0145 ce=0.0145 kl=0.0000 flip=0.00009
+[E-seed42] step=1675/1758 tot=0.0370 ce=0.0370 kl=0.0000 flip=0.00005
+[E-seed42] step=1700/1758 tot=0.0541 ce=0.0541 kl=0.0000 flip=0.00003
+[E-seed42] step=1725/1758 tot=0.0214 ce=0.0214 kl=0.0000 flip=0.00001
+[E-seed42] step=1750/1758 tot=0.0286 ce=0.0286 kl=0.0000 flip=0.00000
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.44s/it]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.44s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:12<00:00, 12.94s/it]Writing model shards: 100%|██████████| 1/1 [00:12<00:00, 12.94s/it]
+[E-seed42] step=1758/1758 tot=0.0430 ce=0.0430 kl=0.0000 flip=0.00000 | dev_ast=0.6917 dev_ce=0.1430 notool=0.9785
+wandb: 
+wandb: Run history:
+wandb:           dev_acc/hermes ▃▁█▇██
+wandb:         dev_acc/xlam_60k ▁▂▆▇▇█
+wandb: dev_acc/xlam_irrelevance ▁▇▁███
+wandb:              dev_ast_acc ▁▃▅▇██
+wandb:                   dev_ce █▆▃▂▁▁
+wandb:   dev_false_refusal_rate ▁▃▁█▆▅
+wandb: dev_first_tok_notool_acc ▁▇▁███
+wandb:   dev_first_tok_tool_acc █▆█▁▃▅
+wandb:       dev_malformed_rate ▅█▂▂▁▁
+wandb:                    epoch ▁▁▁▁▁▁▁▁▁▁▁▁▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅███████████
+wandb:                      +11 ...
+wandb: 
+wandb: Run summary:
+wandb:           dev_acc/hermes 0.65
+wandb:         dev_acc/xlam_60k 0.61667
+wandb: dev_acc/xlam_irrelevance 0.97849
+wandb:              dev_ast_acc 0.69168
+wandb:                   dev_ce 0.14298
+wandb:   dev_false_refusal_rate 0.0075
+wandb: dev_first_tok_notool_acc 0.97849
+wandb:   dev_first_tok_tool_acc 0.9925
+wandb:       dev_malformed_rate 0.02231
+wandb:                    epoch 3
+wandb:                      +11 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /home/kavearhasi/ternary-tool/wandb/offline-run-20261209_130809-tpenxhs9
+wandb: Find logs at: ./wandb/offline-run-20261209_130809-tpenxhs9/logs
+{
+  "timestamp_utc": "2026-12-09T16:45:16.342330+00:00",
+  "git_commit": "2435ba9",
+  "run_name": "E-seed42",
+  "variant": "E",
+  "stage": "distill",
+  "gpu_name": "NVIDIA L4",
+  "hourly_rate_usd": 0.3915,
+  "inr_per_usd": 94.0,
+  "hours": 3.626990218765278,
+  "seed": 42,
+  "lr": 5e-05,
+  "subln_lr_mult": 2.0,
+  "ce_weight": 1.0,
+  "kl_weight": 0.0,
+  "temperature": 1.0,
+  "max_seq_len": 1344,
+  "tokens_seen": 14268574,
+  "tokens_per_sec": 1548.1416815822015,
+  "peak_vram_gb": 19.172099113464355,
+  "best_step": 1758,
+  "best_checkpoint_dir": "checkpoints/E-seed42/best_hf",
+  "best_snapped_dir": "checkpoints/E-seed42/best_snapped",
+  "opt_flags": {
+    "fast_loop": true,
+    "masked_lm_head": true,
+    "frozen_quant_eval": true,
+    "num_workers": 2,
+    "fused_adamw": true,
+    "compile_backbone": false,
+    "grad_checkpointing": true
+  },
+  "metrics": {
+    "dev_ce": 0.1429825788193299,
+    "dev_ast_acc": 0.691683569979716,
+    "dev_malformed_rate": 0.02231237322515213,
+    "dev_first_tok_notool_acc": 0.978494623655914,
+    "dev_first_tok_tool_acc": 0.9925,
+    "dev_false_refusal_rate": 0.007499999999999951,
+    "dev_acc/hermes": 0.65,
+    "dev_acc/xlam_60k": 0.6166666666666667,
+    "dev_acc/xlam_irrelevance": 0.978494623655914
+  },
+  "cost_usd": 1.42,
+  "cost_inr": 133.48
+}
+[2026-12-09T16:45:20Z] DONE E-seed42
+[2026-12-09T16:45:20Z] START C-seed42
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:09<49:44,  9.63s/it]Loading weights:   1%|          | 2/311 [00:10<23:23,  4.54s/it]Loading weights:  41%|████      | 127/311 [00:10<00:08, 22.17it/s]Loading weights:  49%|████▉     | 152/311 [00:11<00:05, 27.16it/s]Loading weights:  55%|█████▍    | 170/311 [00:11<00:05, 27.43it/s]Loading weights:  59%|█████▉    | 183/311 [00:12<00:04, 28.01it/s]Loading weights:  62%|██████▏   | 193/311 [00:12<00:04, 26.84it/s]Loading weights:  65%|██████▍   | 202/311 [00:12<00:04, 26.72it/s]Loading weights:  68%|██████▊   | 210/311 [00:13<00:03, 27.79it/s]Loading weights:  69%|██████▉   | 215/311 [00:13<00:03, 28.74it/s]Loading weights:  71%|███████   | 220/311 [00:13<00:03, 28.27it/s]Loading weights:  72%|███████▏  | 225/311 [00:13<00:03, 23.87it/s]Loading weights:  75%|███████▍  | 232/311 [00:13<00:02, 28.74it/s]Loading weights:  76%|███████▌  | 237/311 [00:14<00:05, 13.81it/s]Loading weights:  79%|███████▉  | 246/311 [00:15<00:03, 19.69it/s]Loading weights:  82%|████████▏ | 254/311 [00:16<00:04, 13.33it/s]Loading weights:  85%|████████▌ | 265/311 [00:16<00:02, 19.46it/s]Loading weights:  87%|████████▋ | 270/311 [00:17<00:03, 12.96it/s]Loading weights:  90%|█████████ | 280/311 [00:17<00:01, 17.51it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 17.87it/s]
+wandb: Tracking run with wandb version 0.31.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/kavearhasi/ternary-tool/wandb/offline-run-20261209_164616-9zupag7o
+wandb: View this run in the terminal with `wandb leet`
+[C-seed42] step=25/1758 tot=0.0896 ce=0.0746 kl=0.0301 flip=0.00000
+[C-seed42] step=50/1758 tot=0.1647 ce=0.1442 kl=0.0411 flip=0.00000
+[C-seed42] step=75/1758 tot=0.0822 ce=0.0682 kl=0.0279 flip=0.00000
+[C-seed42] step=100/1758 tot=0.0959 ce=0.0788 kl=0.0342 flip=0.00000
+[C-seed42] step=125/1758 tot=0.0921 ce=0.0714 kl=0.0416 flip=0.00000
+[C-seed42] step=150/1758 tot=0.0556 ce=0.0452 kl=0.0208 flip=0.00000
+[C-seed42] step=175/1758 tot=0.1692 ce=0.1409 kl=0.0567 flip=0.00000
+[C-seed42] step=200/1758 tot=0.1324 ce=0.1168 kl=0.0312 flip=0.00000
+[C-seed42] step=225/1758 tot=0.0473 ce=0.0357 kl=0.0233 flip=0.00000
+[C-seed42] step=250/1758 tot=0.1511 ce=0.1218 kl=0.0587 flip=0.00000
+[C-seed42] step=275/1758 tot=0.0900 ce=0.0717 kl=0.0365 flip=0.00000
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:09<00:00,  9.38s/it]Writing model shards: 100%|██████████| 1/1 [00:09<00:00,  9.38s/it]
+[C-seed42] step=300/1758 tot=0.1053 ce=0.0830 kl=0.0446 flip=0.00000 | dev_ast=0.7647 dev_ce=0.0789 notool=0.9785
+[C-seed42] step=325/1758 tot=0.3132 ce=0.2501 kl=0.1263 flip=0.00000
+[C-seed42] step=350/1758 tot=0.2399 ce=0.1752 kl=0.1294 flip=0.00000
+[C-seed42] step=375/1758 tot=0.1318 ce=0.1026 kl=0.0585 flip=0.00000
+[C-seed42] step=400/1758 tot=0.1179 ce=0.0864 kl=0.0631 flip=0.00000
+[C-seed42] step=425/1758 tot=0.0693 ce=0.0518 kl=0.0349 flip=0.00000
+[C-seed42] step=450/1758 tot=0.0255 ce=0.0200 kl=0.0109 flip=0.00000
+[C-seed42] step=475/1758 tot=0.0708 ce=0.0569 kl=0.0277 flip=0.00000
+[C-seed42] step=500/1758 tot=0.2892 ce=0.2457 kl=0.0869 flip=0.00000
+[C-seed42] step=525/1758 tot=0.1707 ce=0.1191 kl=0.1033 flip=0.00000
+[C-seed42] step=550/1758 tot=0.0823 ce=0.0680 kl=0.0287 flip=0.00000
+[C-seed42] step=575/1758 tot=0.0698 ce=0.0514 kl=0.0369 flip=0.00000
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.92s/it]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.92s/it]
+[C-seed42] step=600/1758 tot=0.1247 ce=0.0969 kl=0.0555 flip=0.00000 | dev_ast=0.7850 dev_ce=0.0665 notool=0.9785
+[C-seed42] step=625/1758 tot=0.5225 ce=0.5025 kl=0.0401 flip=0.00000
+[C-seed42] step=650/1758 tot=0.1067 ce=0.0830 kl=0.0474 flip=0.00000
+[C-seed42] step=675/1758 tot=0.0147 ce=0.0130 kl=0.0033 flip=0.00000
+[C-seed42] step=700/1758 tot=0.0213 ce=0.0148 kl=0.0130 flip=0.00000
+[C-seed42] step=725/1758 tot=0.0626 ce=0.0498 kl=0.0257 flip=0.00000
+[C-seed42] step=750/1758 tot=0.0733 ce=0.0581 kl=0.0303 flip=0.00000
+[C-seed42] step=775/1758 tot=0.0272 ce=0.0190 kl=0.0164 flip=0.00000
+[C-seed42] step=800/1758 tot=0.1092 ce=0.0943 kl=0.0298 flip=0.00000
+[C-seed42] step=825/1758 tot=0.2084 ce=0.1818 kl=0.0532 flip=0.00000
+[C-seed42] step=850/1758 tot=0.1194 ce=0.0947 kl=0.0494 flip=0.00000
+[C-seed42] step=875/1758 tot=0.0302 ce=0.0241 kl=0.0124 flip=0.00000
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.36s/it]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.36s/it]
+[C-seed42] step=900/1758 tot=0.0408 ce=0.0295 kl=0.0226 flip=0.00000 | dev_ast=0.7911 dev_ce=0.0654 notool=0.9462
+[C-seed42] step=925/1758 tot=0.0370 ce=0.0352 kl=0.0037 flip=0.00000
+[C-seed42] step=950/1758 tot=0.0184 ce=0.0128 kl=0.0112 flip=0.00000
+[C-seed42] step=975/1758 tot=0.0262 ce=0.0236 kl=0.0053 flip=0.00000
+[C-seed42] step=1000/1758 tot=0.0570 ce=0.0477 kl=0.0186 flip=0.00000
+[C-seed42] step=1025/1758 tot=0.0320 ce=0.0283 kl=0.0075 flip=0.00000
+[C-seed42] step=1050/1758 tot=0.0327 ce=0.0264 kl=0.0125 flip=0.00000
+[C-seed42] step=1075/1758 tot=0.0148 ce=0.0117 kl=0.0061 flip=0.00000
+[C-seed42] step=1100/1758 tot=0.0220 ce=0.0190 kl=0.0061 flip=0.00000
+[C-seed42] step=1125/1758 tot=0.0615 ce=0.0442 kl=0.0345 flip=0.00000
+[C-seed42] step=1150/1758 tot=0.0782 ce=0.0614 kl=0.0336 flip=0.00000
+[C-seed42] step=1175/1758 tot=0.0545 ce=0.0423 kl=0.0243 flip=0.00000
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.73s/it]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.73s/it]
+[C-seed42] step=1200/1758 tot=0.0230 ce=0.0167 kl=0.0126 flip=0.00000 | dev_ast=0.8012 dev_ce=0.0590 notool=0.9892
+[C-seed42] step=1225/1758 tot=0.0695 ce=0.0567 kl=0.0256 flip=0.00000
+[C-seed42] step=1250/1758 tot=0.0137 ce=0.0114 kl=0.0045 flip=0.00000
+[C-seed42] step=1275/1758 tot=0.0286 ce=0.0277 kl=0.0019 flip=0.00000
+[C-seed42] step=1300/1758 tot=0.0181 ce=0.0133 kl=0.0097 flip=0.00000
+[C-seed42] step=1325/1758 tot=0.0245 ce=0.0142 kl=0.0206 flip=0.00000
+[C-seed42] step=1350/1758 tot=0.0280 ce=0.0244 kl=0.0073 flip=0.00000
+[C-seed42] step=1375/1758 tot=0.0267 ce=0.0173 kl=0.0188 flip=0.00000
+[C-seed42] step=1400/1758 tot=0.0494 ce=0.0395 kl=0.0198 flip=0.00000
+[C-seed42] step=1425/1758 tot=0.0747 ce=0.0545 kl=0.0403 flip=0.00000
+[C-seed42] step=1450/1758 tot=0.0341 ce=0.0152 kl=0.0378 flip=0.00000
+[C-seed42] step=1475/1758 tot=0.0383 ce=0.0239 kl=0.0288 flip=0.00000
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:22<00:00, 22.98s/it]Writing model shards: 100%|██████████| 1/1 [00:22<00:00, 22.98s/it]
+[C-seed42] step=1500/1758 tot=0.0656 ce=0.0463 kl=0.0385 flip=0.00000 | dev_ast=0.8154 dev_ce=0.0583 notool=0.9892
+[C-seed42] step=1525/1758 tot=0.0122 ce=0.0082 kl=0.0081 flip=0.00000
+[C-seed42] step=1550/1758 tot=0.0284 ce=0.0168 kl=0.0232 flip=0.00000
+[C-seed42] step=1575/1758 tot=0.0320 ce=0.0291 kl=0.0058 flip=0.00000
+[C-seed42] step=1600/1758 tot=0.0202 ce=0.0117 kl=0.0170 flip=0.00000
+[C-seed42] step=1625/1758 tot=0.0211 ce=0.0156 kl=0.0109 flip=0.00000
+[C-seed42] step=1650/1758 tot=0.0198 ce=0.0146 kl=0.0105 flip=0.00000
+[C-seed42] step=1675/1758 tot=0.0262 ce=0.0240 kl=0.0043 flip=0.00000
+[C-seed42] step=1700/1758 tot=0.0163 ce=0.0105 kl=0.0117 flip=0.00000
+[C-seed42] step=1725/1758 tot=0.0280 ce=0.0190 kl=0.0178 flip=0.00000
+[C-seed42] step=1750/1758 tot=0.0260 ce=0.0186 kl=0.0147 flip=0.00000
+[C-seed42] step=1758/1758 tot=0.0383 ce=0.0339 kl=0.0089 flip=0.00000 | dev_ast=0.8134 dev_ce=0.0574 notool=0.9892
+wandb: 
+wandb: Run history:
+wandb:           dev_acc/hermes ▄▁█▃▅▄
+wandb:         dev_acc/xlam_60k ▁▅▅▆██
+wandb: dev_acc/xlam_irrelevance ▆▆▁███
+wandb:              dev_ast_acc ▁▄▅▆██
+wandb:                   dev_ce █▄▄▂▁▁
+wandb:   dev_false_refusal_rate █▁▁▁▁▁
+wandb: dev_first_tok_notool_acc ▆▆▁███
+wandb:   dev_first_tok_tool_acc ▁█████
+wandb:       dev_malformed_rate ▄█▁▂▂▅
+wandb:                    epoch ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▃▃▃▃▃▃▃▃▃▃▃▃▃▃▆▆▆▆▆▆▆▆▆▆█
+wandb:                      +10 ...
+wandb: 
+wandb: Run summary:
+wandb:           dev_acc/hermes 0.75
+wandb:         dev_acc/xlam_60k 0.78
+wandb: dev_acc/xlam_irrelevance 0.98925
+wandb:              dev_ast_acc 0.81339
+wandb:                   dev_ce 0.05742
+wandb:   dev_false_refusal_rate 0
+wandb: dev_first_tok_notool_acc 0.98925
+wandb:   dev_first_tok_tool_acc 1
+wandb:       dev_malformed_rate 0.02434
+wandb:                    epoch 3
+wandb:                      +10 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /home/kavearhasi/ternary-tool/wandb/offline-run-20261209_164616-9zupag7o
+wandb: Find logs at: ./wandb/offline-run-20261209_164616-9zupag7o/logs
+{
+  "timestamp_utc": "2026-12-09T19:11:11.449666+00:00",
+  "git_commit": "2435ba9",
+  "run_name": "C-seed42",
+  "variant": "C",
+  "stage": "distill",
+  "gpu_name": "NVIDIA L4",
+  "hourly_rate_usd": 0.3915,
+  "inr_per_usd": 94.0,
+  "hours": 2.4257709840163897,
+  "seed": 42,
+  "lr": 2e-05,
+  "subln_lr_mult": 1.0,
+  "ce_weight": 1.0,
+  "kl_weight": 0.5,
+  "temperature": 1.0,
+  "max_seq_len": 1344,
+  "tokens_seen": 14268574,
+  "tokens_per_sec": 2428.4179565974423,
+  "peak_vram_gb": 19.146498203277588,
+  "best_step": 1500,
+  "best_checkpoint_dir": "checkpoints/C-seed42/best_hf",
+  "best_snapped_dir": null,
+  "opt_flags": {
+    "fast_loop": true,
+    "masked_lm_head": true,
+    "frozen_quant_eval": true,
+    "num_workers": 2,
+    "fused_adamw": true,
+    "compile_backbone": false,
+    "grad_checkpointing": true
+  },
+  "metrics": {
+    "dev_ce": 0.05826645456913754,
+    "dev_ast_acc": 0.8154158215010142,
+    "dev_malformed_rate": 0.018255578093306288,
+    "dev_first_tok_notool_acc": 0.989247311827957,
+    "dev_first_tok_tool_acc": 1.0,
+    "dev_false_refusal_rate": 0.0,
+    "dev_acc/hermes": 0.76,
+    "dev_acc/xlam_60k": 0.78,
+    "dev_acc/xlam_irrelevance": 0.989247311827957
+  },
+  "cost_usd": 0.9497,
+  "cost_inr": 89.27
+}
+[2026-12-09T19:11:29Z] DONE C-seed42
