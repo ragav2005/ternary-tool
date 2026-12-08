@@ -50,18 +50,19 @@ def verify_snapped_hf(hf_dir: Path) -> None:
     print(f"[preflight ok] {hf_dir}: {len(state)} tensors, {len(subln)} SubLN, {checked} ternary projections")
 
 
-def verify_tq2_gguf(gguf_path: Path, llama_dir: Path) -> None:
+def verify_tq2_gguf(gguf_path: Path, llama_dir: Path, expected_emb: str = "Q6_K") -> None:
     sys.path.insert(0, str(llama_dir / "gguf-py"))
     from gguf import GGUFReader
 
     reader = GGUFReader(str(gguf_path))
     by_name = {t.name: t.tensor_type.name for t in reader.tensors}
-    assert by_name.get("token_embd.weight") == "Q6_K", f"Expected Q6_K embeddings, got {by_name.get('token_embd.weight')}"
+    got_emb = by_name.get("token_embd.weight")
+    assert got_emb == expected_emb, f"Expected {expected_emb} embeddings, got {got_emb}"
     subln = [k for k, v in by_name.items() if "sub_norm" in k and v == "F32"]
     assert subln, "Missing F32 SubLN tensors in quantized GGUF"
     tq2 = [k for k, v in by_name.items() if v == "TQ2_0"]
     assert tq2, "No TQ2_0 tensors found in quantized GGUF"
-    print(f"[gguf ok] {gguf_path}: {len(by_name)} tensors, token_embd=Q6_K, {len(subln)} SubLN(F32), {len(tq2)} TQ2_0")
+    print(f"[gguf ok] {gguf_path}: {len(by_name)} tensors, token_embd={expected_emb}, {len(subln)} SubLN(F32), {len(tq2)} TQ2_0")
 
 
 def main() -> None:
@@ -70,6 +71,7 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, required=True, help="Output directory for GGUFs")
     parser.add_argument("--name", required=True, help="Output file prefix (e.g. warmup-500m)")
     parser.add_argument("--llama-dir", type=Path, default=Path("llama.cpp"))
+    parser.add_argument("--emb-type", choices=["q6_k", "q8_0"], default="q6_k", help="Token embedding quant type")
     parser.add_argument("--keep-f16", action="store_true", help="Keep intermediate F16 GGUF")
     args = parser.parse_args()
 
@@ -85,14 +87,14 @@ def main() -> None:
     subprocess.run(
         [
             str(args.llama_dir / "build/bin/llama-quantize"),
-            "--token-embedding-type", "q6_k",
+            "--token-embedding-type", args.emb_type,
             str(f16_path),
             str(tq2_path),
             "TQ2_0",
         ],
         check=True,
     )
-    verify_tq2_gguf(tq2_path, args.llama_dir)
+    verify_tq2_gguf(tq2_path, args.llama_dir, expected_emb=args.emb_type.upper())
     if not args.keep_f16:
         f16_path.unlink(missing_ok=True)
 
