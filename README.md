@@ -1,6 +1,6 @@
 # ternary-tool
  
-**1.58-bit ternary quantization-aware training (QAT) of `Qwen/Qwen3-0.6B` for structured tool calling, with `llama.cpp` CPU inference and schema-constrained (GBNF) decoding.**
+*1.58-bit ternary quantization-aware training (QAT) of `Qwen/Qwen3-0.6B` for structured tool calling, with `llama.cpp` CPU inference and schema-constrained (GBNF) decoding.*
  
 [![Code License](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Weights License](https://img.shields.io/badge/Weights-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
@@ -34,17 +34,10 @@ On a laptop CPU, the ternary GGUF is **38% smaller** than the 4-bit one (230.8 v
  
 ---
  
+
 ## Method
  
-```mermaid
-flowchart TD
-    A["Qwen/Qwen3-0.6B (FP16)"] --> B["Stage 1: ternary warm-up<br/>500M tokens · BitLinear + SubLN"]
-    T["Qwen/Qwen3-4B teacher<br/>cached top-32 log-probs"] --> C2
-    B --> C1["Stage 2 (E): CE"]
-    B --> C2["Stage 2 (F): KL + CE"]
-    C1 & C2 --> D["Export: snapped ternary weights<br/>GGUF TQ2_0 + tied Q6_K embeddings"]
-    D --> E["llama.cpp CPU runtime<br/>qwen3-subln.patch + per-request GBNF"]
-```
+![Training and Inference Pipeline](assets/method.svg)
  
 ### Ternary layers
 - All attention (`q/k/v/o_proj`) and MLP (`gate/up/down_proj`) projections are replaced by `BitLinear`: absmean ternary weights `W_q ∈ {-γ, 0, +γ}` with one scale per matrix, per-token 8-bit absmax activations, and straight-through-estimator gradients over FP32 shadow weights.

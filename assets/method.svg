@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" width="820" height="560" role="img" aria-label="Ternary QAT and llama.cpp Inference Pipeline">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f59e0b"/>
+    </marker>
+    <style>
+      .title { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #f8fafc; }
+      .sub { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #94a3b8; }
+      .card-hdr { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; fill: #94a3b8; text-transform: uppercase; }
+      .stat { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #cbd5e1; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0.75" y="0.75" width="818.5" height="558.5" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Connectors -->
+  <path d="M 260 86 L 260 121" fill="none" stroke="#64748b" stroke-width="1.75" marker-end="url(#arrow-slate)"/>
+  <path d="M 260 188 L 260 214 L 180 214 L 180 241" fill="none" stroke="#64748b" stroke-width="1.75" marker-end="url(#arrow-slate)"/>
+  <path d="M 260 214 L 450 214 L 450 241" fill="none" stroke="#64748b" stroke-width="1.75" marker-end="url(#arrow-slate)"/>
+  <path d="M 635 188 L 635 214 L 540 214 L 540 241" fill="none" stroke="#f59e0b" stroke-width="1.75" stroke-dasharray="4 3" marker-end="url(#arrow-amber)"/>
+  <path d="M 180 308 L 180 336 L 335 336 L 335 361" fill="none" stroke="#64748b" stroke-width="1.75" marker-end="url(#arrow-slate)"/>
+  <path d="M 490 308 L 490 336 L 335 336" fill="none" stroke="#64748b" stroke-width="1.75"/>
+  <path d="M 335 428 L 335 463" fill="none" stroke="#64748b" stroke-width="1.75" marker-end="url(#arrow-slate)"/>
+
+  <!-- Node A: Base Model -->
+  <rect x="120" y="28" width="280" height="58" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="260" y="53" text-anchor="middle" class="title">Qwen/Qwen3-0.6B (FP16)</text>
+  <text x="260" y="72" text-anchor="middle" class="sub">596M params · Base checkpoint</text>
+
+  <!-- Node B: Stage 1 Warm-up -->
+  <rect x="105" y="124" width="310" height="64" rx="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="260" y="151" text-anchor="middle" class="title">Stage 1: Ternary Warm-up</text>
+  <text x="260" y="171" text-anchor="middle" class="sub" style="fill:#c4b5fd;">500M tokens · BitLinear {-1, 0, +1} + SubLN</text>
+
+  <!-- Node T: Teacher -->
+  <rect x="495" y="124" width="280" height="64" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="635" y="151" text-anchor="middle" class="title" style="fill:#fef3c7;">Qwen/Qwen3-4B Teacher</text>
+  <text x="635" y="171" text-anchor="middle" class="sub" style="fill:#fcd34d;">Cached top-32 log-probs (offline)</text>
+
+  <!-- Node C1: Stage 2 (E) -->
+  <rect x="60" y="244" width="240" height="64" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="180" y="271" text-anchor="middle" class="title">Stage 2 (E): Cross-Entropy</text>
+  <text x="180" y="291" text-anchor="middle" class="sub" style="fill:#6ee7b7;">Supervised tool-call QAT</text>
+
+  <!-- Node C2: Stage 2 (F) -->
+  <rect x="355" y="244" width="270" height="64" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="490" y="271" text-anchor="middle" class="title">Stage 2 (F): KL + CE</text>
+  <text x="490" y="291" text-anchor="middle" class="sub" style="fill:#6ee7b7;">Teacher-distilled tool-call QAT</text>
+
+  <!-- Node D: Export -->
+  <rect x="145" y="364" width="380" height="64" rx="10" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="335" y="391" text-anchor="middle" class="title">Export: Snapped Ternary Weights</text>
+  <text x="335" y="411" text-anchor="middle" class="sub" style="fill:#67e8f9;">GGUF TQ2_0 (2.06 bpw) + tied Q6_K embeddings</text>
+
+  <!-- Node E: Runtime -->
+  <rect x="145" y="466" width="380" height="64" rx="10" fill="#1e293b" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="335" y="493" text-anchor="middle" class="title">llama.cpp CPU Runtime</text>
+  <text x="335" y="513" text-anchor="middle" class="sub" style="fill:#f9a8d4;">qwen3-subln.patch + per-request GBNF grammar</text>
+
+  <!-- Summary Side Card -->
+  <rect x="555" y="364" width="235" height="166" rx="10" fill="#0b1120" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="573" y="389" class="card-hdr">Key Outcomes (F-tied)</text>
+  <line x1="573" y1="398" x2="772" y2="398" stroke="#1e293b" stroke-width="1"/>
+  <text x="573" y="420" class="stat">• 230.8 MiB GGUF (-38.1%)</text>
+  <text x="573" y="444" class="stat">• 1.43–1.48× faster CPU gen</text>
+  <text x="573" y="468" class="stat">• +19–21 pp BFCL via GBNF</text>
+  <text x="573" y="492" class="stat">• -2.3% decode grammar cost</text>
+  <text x="573" y="516" class="stat">• 0 wrong_func_name errors</text>
+</svg>
