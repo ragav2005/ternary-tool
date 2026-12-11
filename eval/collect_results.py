@@ -51,10 +51,13 @@ def main():
     scores = {}
     if csv_path.exists():
         with csv_path.open(encoding="utf-8") as f:
-            for row in csv.DictReader(f):
+            rows = list(csv.DictReader(f))
+            for row in rows:
                 if row.get("Model", "").strip() in (args.bfcl_model, model_dir):
                     scores = row
                     break
+            if not scores and len(rows) == 1:
+                scores = rows[0]
 
     col_map = {
         "simple_python": "Python Simple AST",

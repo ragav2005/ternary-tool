@@ -1,0 +1,9 @@
+{
+  "n_prompts": 100,
+  "max_abs_diff_mean": 1.1406698989868165,
+  "max_abs_diff_worst": 1.5831871032714844,
+  "cosine_mean": 0.9963688188791275,
+  "cosine_worst": 0.9915573596954346,
+  "top1_match_rate": 0.98,
+  "top1_mismatches": 2
+}

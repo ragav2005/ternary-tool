@@ -1,0 +1,42 @@
+{
+  "timestamp_utc": "2026-12-04T12:44:01.700946+00:00",
+  "git_commit": "2435ba9",
+  "run_name": "stage1-warmup-500m-lr15e4",
+  "variant": "STAGE1_WARMUP",
+  "stage": "warmup",
+  "gpu_name": "NVIDIA L4",
+  "hourly_rate_usd": 0.71,
+  "inr_per_usd": 94.0,
+  "hours": 0.07233451921444445,
+  "seed": 42,
+  "lr": 0.00015,
+  "subln_lr_mult": 2.0,
+  "tokens_seen": 500006912,
+  "tokens_per_sec": 0.0,
+  "peak_vram_gb": 6.663154602050781,
+  "best_step": 15259,
+  "best_checkpoint_dir": "/home/kavearhasi/ternary-tool/checkpoints/stage1-warmup-500m-lr15e4/best_hf",
+  "best_snapped_dir": "/home/kavearhasi/ternary-tool/checkpoints/stage1-warmup-500m-lr15e4/best_snapped",
+  "opt_flags": {
+    "fast_loop": true,
+    "frozen_quant_eval": true,
+    "prefetch": true,
+    "fused_adamw": true,
+    "loss_backend": "torch",
+    "compile_backbone": true,
+    "grad_checkpointing": false
+  },
+  "metrics": {
+    "final_train_loss": 2.3090507984161377,
+    "best_val_ppl": 22.225077870992546,
+    "fp16_base_val_ppl": 21.6410400290695,
+    "max_second_half_spike": 0.5130017757415772,
+    "projected_hours": {
+      "warmup_500M": Infinity,
+      "warmup_250M": Infinity,
+      "distill_15M": Infinity
+    }
+  },
+  "cost_usd": 0.0514,
+  "cost_inr": 4.83
+}

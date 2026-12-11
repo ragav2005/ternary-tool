@@ -1,0 +1,782 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:11<58:14, 11.27s/it]Loading weights:   1%|          | 2/311 [00:11<24:37,  4.78s/it]Loading weights:  48%|████▊     | 148/311 [00:11<00:06, 25.17it/s]Loading weights:  65%|██████▍   | 202/311 [00:13<00:04, 26.32it/s]Loading weights:  75%|███████▍  | 233/311 [00:14<00:02, 27.80it/s]Loading weights:  81%|████████▏ | 253/311 [00:15<00:02, 27.38it/s]Loading weights:  86%|████████▌ | 267/311 [00:15<00:01, 28.24it/s]Loading weights:  89%|████████▉ | 278/311 [00:16<00:01, 28.35it/s]Loading weights:  92%|█████████▏| 286/311 [00:16<00:00, 28.09it/s]Loading weights:  94%|█████████▍| 293/311 [00:16<00:00, 28.09it/s]Loading weights:  96%|█████████▌| 299/311 [00:16<00:00, 28.72it/s]Loading weights:  98%|█████████▊| 304/311 [00:16<00:00, 27.93it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 18.25it/s]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<02:54,  1.78it/s]Loading weights:  76%|███████▌  | 235/311 [00:00<00:00, 474.20it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 402.24it/s]
+W1202 09:57:00.245000 1346 venv/lib/python3.10/site-packages/torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+[stage1-warmup-500m-lr15e4] step=25/15259 tokens=819,200 loss=8.3975 flip=0.00090 tok/s=4211
+[stage1-warmup-500m-lr15e4] step=50/15259 tokens=1,638,400 loss=6.9748 flip=0.00165 tok/s=4213
+[stage1-warmup-500m-lr15e4] step=75/15259 tokens=2,457,600 loss=5.5529 flip=0.00192 tok/s=4214
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:10<00:00, 10.02s/it]Writing model shards: 100%|██████████| 1/1 [00:10<00:00, 10.02s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:09<00:00,  9.55s/it]Writing model shards: 100%|██████████| 1/1 [00:09<00:00,  9.55s/it]
+[stage1-warmup-500m-lr15e4] step=100/15259 tokens=3,276,800 loss=5.6699 flip=0.00243 tok/s=20874
+[stage1-warmup-500m-lr15e4] step=125/15259 tokens=4,096,000 loss=4.7024 flip=0.00300 tok/s=4211
+[stage1-warmup-500m-lr15e4] step=150/15259 tokens=4,915,200 loss=4.6033 flip=0.00375 tok/s=4213
+[stage1-warmup-500m-lr15e4] step=175/15259 tokens=5,734,400 loss=4.6462 flip=0.00439 tok/s=4214
+[stage1-warmup-500m-lr15e4] step=200/15259 tokens=6,553,600 loss=4.2238 flip=0.00499 tok/s=4213
+[stage1-warmup-500m-lr15e4] step=225/15259 tokens=7,372,800 loss=3.7924 flip=0.00549 tok/s=7505
+[stage1-warmup-500m-lr15e4] step=250/15259 tokens=8,192,000 loss=3.9746 flip=0.00614 tok/s=4214
+[stage1-warmup-500m-lr15e4] step=275/15259 tokens=9,011,200 loss=3.6631 flip=0.00695 tok/s=4212
+[stage1-warmup-500m-lr15e4] step=300/15259 tokens=9,830,400 loss=3.6189 flip=0.00764 tok/s=4214
+[stage1-warmup-500m-lr15e4] step=325/15259 tokens=10,649,600 loss=3.7418 flip=0.00846 tok/s=4213
+[stage1-warmup-500m-lr15e4] step=350/15259 tokens=11,468,800 loss=3.3165 flip=0.00905 tok/s=4567
+[stage1-warmup-500m-lr15e4] step=375/15259 tokens=12,288,000 loss=3.3828 flip=0.00998 tok/s=4195
+[stage1-warmup-500m-lr15e4] step=400/15259 tokens=13,107,200 loss=3.6544 flip=0.01072 tok/s=4197
+[stage1-warmup-500m-lr15e4] step=425/15259 tokens=13,926,400 loss=3.1829 flip=0.01157 tok/s=4197
+[stage1-warmup-500m-lr15e4] step=450/15259 tokens=14,745,600 loss=3.0153 flip=0.01208 tok/s=14903
+[stage1-warmup-500m-lr15e4] step=475/15259 tokens=15,564,800 loss=3.4928 flip=0.01328 tok/s=4212
+[stage1-warmup-500m-lr15e4] step=500/15259 tokens=16,384,000 loss=3.6125 flip=0.01300 tok/s=4211
+[stage1-warmup-500m-lr15e4] step=525/15259 tokens=17,203,200 loss=3.2109 flip=0.01334 tok/s=4172
+[stage1-warmup-500m-lr15e4] step=550/15259 tokens=18,022,400 loss=2.6668 flip=0.01344 tok/s=4196
+[stage1-warmup-500m-lr15e4] step=575/15259 tokens=18,841,600 loss=3.4131 flip=0.01353 tok/s=6559
+[stage1-warmup-500m-lr15e4] step=600/15259 tokens=19,660,800 loss=3.0845 flip=0.01355 tok/s=4211
+[stage1-warmup-500m-lr15e4] step=625/15259 tokens=20,480,000 loss=2.7799 flip=0.01389 tok/s=4195
+[stage1-warmup-500m-lr15e4] step=650/15259 tokens=21,299,200 loss=2.9970 flip=0.01367 tok/s=4194
+[stage1-warmup-500m-lr15e4] step=675/15259 tokens=22,118,400 loss=3.3447 flip=0.01402 tok/s=4194
+[stage1-warmup-500m-lr15e4] step=700/15259 tokens=22,937,600 loss=2.6361 flip=0.01413 tok/s=4208
+[stage1-warmup-500m-lr15e4] step=725/15259 tokens=23,756,800 loss=3.5499 flip=0.01407 tok/s=4195
+[stage1-warmup-500m-lr15e4] step=750/15259 tokens=24,576,000 loss=3.1603 flip=0.01403 tok/s=4195
+[stage1-warmup-500m-lr15e4] step=775/15259 tokens=25,395,200 loss=3.1693 flip=0.01441 tok/s=4196
+[stage1-warmup-500m-lr15e4] step=800/15259 tokens=26,214,400 loss=3.3969 flip=0.01408 tok/s=11606
+[stage1-warmup-500m-lr15e4] step=825/15259 tokens=27,033,600 loss=2.8457 flip=0.01449 tok/s=4212
+[stage1-warmup-500m-lr15e4] step=850/15259 tokens=27,852,800 loss=2.9730 flip=0.01435 tok/s=4214
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:12<1:02:06, 12.02s/it]Loading weights:  51%|█████     | 158/311 [00:12<00:08, 18.33it/s]Loading weights:  78%|███████▊  | 242/311 [00:14<00:03, 22.28it/s]Loading weights:  90%|████████▉ | 279/311 [00:16<00:01, 22.90it/s]Loading weights:  96%|█████████▋| 300/311 [00:16<00:00, 24.52it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 18.20it/s]
+[stage1-warmup-500m-lr15e4] step=800/15259 tokens=26,214,400 loss=3.3980 flip=0.00604 tok/s=4171
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:12<1:02:22, 12.07s/it]Loading weights:   1%|          | 2/311 [00:12<25:56,  5.04s/it]  Loading weights:  50%|████▉     | 155/311 [00:12<00:06, 24.82it/s]Loading weights:  63%|██████▎   | 197/311 [00:13<00:04, 25.87it/s]Loading weights:  71%|███████▏  | 222/311 [00:14<00:03, 27.36it/s]Loading weights:  77%|███████▋  | 238/311 [00:15<00:02, 27.40it/s]Loading weights:  80%|████████  | 250/311 [00:15<00:02, 27.61it/s]Loading weights:  83%|████████▎ | 259/311 [00:15<00:01, 27.28it/s]Loading weights:  86%|████████▌ | 266/311 [00:16<00:01, 29.39it/s]Loading weights:  88%|████████▊ | 273/311 [00:16<00:01, 26.65it/s]Loading weights:  90%|████████▉ | 279/311 [00:16<00:01, 28.93it/s]Loading weights:  92%|█████████▏| 285/311 [00:16<00:00, 30.28it/s]Loading weights:  93%|█████████▎| 290/311 [00:16<00:00, 28.01it/s]Loading weights:  96%|█████████▌| 298/311 [00:17<00:00, 32.81it/s]Loading weights:  97%|█████████▋| 303/311 [00:17<00:00, 26.17it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 17.79it/s]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:11<58:47, 11.38s/it]Loading weights:   1%|          | 2/311 [00:11<25:32,  4.96s/it]Loading weights:  49%|████▉     | 153/311 [00:12<00:06, 24.52it/s]Loading weights:  59%|█████▉    | 183/311 [00:13<00:05, 25.06it/s]Loading weights:  65%|██████▍   | 201/311 [00:13<00:04, 27.05it/s]Loading weights:  69%|██████▉   | 214/311 [00:14<00:03, 26.45it/s]Loading weights:  72%|███████▏  | 223/311 [00:14<00:03, 26.62it/s]Loading weights:  74%|███████▍  | 230/311 [00:14<00:03, 26.23it/s]Loading weights:  76%|███████▌  | 236/311 [00:15<00:02, 25.81it/s]Loading weights:  78%|███████▊  | 244/311 [00:15<00:02, 29.65it/s]Loading weights:  80%|████████  | 250/311 [00:15<00:02, 27.11it/s]Loading weights:  82%|████████▏ | 255/311 [00:15<00:01, 28.35it/s]Loading weights:  84%|████████▎ | 260/311 [00:15<00:02, 25.16it/s]Loading weights:  86%|████████▌ | 268/311 [00:16<00:01, 26.59it/s]Loading weights:  89%|████████▉ | 277/311 [00:16<00:01, 30.28it/s]Loading weights:  91%|█████████▏| 284/311 [00:16<00:00, 34.75it/s]Loading weights:  93%|█████████▎| 289/311 [00:16<00:00, 34.99it/s]Loading weights:  95%|█████████▍| 294/311 [00:16<00:00, 29.84it/s]Loading weights:  97%|█████████▋| 301/311 [00:17<00:00, 29.53it/s]Loading weights:  98%|█████████▊| 305/311 [00:17<00:00, 29.31it/s]Loading weights:  99%|█████████▉| 309/311 [00:17<00:00, 30.47it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 17.88it/s]
+[stage1-warmup-500m-lr15e4] step=800/15259 tokens=26,214,400 loss=3.3970 flip=0.00603 tok/s=4235
+[stage1-warmup-500m-lr15e4] step=825/15259 tokens=27,033,600 loss=2.8386 flip=0.01448 tok/s=4234
+[stage1-warmup-500m-lr15e4] step=850/15259 tokens=27,852,800 loss=2.9608 flip=0.01431 tok/s=4240
+[stage1-warmup-500m-lr15e4] step=875/15259 tokens=28,672,000 loss=3.5898 flip=0.01449 tok/s=4242
+[stage1-warmup-500m-lr15e4] step=900/15259 tokens=29,491,200 loss=2.6660 flip=0.01438 tok/s=4242
+[stage1-warmup-500m-lr15e4] step=925/15259 tokens=30,310,400 loss=3.1106 flip=0.01466 tok/s=4816
+[stage1-warmup-500m-lr15e4] step=950/15259 tokens=31,129,600 loss=2.6908 flip=0.01459 tok/s=4243
+[stage1-warmup-500m-lr15e4] step=975/15259 tokens=31,948,800 loss=2.9099 flip=0.01463 tok/s=4244
+[stage1-warmup-500m-lr15e4] step=1000/15259 tokens=32,768,000 loss=3.0354 flip=0.01460 tok/s=4242
+[stage1-warmup-500m-lr15e4] step=1025/15259 tokens=33,587,200 loss=3.2223 flip=0.01461 tok/s=21010
+[stage1-warmup-500m-lr15e4] step=1050/15259 tokens=34,406,400 loss=2.6508 flip=0.01491 tok/s=4236
+[stage1-warmup-500m-lr15e4] step=1075/15259 tokens=35,225,600 loss=3.1760 flip=0.01489 tok/s=4240
+[stage1-warmup-500m-lr15e4] step=1100/15259 tokens=36,044,800 loss=3.0379 flip=0.01468 tok/s=4242
+[stage1-warmup-500m-lr15e4] step=1125/15259 tokens=36,864,000 loss=3.1123 flip=0.01466 tok/s=4240
+[stage1-warmup-500m-lr15e4] step=1150/15259 tokens=37,683,200 loss=3.0068 flip=0.01499 tok/s=8131
+[stage1-warmup-500m-lr15e4] step=1175/15259 tokens=38,502,400 loss=3.0517 flip=0.01468 tok/s=4243
+[stage1-warmup-500m-lr15e4] step=1200/15259 tokens=39,321,600 loss=2.8616 flip=0.01507 tok/s=4241
+[stage1-warmup-500m-lr15e4] step=1225/15259 tokens=40,140,800 loss=3.1907 flip=0.01505 tok/s=4242
+[stage1-warmup-500m-lr15e4] step=1250/15259 tokens=40,960,000 loss=2.9668 flip=0.01479 tok/s=4241
+[stage1-warmup-500m-lr15e4] step=1275/15259 tokens=41,779,200 loss=2.9130 flip=0.01510 tok/s=5043
+[stage1-warmup-500m-lr15e4] step=1300/15259 tokens=42,598,400 loss=2.8153 flip=0.01504 tok/s=4240
+[stage1-warmup-500m-lr15e4] step=1325/15259 tokens=43,417,600 loss=3.1663 flip=0.01508 tok/s=4241
+[stage1-warmup-500m-lr15e4] step=1350/15259 tokens=44,236,800 loss=2.9681 flip=0.01503 tok/s=4242
+[stage1-warmup-500m-lr15e4] step=1375/15259 tokens=45,056,000 loss=3.2786 flip=0.01513 tok/s=26288
+[stage1-warmup-500m-lr15e4] step=1400/15259 tokens=45,875,200 loss=2.5737 flip=0.01522 tok/s=4235
+[stage1-warmup-500m-lr15e4] step=1425/15259 tokens=46,694,400 loss=2.7997 flip=0.01530 tok/s=4243
+[stage1-warmup-500m-lr15e4] step=1450/15259 tokens=47,513,600 loss=2.8932 flip=0.01511 tok/s=4241
+[stage1-warmup-500m-lr15e4] step=1475/15259 tokens=48,332,800 loss=3.4245 flip=0.01514 tok/s=4242
+[stage1-warmup-500m-lr15e4] step=1500/15259 tokens=49,152,000 loss=2.7124 flip=0.01508 tok/s=8800
+[stage1-warmup-500m-lr15e4] step=1525/15259 tokens=49,971,200 loss=3.2541 flip=0.01533 tok/s=4239
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.23s/it]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.27s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:21<00:00, 21.01s/it]Writing model shards: 100%|██████████| 1/1 [00:21<00:00, 21.01s/it]
+[stage1-warmup-500m-lr15e4] step=1550/15259 tokens=50,790,400 loss=2.6643 flip=0.01524 tok/s=4413
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:11<1:00:43, 11.75s/it]Loading weights:   1%|          | 2/311 [00:12<26:26,  5.13s/it]  Loading weights:  51%|█████     | 158/311 [00:12<00:06, 25.08it/s]Loading weights:  70%|██████▉   | 217/311 [00:14<00:03, 25.86it/s]Loading weights:  80%|████████  | 250/311 [00:15<00:02, 27.05it/s]Loading weights:  87%|████████▋ | 272/311 [00:16<00:01, 27.49it/s]Loading weights:  92%|█████████▏| 287/311 [00:16<00:00, 26.92it/s]Loading weights:  96%|█████████▌| 298/311 [00:17<00:00, 27.92it/s]Loading weights:  99%|█████████▊| 307/311 [00:17<00:00, 29.08it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 17.75it/s]
+[stage1-warmup-500m-lr15e4] step=1575/15259 tokens=51,609,600 loss=2.9064 flip=0.00893 tok/s=4318
+[stage1-warmup-500m-lr15e4] step=1600/15259 tokens=52,428,800 loss=3.1922 flip=0.01526 tok/s=4273
+[stage1-warmup-500m-lr15e4] step=1625/15259 tokens=53,248,000 loss=2.6351 flip=0.01506 tok/s=4271
+[stage1-warmup-500m-lr15e4] step=1650/15259 tokens=54,067,200 loss=3.3100 flip=0.01533 tok/s=4274
+[stage1-warmup-500m-lr15e4] step=1675/15259 tokens=54,886,400 loss=3.0126 flip=0.01512 tok/s=4272
+[stage1-warmup-500m-lr15e4] step=1700/15259 tokens=55,705,600 loss=2.7538 flip=0.01541 tok/s=4272
+[stage1-warmup-500m-lr15e4] step=1725/15259 tokens=56,524,800 loss=3.1526 flip=0.01531 tok/s=4270
+[stage1-warmup-500m-lr15e4] step=1750/15259 tokens=57,344,000 loss=2.7105 flip=0.01517 tok/s=4269
+[stage1-warmup-500m-lr15e4] step=1775/15259 tokens=58,163,200 loss=2.7884 flip=0.01533 tok/s=4270
+[stage1-warmup-500m-lr15e4] step=1800/15259 tokens=58,982,400 loss=3.0667 flip=0.01517 tok/s=15206
+[stage1-warmup-500m-lr15e4] step=1825/15259 tokens=59,801,600 loss=2.6959 flip=0.01539 tok/s=4278
+[stage1-warmup-500m-lr15e4] step=1850/15259 tokens=60,620,800 loss=3.0106 flip=0.01527 tok/s=4270
+[stage1-warmup-500m-lr15e4] step=1875/15259 tokens=61,440,000 loss=2.5654 flip=0.01535 tok/s=4271
+[stage1-warmup-500m-lr15e4] step=1900/15259 tokens=62,259,200 loss=2.9690 flip=0.01532 tok/s=4271
+[stage1-warmup-500m-lr15e4] step=1925/15259 tokens=63,078,400 loss=2.8791 flip=0.01515 tok/s=7628
+[stage1-warmup-500m-lr15e4] step=1950/15259 tokens=63,897,600 loss=2.6390 flip=0.01540 tok/s=4272
+[stage1-warmup-500m-lr15e4] step=1975/15259 tokens=64,716,800 loss=2.7073 flip=0.01530 tok/s=4271
+[stage1-warmup-500m-lr15e4] step=2000/15259 tokens=65,536,000 loss=2.5348 flip=0.01531 tok/s=4272
+[stage1-warmup-500m-lr15e4] step=2025/15259 tokens=66,355,200 loss=3.0498 flip=0.01527 tok/s=4272
+[stage1-warmup-500m-lr15e4] step=2050/15259 tokens=67,174,400 loss=2.9345 flip=0.01528 tok/s=5093
+[stage1-warmup-500m-lr15e4] step=2075/15259 tokens=67,993,600 loss=3.0936 flip=0.01529 tok/s=4270
+[stage1-warmup-500m-lr15e4] step=2100/15259 tokens=68,812,800 loss=3.2742 flip=0.01534 tok/s=4272
+[stage1-warmup-500m-lr15e4] step=2125/15259 tokens=69,632,000 loss=3.0062 flip=0.01549 tok/s=4272
+[stage1-warmup-500m-lr15e4] step=2150/15259 tokens=70,451,200 loss=2.5654 flip=0.01519 tok/s=34917
+[stage1-warmup-500m-lr15e4] step=2175/15259 tokens=71,270,400 loss=2.6603 flip=0.01528 tok/s=4270
+[stage1-warmup-500m-lr15e4] step=2200/15259 tokens=72,089,600 loss=3.0791 flip=0.01538 tok/s=4272
+[stage1-warmup-500m-lr15e4] step=2225/15259 tokens=72,908,800 loss=2.7667 flip=0.01518 tok/s=4272
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:11<1:01:32, 11.91s/it]Loading weights:   1%|          | 2/311 [00:12<25:54,  5.03s/it]  Loading weights:  49%|████▉     | 153/311 [00:12<00:06, 24.80it/s]Loading weights:  69%|██████▉   | 214/311 [00:14<00:03, 26.20it/s]Loading weights:  80%|████████  | 249/311 [00:15<00:02, 27.27it/s]Loading weights:  87%|████████▋ | 271/311 [00:16<00:01, 26.39it/s]Loading weights:  92%|█████████▏| 286/311 [00:16<00:00, 27.29it/s]Loading weights:  95%|█████████▌| 297/311 [00:17<00:00, 27.27it/s]Loading weights:  98%|█████████▊| 306/311 [00:17<00:00, 27.85it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 17.61it/s]
+[stage1-warmup-500m-lr15e4] step=2150/15259 tokens=70,451,200 loss=2.5648 flip=0.00180 tok/s=4093
+[stage1-warmup-500m-lr15e4] step=2175/15259 tokens=71,270,400 loss=2.6584 flip=0.01528 tok/s=4193
+[stage1-warmup-500m-lr15e4] step=2200/15259 tokens=72,089,600 loss=3.0776 flip=0.01536 tok/s=4167
+[stage1-warmup-500m-lr15e4] step=2225/15259 tokens=72,908,800 loss=2.7642 flip=0.01519 tok/s=4208
+[stage1-warmup-500m-lr15e4] step=2250/15259 tokens=73,728,000 loss=2.1154 flip=0.01533 tok/s=4218
+[stage1-warmup-500m-lr15e4] step=2275/15259 tokens=74,547,200 loss=2.6907 flip=0.01541 tok/s=6673
+[stage1-warmup-500m-lr15e4] step=2300/15259 tokens=75,366,400 loss=3.2372 flip=0.01550 tok/s=4207
+[stage1-warmup-500m-lr15e4] step=2325/15259 tokens=76,185,600 loss=2.5805 flip=0.01495 tok/s=4167
+[stage1-warmup-500m-lr15e4] step=2350/15259 tokens=77,004,800 loss=2.9655 flip=0.01536 tok/s=4167
+[stage1-warmup-500m-lr15e4] step=2375/15259 tokens=77,824,000 loss=2.8552 flip=0.01527 tok/s=4168
+[stage1-warmup-500m-lr15e4] step=2400/15259 tokens=78,643,200 loss=3.0145 flip=0.01529 tok/s=4166
+[stage1-warmup-500m-lr15e4] step=2425/15259 tokens=79,462,400 loss=2.9527 flip=0.01526 tok/s=4164
+[stage1-warmup-500m-lr15e4] step=2450/15259 tokens=80,281,600 loss=3.1664 flip=0.01509 tok/s=4166
+[stage1-warmup-500m-lr15e4] step=2475/15259 tokens=81,100,800 loss=2.6161 flip=0.01531 tok/s=4167
+[stage1-warmup-500m-lr15e4] step=2500/15259 tokens=81,920,000 loss=2.9807 flip=0.01529 tok/s=10360
+[stage1-warmup-500m-lr15e4] step=2525/15259 tokens=82,739,200 loss=2.8728 flip=0.01526 tok/s=4167
+[stage1-warmup-500m-lr15e4] step=2550/15259 tokens=83,558,400 loss=2.6073 flip=0.01525 tok/s=4167
+[stage1-warmup-500m-lr15e4] step=2575/15259 tokens=84,377,600 loss=2.8479 flip=0.01524 tok/s=4166
+[stage1-warmup-500m-lr15e4] step=2600/15259 tokens=85,196,800 loss=2.3861 flip=0.01516 tok/s=4166
+[stage1-warmup-500m-lr15e4] step=2625/15259 tokens=86,016,000 loss=2.8251 flip=0.01516 tok/s=5205
+[stage1-warmup-500m-lr15e4] step=2650/15259 tokens=86,835,200 loss=2.3034 flip=0.01522 tok/s=4163
+[stage1-warmup-500m-lr15e4] step=2675/15259 tokens=87,654,400 loss=2.8846 flip=0.01508 tok/s=4168
+[stage1-warmup-500m-lr15e4] step=2700/15259 tokens=88,473,600 loss=3.0882 flip=0.01520 tok/s=4167
+[stage1-warmup-500m-lr15e4] step=2725/15259 tokens=89,292,800 loss=3.0583 flip=0.01521 tok/s=20630
+[stage1-warmup-500m-lr15e4] step=2750/15259 tokens=90,112,000 loss=3.1723 flip=0.01510 tok/s=4161
+[stage1-warmup-500m-lr15e4] step=2775/15259 tokens=90,931,200 loss=2.7338 flip=0.01511 tok/s=4165
+[stage1-warmup-500m-lr15e4] step=2800/15259 tokens=91,750,400 loss=2.6054 flip=0.01510 tok/s=4163
+[stage1-warmup-500m-lr15e4] step=2825/15259 tokens=92,569,600 loss=3.0147 flip=0.01508 tok/s=4165
+[stage1-warmup-500m-lr15e4] step=2850/15259 tokens=93,388,800 loss=2.6310 flip=0.01530 tok/s=7129
+[stage1-warmup-500m-lr15e4] step=2875/15259 tokens=94,208,000 loss=3.1607 flip=0.01524 tok/s=4228
+[stage1-warmup-500m-lr15e4] step=2900/15259 tokens=95,027,200 loss=2.9977 flip=0.01501 tok/s=4210
+[stage1-warmup-500m-lr15e4] step=2925/15259 tokens=95,846,400 loss=2.8854 flip=0.01505 tok/s=4211
+[stage1-warmup-500m-lr15e4] step=2950/15259 tokens=96,665,600 loss=2.6806 flip=0.01509 tok/s=4212
+[stage1-warmup-500m-lr15e4] step=2975/15259 tokens=97,484,800 loss=2.7520 flip=0.01507 tok/s=4537
+[stage1-warmup-500m-lr15e4] step=3000/15259 tokens=98,304,000 loss=2.5218 flip=0.01506 tok/s=4166
+[stage1-warmup-500m-lr15e4] step=3025/15259 tokens=99,123,200 loss=2.9494 flip=0.01513 tok/s=4165
+[stage1-warmup-500m-lr15e4] step=3050/15259 tokens=99,942,400 loss=2.7052 flip=0.01501 tok/s=4166
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.07s/it]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.07s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.66s/it]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.66s/it]
+[stage1-warmup-500m-lr15e4] step=3075/15259 tokens=100,761,600 loss=2.9524 flip=0.01501 tok/s=4732
+[stage1-warmup-500m-lr15e4] step=3100/15259 tokens=101,580,800 loss=2.9124 flip=0.01503 tok/s=4166
+[stage1-warmup-500m-lr15e4] step=3125/15259 tokens=102,400,000 loss=2.5858 flip=0.01493 tok/s=4161
+[stage1-warmup-500m-lr15e4] step=3150/15259 tokens=103,219,200 loss=2.9082 flip=0.01500 tok/s=4165
+[stage1-warmup-500m-lr15e4] step=3175/15259 tokens=104,038,400 loss=2.2580 flip=0.01499 tok/s=14770
+[stage1-warmup-500m-lr15e4] step=3200/15259 tokens=104,857,600 loss=3.0773 flip=0.01490 tok/s=4168
+[stage1-warmup-500m-lr15e4] step=3225/15259 tokens=105,676,800 loss=2.7111 flip=0.01492 tok/s=4166
+[stage1-warmup-500m-lr15e4] step=3250/15259 tokens=106,496,000 loss=2.7757 flip=0.01495 tok/s=4165
+[stage1-warmup-500m-lr15e4] step=3275/15259 tokens=107,315,200 loss=2.8298 flip=0.01491 tok/s=4165
+[stage1-warmup-500m-lr15e4] step=3300/15259 tokens=108,134,400 loss=3.1292 flip=0.01481 tok/s=6122
+[stage1-warmup-500m-lr15e4] step=3325/15259 tokens=108,953,600 loss=2.6279 flip=0.01477 tok/s=4163
+[stage1-warmup-500m-lr15e4] step=3350/15259 tokens=109,772,800 loss=3.0393 flip=0.01482 tok/s=4163
+[stage1-warmup-500m-lr15e4] step=3375/15259 tokens=110,592,000 loss=2.8280 flip=0.01487 tok/s=4164
+[stage1-warmup-500m-lr15e4] step=3400/15259 tokens=111,411,200 loss=3.1622 flip=0.01481 tok/s=50780
+[stage1-warmup-500m-lr15e4] step=3425/15259 tokens=112,230,400 loss=3.1233 flip=0.01470 tok/s=4163
+[stage1-warmup-500m-lr15e4] step=3450/15259 tokens=113,049,600 loss=2.7574 flip=0.01475 tok/s=4164
+[stage1-warmup-500m-lr15e4] step=3475/15259 tokens=113,868,800 loss=2.4006 flip=0.01474 tok/s=4166
+[stage1-warmup-500m-lr15e4] step=3500/15259 tokens=114,688,000 loss=2.9967 flip=0.01473 tok/s=4164
+[stage1-warmup-500m-lr15e4] step=3525/15259 tokens=115,507,200 loss=2.4312 flip=0.01480 tok/s=8913
+[stage1-warmup-500m-lr15e4] step=3550/15259 tokens=116,326,400 loss=3.0230 flip=0.01456 tok/s=4230
+[stage1-warmup-500m-lr15e4] step=3575/15259 tokens=117,145,600 loss=2.4004 flip=0.01464 tok/s=4212
+[stage1-warmup-500m-lr15e4] step=3600/15259 tokens=117,964,800 loss=2.6870 flip=0.01465 tok/s=4204
+[stage1-warmup-500m-lr15e4] step=3625/15259 tokens=118,784,000 loss=2.9340 flip=0.01468 tok/s=4193
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:12<1:02:39, 12.13s/it]Loading weights:  48%|████▊     | 149/311 [00:12<00:09, 17.22it/s]Loading weights:  81%|████████  | 252/311 [00:15<00:02, 21.74it/s]Loading weights:  95%|█████████▌| 296/311 [00:17<00:00, 23.12it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 17.71it/s]
+[stage1-warmup-500m-lr15e4] step=3525/15259 tokens=115,507,200 loss=2.4308 flip=0.00803 tok/s=4264
+[stage1-warmup-500m-lr15e4] step=3550/15259 tokens=116,326,400 loss=3.0214 flip=0.01458 tok/s=4225
+[stage1-warmup-500m-lr15e4] step=3575/15259 tokens=117,145,600 loss=2.4005 flip=0.01465 tok/s=4228
+[stage1-warmup-500m-lr15e4] step=3600/15259 tokens=117,964,800 loss=2.6836 flip=0.01456 tok/s=4229
+[stage1-warmup-500m-lr15e4] step=3625/15259 tokens=118,784,000 loss=2.9305 flip=0.01472 tok/s=4231
+[stage1-warmup-500m-lr15e4] step=3650/15259 tokens=119,603,200 loss=2.4104 flip=0.01465 tok/s=4226
+[stage1-warmup-500m-lr15e4] step=3675/15259 tokens=120,422,400 loss=2.5759 flip=0.01461 tok/s=4231
+[stage1-warmup-500m-lr15e4] step=3700/15259 tokens=121,241,600 loss=2.9160 flip=0.01450 tok/s=4232
+[stage1-warmup-500m-lr15e4] step=3725/15259 tokens=122,060,800 loss=3.3998 flip=0.01458 tok/s=4222
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:11<59:38, 11.54s/it]Loading weights:   1%|          | 2/311 [00:12<26:53,  5.22s/it]Loading weights:  51%|█████     | 158/311 [00:12<00:06, 24.81it/s]Loading weights:  75%|███████▍  | 233/311 [00:14<00:02, 27.00it/s]Loading weights:  88%|████████▊ | 275/311 [00:16<00:01, 27.89it/s]Loading weights:  97%|█████████▋| 302/311 [00:17<00:00, 27.26it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 17.90it/s]
+[stage1-warmup-500m-lr15e4] step=3750/15259 tokens=122,880,000 loss=2.8718 flip=0.00546 tok/s=4291
+[stage1-warmup-500m-lr15e4] step=3775/15259 tokens=123,699,200 loss=3.0874 flip=0.01471 tok/s=4228
+[stage1-warmup-500m-lr15e4] step=3800/15259 tokens=124,518,400 loss=3.0242 flip=0.01449 tok/s=4168
+[stage1-warmup-500m-lr15e4] step=3825/15259 tokens=125,337,600 loss=3.2286 flip=0.01446 tok/s=4169
+[stage1-warmup-500m-lr15e4] step=3850/15259 tokens=126,156,800 loss=2.9797 flip=0.01421 tok/s=4170
+[stage1-warmup-500m-lr15e4] step=3875/15259 tokens=126,976,000 loss=2.6310 flip=0.01412 tok/s=4778
+[stage1-warmup-500m-lr15e4] step=3900/15259 tokens=127,795,200 loss=3.1601 flip=0.01419 tok/s=4161
+[stage1-warmup-500m-lr15e4] step=3925/15259 tokens=128,614,400 loss=2.8045 flip=0.01436 tok/s=4168
+[stage1-warmup-500m-lr15e4] step=3950/15259 tokens=129,433,600 loss=2.7483 flip=0.01432 tok/s=4169
+[stage1-warmup-500m-lr15e4] step=3975/15259 tokens=130,252,800 loss=2.8342 flip=0.01426 tok/s=15062
+[stage1-warmup-500m-lr15e4] step=4000/15259 tokens=131,072,000 loss=2.7575 flip=0.01419 tok/s=3888
+[stage1-warmup-500m-lr15e4] step=4025/15259 tokens=131,891,200 loss=3.3204 flip=0.01420 tok/s=4162
+[stage1-warmup-500m-lr15e4] step=4050/15259 tokens=132,710,400 loss=3.1540 flip=0.01414 tok/s=4168
+[stage1-warmup-500m-lr15e4] step=4075/15259 tokens=133,529,600 loss=2.3258 flip=0.01395 tok/s=4170
+[stage1-warmup-500m-lr15e4] step=4100/15259 tokens=134,348,800 loss=2.7450 flip=0.01415 tok/s=5537
+[stage1-warmup-500m-lr15e4] step=4125/15259 tokens=135,168,000 loss=2.7202 flip=0.01412 tok/s=4158
+[stage1-warmup-500m-lr15e4] step=4150/15259 tokens=135,987,200 loss=2.9428 flip=0.01410 tok/s=4158
+[stage1-warmup-500m-lr15e4] step=4175/15259 tokens=136,806,400 loss=2.8074 flip=0.01397 tok/s=4157
+[stage1-warmup-500m-lr15e4] step=4200/15259 tokens=137,625,600 loss=2.8370 flip=0.01415 tok/s=26302
+[stage1-warmup-500m-lr15e4] step=4225/15259 tokens=138,444,800 loss=2.7798 flip=0.01379 tok/s=4187
+[stage1-warmup-500m-lr15e4] step=4250/15259 tokens=139,264,000 loss=2.6575 flip=0.01421 tok/s=4158
+[stage1-warmup-500m-lr15e4] step=4275/15259 tokens=140,083,200 loss=3.0616 flip=0.01402 tok/s=4160
+[stage1-warmup-500m-lr15e4] step=4300/15259 tokens=140,902,400 loss=2.8364 flip=0.01394 tok/s=4160
+[stage1-warmup-500m-lr15e4] step=4325/15259 tokens=141,721,600 loss=3.0094 flip=0.01392 tok/s=7538
+[stage1-warmup-500m-lr15e4] step=4350/15259 tokens=142,540,800 loss=2.6550 flip=0.01396 tok/s=4168
+[stage1-warmup-500m-lr15e4] step=4375/15259 tokens=143,360,000 loss=3.2241 flip=0.01386 tok/s=4159
+[stage1-warmup-500m-lr15e4] step=4400/15259 tokens=144,179,200 loss=2.6227 flip=0.01381 tok/s=4158
+[stage1-warmup-500m-lr15e4] step=4425/15259 tokens=144,998,400 loss=2.6081 flip=0.01385 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=4450/15259 tokens=145,817,600 loss=2.7122 flip=0.01379 tok/s=4377
+[stage1-warmup-500m-lr15e4] step=4475/15259 tokens=146,636,800 loss=2.8216 flip=0.01380 tok/s=4157
+[stage1-warmup-500m-lr15e4] step=4500/15259 tokens=147,456,000 loss=2.2051 flip=0.01370 tok/s=4157
+[stage1-warmup-500m-lr15e4] step=4525/15259 tokens=148,275,200 loss=2.7312 flip=0.01371 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=4550/15259 tokens=149,094,400 loss=2.4981 flip=0.01348 tok/s=11491
+[stage1-warmup-500m-lr15e4] step=4575/15259 tokens=149,913,600 loss=2.9039 flip=0.01386 tok/s=4159
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:24<00:00, 24.02s/it]Writing model shards: 100%|██████████| 1/1 [00:24<00:00, 24.05s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.87s/it]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.87s/it]
+[stage1-warmup-500m-lr15e4] step=4600/15259 tokens=150,732,800 loss=2.5662 flip=0.01350 tok/s=4732
+[stage1-warmup-500m-lr15e4] step=4625/15259 tokens=151,552,000 loss=2.7345 flip=0.01343 tok/s=7978
+[stage1-warmup-500m-lr15e4] step=4650/15259 tokens=152,371,200 loss=2.9846 flip=0.01369 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=4675/15259 tokens=153,190,400 loss=2.9219 flip=0.01342 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=4700/15259 tokens=154,009,600 loss=2.7053 flip=0.01360 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=4725/15259 tokens=154,828,800 loss=3.1834 flip=0.01372 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=4750/15259 tokens=155,648,000 loss=2.2802 flip=0.01343 tok/s=4554
+[stage1-warmup-500m-lr15e4] step=4775/15259 tokens=156,467,200 loss=2.9007 flip=0.01356 tok/s=4156
+[stage1-warmup-500m-lr15e4] step=4800/15259 tokens=157,286,400 loss=2.7664 flip=0.01335 tok/s=4157
+[stage1-warmup-500m-lr15e4] step=4825/15259 tokens=158,105,600 loss=2.8620 flip=0.01336 tok/s=4156
+[stage1-warmup-500m-lr15e4] step=4850/15259 tokens=158,924,800 loss=2.6844 flip=0.01320 tok/s=13140
+[stage1-warmup-500m-lr15e4] step=4875/15259 tokens=159,744,000 loss=2.6216 flip=0.01343 tok/s=4166
+[stage1-warmup-500m-lr15e4] step=4900/15259 tokens=160,563,200 loss=2.5065 flip=0.01326 tok/s=4156
+[stage1-warmup-500m-lr15e4] step=4925/15259 tokens=161,382,400 loss=2.6616 flip=0.01331 tok/s=4158
+[stage1-warmup-500m-lr15e4] step=4950/15259 tokens=162,201,600 loss=2.9546 flip=0.01319 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=4975/15259 tokens=163,020,800 loss=2.8768 flip=0.01324 tok/s=5828
+[stage1-warmup-500m-lr15e4] step=5000/15259 tokens=163,840,000 loss=3.1509 flip=0.01330 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=5025/15259 tokens=164,659,200 loss=2.7859 flip=0.01307 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=5050/15259 tokens=165,478,400 loss=3.2854 flip=0.01313 tok/s=4158
+[stage1-warmup-500m-lr15e4] step=5075/15259 tokens=166,297,600 loss=2.4644 flip=0.01324 tok/s=33992
+[stage1-warmup-500m-lr15e4] step=5100/15259 tokens=167,116,800 loss=2.8979 flip=0.01307 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=5125/15259 tokens=167,936,000 loss=2.6882 flip=0.01299 tok/s=4158
+[stage1-warmup-500m-lr15e4] step=5150/15259 tokens=168,755,200 loss=2.7730 flip=0.01307 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=5175/15259 tokens=169,574,400 loss=2.9193 flip=0.01312 tok/s=4156
+[stage1-warmup-500m-lr15e4] step=5200/15259 tokens=170,393,600 loss=2.8404 flip=0.01299 tok/s=7970
+[stage1-warmup-500m-lr15e4] step=5225/15259 tokens=171,212,800 loss=2.3835 flip=0.01299 tok/s=4156
+[stage1-warmup-500m-lr15e4] step=5250/15259 tokens=172,032,000 loss=2.3522 flip=0.01293 tok/s=4155
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:11<59:14, 11.47s/it]Loading weights:   1%|          | 2/311 [00:12<27:32,  5.35s/it]Loading weights:  53%|█████▎    | 164/311 [00:12<00:05, 24.66it/s]Loading weights:  65%|██████▍   | 202/311 [00:14<00:04, 25.99it/s]Loading weights:  72%|███████▏  | 224/311 [00:14<00:03, 26.53it/s]Loading weights:  77%|███████▋  | 239/311 [00:15<00:02, 27.90it/s]Loading weights:  80%|████████  | 250/311 [00:15<00:02, 27.80it/s]Loading weights:  83%|████████▎ | 258/311 [00:15<00:01, 28.31it/s]Loading weights:  85%|████████▌ | 265/311 [00:15<00:01, 29.33it/s]Loading weights:  87%|████████▋ | 271/311 [00:16<00:01, 27.05it/s]Loading weights:  89%|████████▉ | 277/311 [00:16<00:01, 29.24it/s]Loading weights:  91%|█████████ | 282/311 [00:16<00:01, 27.76it/s]Loading weights:  92%|█████████▏| 287/311 [00:16<00:00, 28.66it/s]Loading weights:  94%|█████████▎| 291/311 [00:16<00:00, 27.59it/s]Loading weights:  95%|█████████▍| 295/311 [00:17<00:00, 29.32it/s]Loading weights:  97%|█████████▋| 301/311 [00:17<00:00, 26.16it/s]Loading weights:  99%|█████████▊| 307/311 [00:17<00:00, 31.49it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 17.83it/s]
+[stage1-warmup-500m-lr15e4] step=5200/15259 tokens=170,393,600 loss=2.8412 flip=0.00758 tok/s=4227
+[stage1-warmup-500m-lr15e4] step=5225/15259 tokens=171,212,800 loss=2.3841 flip=0.01303 tok/s=4203
+[stage1-warmup-500m-lr15e4] step=5250/15259 tokens=172,032,000 loss=2.3469 flip=0.01293 tok/s=4205
+[stage1-warmup-500m-lr15e4] step=5275/15259 tokens=172,851,200 loss=2.6963 flip=0.01294 tok/s=4204
+[stage1-warmup-500m-lr15e4] step=5300/15259 tokens=173,670,400 loss=2.6034 flip=0.01278 tok/s=51184
+[stage1-warmup-500m-lr15e4] step=5325/15259 tokens=174,489,600 loss=2.7920 flip=0.01278 tok/s=4202
+[stage1-warmup-500m-lr15e4] step=5350/15259 tokens=175,308,800 loss=2.7226 flip=0.01297 tok/s=4207
+[stage1-warmup-500m-lr15e4] step=5375/15259 tokens=176,128,000 loss=2.8907 flip=0.01258 tok/s=4208
+[stage1-warmup-500m-lr15e4] step=5400/15259 tokens=176,947,200 loss=2.6950 flip=0.01278 tok/s=4210
+[stage1-warmup-500m-lr15e4] step=5425/15259 tokens=177,766,400 loss=2.1169 flip=0.01273 tok/s=9519
+[stage1-warmup-500m-lr15e4] step=5450/15259 tokens=178,585,600 loss=2.8590 flip=0.01272 tok/s=4191
+[stage1-warmup-500m-lr15e4] step=5475/15259 tokens=179,404,800 loss=2.5533 flip=0.01255 tok/s=4190
+[stage1-warmup-500m-lr15e4] step=5500/15259 tokens=180,224,000 loss=2.3671 flip=0.01268 tok/s=4190
+[stage1-warmup-500m-lr15e4] step=5525/15259 tokens=181,043,200 loss=2.7419 flip=0.01263 tok/s=4190
+[stage1-warmup-500m-lr15e4] step=5550/15259 tokens=181,862,400 loss=3.1699 flip=0.01252 tok/s=5250
+[stage1-warmup-500m-lr15e4] step=5575/15259 tokens=182,681,600 loss=2.9516 flip=0.01246 tok/s=4208
+[stage1-warmup-500m-lr15e4] step=5600/15259 tokens=183,500,800 loss=2.7352 flip=0.01243 tok/s=4208
+[stage1-warmup-500m-lr15e4] step=5625/15259 tokens=184,320,000 loss=2.5249 flip=0.01246 tok/s=4207
+[stage1-warmup-500m-lr15e4] step=5650/15259 tokens=185,139,200 loss=2.8127 flip=0.01247 tok/s=25892
+[stage1-warmup-500m-lr15e4] step=5675/15259 tokens=185,958,400 loss=2.6264 flip=0.01242 tok/s=4192
+[stage1-warmup-500m-lr15e4] step=5700/15259 tokens=186,777,600 loss=2.5845 flip=0.01239 tok/s=4190
+[stage1-warmup-500m-lr15e4] step=5725/15259 tokens=187,596,800 loss=3.0671 flip=0.01235 tok/s=4191
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:11<1:01:56, 11.99s/it]Loading weights:  48%|████▊     | 148/311 [00:12<00:09, 17.21it/s]Loading weights:  73%|███████▎  | 226/311 [00:14<00:04, 20.86it/s]Loading weights:  84%|████████▎ | 260/311 [00:16<00:02, 22.21it/s]Loading weights:  90%|█████████ | 280/311 [00:16<00:01, 23.00it/s]Loading weights:  94%|█████████▍| 293/311 [00:17<00:00, 23.79it/s]Loading weights:  97%|█████████▋| 303/311 [00:17<00:00, 23.61it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 17.64it/s]
+[stage1-warmup-500m-lr15e4] step=5650/15259 tokens=185,139,200 loss=2.8134 flip=0.00213 tok/s=4182
+[stage1-warmup-500m-lr15e4] step=5675/15259 tokens=185,958,400 loss=2.6283 flip=0.01243 tok/s=4210
+[stage1-warmup-500m-lr15e4] step=5700/15259 tokens=186,777,600 loss=2.5859 flip=0.01241 tok/s=4197
+[stage1-warmup-500m-lr15e4] step=5725/15259 tokens=187,596,800 loss=3.0673 flip=0.01236 tok/s=4201
+[stage1-warmup-500m-lr15e4] step=5750/15259 tokens=188,416,000 loss=2.2889 flip=0.01237 tok/s=4201
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:11<58:57, 11.41s/it]Loading weights:   1%|          | 2/311 [00:12<27:02,  5.25s/it]Loading weights:  52%|█████▏    | 163/311 [00:12<00:05, 25.45it/s]Loading weights:  77%|███████▋  | 240/311 [00:15<00:02, 27.23it/s]Loading weights:  91%|█████████▏| 284/311 [00:16<00:00, 27.58it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 17.92it/s]
+[stage1-warmup-500m-lr15e4] step=5650/15259 tokens=185,139,200 loss=2.8123 flip=0.00213 tok/s=4162
+[stage1-warmup-500m-lr15e4] step=5675/15259 tokens=185,958,400 loss=2.6292 flip=0.01243 tok/s=4211
+[stage1-warmup-500m-lr15e4] step=5700/15259 tokens=186,777,600 loss=2.5858 flip=0.01238 tok/s=4198
+[stage1-warmup-500m-lr15e4] step=5725/15259 tokens=187,596,800 loss=3.0703 flip=0.01236 tok/s=4203
+[stage1-warmup-500m-lr15e4] step=5750/15259 tokens=188,416,000 loss=2.2921 flip=0.01239 tok/s=4201
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:11<58:48, 11.38s/it]Loading weights:   1%|          | 2/311 [00:11<25:35,  4.97s/it]Loading weights:  49%|████▉     | 152/311 [00:11<00:06, 25.13it/s]Loading weights:  76%|███████▌  | 237/311 [00:14<00:02, 26.69it/s]Loading weights:  92%|█████████▏| 285/311 [00:16<00:00, 27.12it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 18.01it/s]
+[stage1-warmup-500m-lr15e4] step=5650/15259 tokens=185,139,200 loss=2.8128 flip=0.00213 tok/s=4160
+[stage1-warmup-500m-lr15e4] step=5675/15259 tokens=185,958,400 loss=2.6284 flip=0.01243 tok/s=4212
+[stage1-warmup-500m-lr15e4] step=5700/15259 tokens=186,777,600 loss=2.5879 flip=0.01239 tok/s=4199
+[stage1-warmup-500m-lr15e4] step=5725/15259 tokens=187,596,800 loss=3.0698 flip=0.01234 tok/s=4203
+[stage1-warmup-500m-lr15e4] step=5750/15259 tokens=188,416,000 loss=2.2872 flip=0.01239 tok/s=4201
+[stage1-warmup-500m-lr15e4] step=5775/15259 tokens=189,235,200 loss=3.0042 flip=0.01223 tok/s=5824
+[stage1-warmup-500m-lr15e4] step=5800/15259 tokens=190,054,400 loss=2.6440 flip=0.01222 tok/s=4202
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:11<58:50, 11.39s/it]Loading weights:   1%|          | 2/311 [00:12<27:26,  5.33s/it]Loading weights:  52%|█████▏    | 161/311 [00:12<00:06, 24.80it/s]Loading weights:  77%|███████▋  | 241/311 [00:15<00:02, 27.13it/s]Loading weights:  92%|█████████▏| 286/311 [00:16<00:00, 27.77it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 17.86it/s]
+[stage1-warmup-500m-lr15e4] step=5775/15259 tokens=189,235,200 loss=3.0031 flip=0.00931 tok/s=4215
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:11<59:14, 11.46s/it]Loading weights:   1%|          | 2/311 [00:11<24:55,  4.84s/it]Loading weights:  46%|████▌     | 143/311 [00:11<00:06, 24.24it/s]Loading weights:  71%|███████   | 221/311 [00:14<00:03, 26.12it/s]Loading weights:  85%|████████▌ | 265/311 [00:15<00:01, 27.00it/s]Loading weights:  94%|█████████▍| 293/311 [00:17<00:00, 26.81it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 17.84it/s]
+[stage1-warmup-500m-lr15e4] step=5775/15259 tokens=189,235,200 loss=3.0034 flip=0.00930 tok/s=4217
+[stage1-warmup-500m-lr15e4] step=5800/15259 tokens=190,054,400 loss=2.6473 flip=0.01221 tok/s=4201
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:11<58:42, 11.36s/it]Loading weights:   1%|          | 2/311 [00:12<26:57,  5.23s/it]Loading weights:  51%|█████     | 159/311 [00:12<00:06, 24.89it/s]Loading weights:  75%|███████▍  | 232/311 [00:14<00:02, 27.05it/s]Loading weights:  88%|████████▊ | 274/311 [00:16<00:01, 26.95it/s]Loading weights:  96%|█████████▋| 300/311 [00:17<00:00, 27.23it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 17.80it/s]
+[stage1-warmup-500m-lr15e4] step=5775/15259 tokens=189,235,200 loss=3.0042 flip=0.00932 tok/s=4284
+[stage1-warmup-500m-lr15e4] step=5800/15259 tokens=190,054,400 loss=2.6456 flip=0.01222 tok/s=4243
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:11<1:01:41, 11.94s/it]Loading weights:   1%|          | 2/311 [00:12<25:37,  4.98s/it]  Loading weights:  48%|████▊     | 149/311 [00:12<00:06, 24.60it/s]Loading weights:  76%|███████▌  | 235/311 [00:15<00:02, 26.28it/s]Loading weights:  91%|█████████ | 283/311 [00:16<00:01, 27.42it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 17.82it/s]
+[stage1-warmup-500m-lr15e4] step=5775/15259 tokens=189,235,200 loss=3.0032 flip=0.00931 tok/s=4164
+[stage1-warmup-500m-lr15e4] step=5800/15259 tokens=190,054,400 loss=2.6456 flip=0.01222 tok/s=4159
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:11<58:51, 11.39s/it]Loading weights:   1%|          | 2/311 [00:11<25:27,  4.94s/it]Loading weights:  49%|████▉     | 153/311 [00:11<00:06, 25.40it/s]Loading weights:  75%|███████▍  | 233/311 [00:14<00:02, 26.75it/s]Loading weights:  89%|████████▉ | 278/311 [00:16<00:01, 27.28it/s]Loading weights:  99%|█████████▊| 307/311 [00:17<00:00, 27.87it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 18.07it/s]
+[stage1-warmup-500m-lr15e4] step=5775/15259 tokens=189,235,200 loss=3.0032 flip=0.00929 tok/s=4193
+[stage1-warmup-500m-lr15e4] step=5800/15259 tokens=190,054,400 loss=2.6455 flip=0.01225 tok/s=4166
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:11<1:01:13, 11.85s/it]Loading weights:  48%|████▊     | 149/311 [00:12<00:09, 17.43it/s]Loading weights:  68%|██████▊   | 211/311 [00:14<00:04, 20.58it/s]Loading weights:  77%|███████▋  | 239/311 [00:15<00:03, 21.77it/s]Loading weights:  82%|████████▏ | 256/311 [00:15<00:02, 22.49it/s]Loading weights:  86%|████████▌ | 267/311 [00:16<00:01, 23.78it/s]Loading weights:  89%|████████▊ | 276/311 [00:16<00:01, 24.33it/s]Loading weights:  91%|█████████ | 283/311 [00:16<00:01, 23.52it/s]Loading weights:  93%|█████████▎| 290/311 [00:17<00:00, 23.12it/s]Loading weights:  96%|█████████▌| 298/311 [00:17<00:00, 25.92it/s]Loading weights:  97%|█████████▋| 303/311 [00:17<00:00, 25.10it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 17.75it/s]
+[stage1-warmup-500m-lr15e4] step=5775/15259 tokens=189,235,200 loss=3.0032 flip=0.00930 tok/s=4163
+[stage1-warmup-500m-lr15e4] step=5800/15259 tokens=190,054,400 loss=2.6441 flip=0.01220 tok/s=4146
+[stage1-warmup-500m-lr15e4] step=5825/15259 tokens=190,873,600 loss=3.1422 flip=0.01224 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=5850/15259 tokens=191,692,800 loss=3.1007 flip=0.01221 tok/s=4148
+[stage1-warmup-500m-lr15e4] step=5875/15259 tokens=192,512,000 loss=3.1152 flip=0.01202 tok/s=12900
+[stage1-warmup-500m-lr15e4] step=5900/15259 tokens=193,331,200 loss=2.8526 flip=0.01218 tok/s=4149
+[stage1-warmup-500m-lr15e4] step=5925/15259 tokens=194,150,400 loss=2.4719 flip=0.01203 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=5950/15259 tokens=194,969,600 loss=2.9330 flip=0.01210 tok/s=4149
+[stage1-warmup-500m-lr15e4] step=5975/15259 tokens=195,788,800 loss=2.8008 flip=0.01196 tok/s=4149
+[stage1-warmup-500m-lr15e4] step=6000/15259 tokens=196,608,000 loss=2.5172 flip=0.01207 tok/s=5453
+[stage1-warmup-500m-lr15e4] step=6025/15259 tokens=197,427,200 loss=2.5937 flip=0.01193 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=6050/15259 tokens=198,246,400 loss=2.9683 flip=0.01198 tok/s=4147
+[stage1-warmup-500m-lr15e4] step=6075/15259 tokens=199,065,600 loss=2.8657 flip=0.01189 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=6100/15259 tokens=199,884,800 loss=3.0624 flip=0.01180 tok/s=25681
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.65s/it]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.67s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:17<00:00, 17.39s/it]Writing model shards: 100%|██████████| 1/1 [00:17<00:00, 17.39s/it]
+[stage1-warmup-500m-lr15e4] step=6125/15259 tokens=200,704,000 loss=3.0892 flip=0.01172 tok/s=4938
+[stage1-warmup-500m-lr15e4] step=6150/15259 tokens=201,523,200 loss=2.4607 flip=0.01185 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=6175/15259 tokens=202,342,400 loss=3.0390 flip=0.01176 tok/s=14796
+[stage1-warmup-500m-lr15e4] step=6200/15259 tokens=203,161,600 loss=2.8618 flip=0.01178 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=6225/15259 tokens=203,980,800 loss=2.3512 flip=0.01151 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=6250/15259 tokens=204,800,000 loss=2.9000 flip=0.01167 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=6275/15259 tokens=205,619,200 loss=2.9802 flip=0.01162 tok/s=4146
+[stage1-warmup-500m-lr15e4] step=6300/15259 tokens=206,438,400 loss=2.5671 flip=0.01158 tok/s=6102
+[stage1-warmup-500m-lr15e4] step=6325/15259 tokens=207,257,600 loss=2.5629 flip=0.01146 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=6350/15259 tokens=208,076,800 loss=3.0434 flip=0.01161 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=6375/15259 tokens=208,896,000 loss=2.6239 flip=0.01136 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=6400/15259 tokens=209,715,200 loss=2.6034 flip=0.01143 tok/s=50837
+[stage1-warmup-500m-lr15e4] step=6425/15259 tokens=210,534,400 loss=2.7526 flip=0.01139 tok/s=4146
+[stage1-warmup-500m-lr15e4] step=6450/15259 tokens=211,353,600 loss=2.6521 flip=0.01128 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=6475/15259 tokens=212,172,800 loss=2.4247 flip=0.01125 tok/s=4149
+[stage1-warmup-500m-lr15e4] step=6500/15259 tokens=212,992,000 loss=3.2611 flip=0.01130 tok/s=4149
+[stage1-warmup-500m-lr15e4] step=6525/15259 tokens=213,811,200 loss=2.8971 flip=0.01132 tok/s=7962
+[stage1-warmup-500m-lr15e4] step=6550/15259 tokens=214,630,400 loss=2.5497 flip=0.01115 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=6575/15259 tokens=215,449,600 loss=2.7716 flip=0.01116 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=6600/15259 tokens=216,268,800 loss=3.0818 flip=0.01116 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=6625/15259 tokens=217,088,000 loss=2.4907 flip=0.01108 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=6650/15259 tokens=217,907,200 loss=3.0344 flip=0.01099 tok/s=4511
+[stage1-warmup-500m-lr15e4] step=6675/15259 tokens=218,726,400 loss=2.6933 flip=0.01107 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=6700/15259 tokens=219,545,600 loss=2.7382 flip=0.01096 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=6725/15259 tokens=220,364,800 loss=2.9817 flip=0.01097 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=6750/15259 tokens=221,184,000 loss=2.6832 flip=0.01088 tok/s=12892
+[stage1-warmup-500m-lr15e4] step=6775/15259 tokens=222,003,200 loss=2.5270 flip=0.01092 tok/s=4156
+[stage1-warmup-500m-lr15e4] step=6800/15259 tokens=222,822,400 loss=3.1972 flip=0.01080 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=6825/15259 tokens=223,641,600 loss=2.9625 flip=0.01069 tok/s=4157
+[stage1-warmup-500m-lr15e4] step=6850/15259 tokens=224,460,800 loss=2.1926 flip=0.01077 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=6875/15259 tokens=225,280,000 loss=2.4291 flip=0.01079 tok/s=5761
+[stage1-warmup-500m-lr15e4] step=6900/15259 tokens=226,099,200 loss=2.5401 flip=0.01050 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=6925/15259 tokens=226,918,400 loss=2.8762 flip=0.01077 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=6950/15259 tokens=227,737,600 loss=3.2914 flip=0.01058 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=6975/15259 tokens=228,556,800 loss=2.3547 flip=0.01050 tok/s=34235
+[stage1-warmup-500m-lr15e4] step=7000/15259 tokens=229,376,000 loss=2.6498 flip=0.01059 tok/s=4147
+[stage1-warmup-500m-lr15e4] step=7025/15259 tokens=230,195,200 loss=2.8274 flip=0.01062 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=7050/15259 tokens=231,014,400 loss=2.9477 flip=0.01048 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=7075/15259 tokens=231,833,600 loss=2.5903 flip=0.01033 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=7100/15259 tokens=232,652,800 loss=3.1188 flip=0.01048 tok/s=7969
+[stage1-warmup-500m-lr15e4] step=7125/15259 tokens=233,472,000 loss=2.8150 flip=0.01040 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=7150/15259 tokens=234,291,200 loss=2.8174 flip=0.01037 tok/s=4158
+[stage1-warmup-500m-lr15e4] step=7175/15259 tokens=235,110,400 loss=2.3747 flip=0.01034 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=7200/15259 tokens=235,929,600 loss=2.6186 flip=0.01030 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=7225/15259 tokens=236,748,800 loss=2.3883 flip=0.01027 tok/s=4514
+[stage1-warmup-500m-lr15e4] step=7250/15259 tokens=237,568,000 loss=3.2065 flip=0.01018 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=7275/15259 tokens=238,387,200 loss=2.8028 flip=0.01013 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=7300/15259 tokens=239,206,400 loss=2.6235 flip=0.01019 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=7325/15259 tokens=240,025,600 loss=2.8772 flip=0.01001 tok/s=12883
+[stage1-warmup-500m-lr15e4] step=7350/15259 tokens=240,844,800 loss=2.7340 flip=0.01008 tok/s=4156
+[stage1-warmup-500m-lr15e4] step=7375/15259 tokens=241,664,000 loss=2.7202 flip=0.00987 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=7400/15259 tokens=242,483,200 loss=2.7353 flip=0.00998 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=7425/15259 tokens=243,302,400 loss=2.8304 flip=0.00989 tok/s=4156
+[stage1-warmup-500m-lr15e4] step=7450/15259 tokens=244,121,600 loss=3.0564 flip=0.00989 tok/s=5764
+[stage1-warmup-500m-lr15e4] step=7475/15259 tokens=244,940,800 loss=3.1149 flip=0.00994 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=7500/15259 tokens=245,760,000 loss=2.2311 flip=0.00985 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=7525/15259 tokens=246,579,200 loss=2.9240 flip=0.00971 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=7550/15259 tokens=247,398,400 loss=2.4392 flip=0.00979 tok/s=34196
+[stage1-warmup-500m-lr15e4] step=7575/15259 tokens=248,217,600 loss=2.6424 flip=0.00980 tok/s=4148
+[stage1-warmup-500m-lr15e4] step=7600/15259 tokens=249,036,800 loss=2.6942 flip=0.00963 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=7625/15259 tokens=249,856,000 loss=2.8335 flip=0.00972 tok/s=4151
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.19s/it]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.19s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.73s/it]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.73s/it]
+[stage1-warmup-500m-lr15e4] step=7650/15259 tokens=250,675,200 loss=3.2322 flip=0.00954 tok/s=5455
+[stage1-warmup-500m-lr15e4] step=7675/15259 tokens=251,494,400 loss=2.4364 flip=0.00941 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=7700/15259 tokens=252,313,600 loss=2.1150 flip=0.00944 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=7725/15259 tokens=253,132,800 loss=2.8007 flip=0.00953 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=7750/15259 tokens=253,952,000 loss=2.9039 flip=0.00942 tok/s=25662
+[stage1-warmup-500m-lr15e4] step=7775/15259 tokens=254,771,200 loss=2.3843 flip=0.00939 tok/s=4148
+[stage1-warmup-500m-lr15e4] step=7800/15259 tokens=255,590,400 loss=2.7330 flip=0.00928 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=7825/15259 tokens=256,409,600 loss=3.0905 flip=0.00934 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=7850/15259 tokens=257,228,800 loss=2.6300 flip=0.00918 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=7875/15259 tokens=258,048,000 loss=2.7032 flip=0.00924 tok/s=7399
+[stage1-warmup-500m-lr15e4] step=7900/15259 tokens=258,867,200 loss=2.7261 flip=0.00930 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=7925/15259 tokens=259,686,400 loss=2.8275 flip=0.00917 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=7950/15259 tokens=260,505,600 loss=2.9549 flip=0.00900 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=7975/15259 tokens=261,324,800 loss=2.3415 flip=0.00907 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=8000/15259 tokens=262,144,000 loss=2.9173 flip=0.00901 tok/s=4323
+[stage1-warmup-500m-lr15e4] step=8025/15259 tokens=262,963,200 loss=2.5743 flip=0.00904 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=8050/15259 tokens=263,782,400 loss=2.7349 flip=0.00899 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=8075/15259 tokens=264,601,600 loss=2.8602 flip=0.00893 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=8100/15259 tokens=265,420,800 loss=2.6536 flip=0.00895 tok/s=11460
+[stage1-warmup-500m-lr15e4] step=8125/15259 tokens=266,240,000 loss=2.6075 flip=0.00883 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=8150/15259 tokens=267,059,200 loss=2.2372 flip=0.00885 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=8175/15259 tokens=267,878,400 loss=2.7633 flip=0.00880 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=8200/15259 tokens=268,697,600 loss=2.6191 flip=0.00871 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=8225/15259 tokens=269,516,800 loss=2.9246 flip=0.00876 tok/s=5470
+[stage1-warmup-500m-lr15e4] step=8250/15259 tokens=270,336,000 loss=2.8536 flip=0.00864 tok/s=4163
+[stage1-warmup-500m-lr15e4] step=8275/15259 tokens=271,155,200 loss=2.5881 flip=0.00863 tok/s=4163
+[stage1-warmup-500m-lr15e4] step=8300/15259 tokens=271,974,400 loss=2.7097 flip=0.00859 tok/s=4162
+[stage1-warmup-500m-lr15e4] step=8325/15259 tokens=272,793,600 loss=1.9690 flip=0.00857 tok/s=25752
+[stage1-warmup-500m-lr15e4] step=8350/15259 tokens=273,612,800 loss=2.5871 flip=0.00856 tok/s=4161
+[stage1-warmup-500m-lr15e4] step=8375/15259 tokens=274,432,000 loss=2.5652 flip=0.00840 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=8400/15259 tokens=275,251,200 loss=2.7233 flip=0.00850 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=8425/15259 tokens=276,070,400 loss=2.5128 flip=0.00831 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=8450/15259 tokens=276,889,600 loss=2.6070 flip=0.00847 tok/s=7409
+[stage1-warmup-500m-lr15e4] step=8475/15259 tokens=277,708,800 loss=2.7573 flip=0.00831 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=8500/15259 tokens=278,528,000 loss=3.0644 flip=0.00836 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=8525/15259 tokens=279,347,200 loss=2.4221 flip=0.00819 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=8550/15259 tokens=280,166,400 loss=2.7542 flip=0.00807 tok/s=4148
+[stage1-warmup-500m-lr15e4] step=8575/15259 tokens=280,985,600 loss=2.5345 flip=0.00825 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=8600/15259 tokens=281,804,800 loss=3.0364 flip=0.00814 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=8625/15259 tokens=282,624,000 loss=2.2323 flip=0.00803 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=8650/15259 tokens=283,443,200 loss=2.5485 flip=0.00800 tok/s=4148
+[stage1-warmup-500m-lr15e4] step=8675/15259 tokens=284,262,400 loss=2.6147 flip=0.00802 tok/s=10341
+[stage1-warmup-500m-lr15e4] step=8700/15259 tokens=285,081,600 loss=2.4948 flip=0.00805 tok/s=4149
+[stage1-warmup-500m-lr15e4] step=8725/15259 tokens=285,900,800 loss=2.7039 flip=0.00793 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=8750/15259 tokens=286,720,000 loss=2.0700 flip=0.00782 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=8775/15259 tokens=287,539,200 loss=2.7896 flip=0.00789 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=8800/15259 tokens=288,358,400 loss=2.6807 flip=0.00782 tok/s=5185
+[stage1-warmup-500m-lr15e4] step=8825/15259 tokens=289,177,600 loss=2.4366 flip=0.00771 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=8850/15259 tokens=289,996,800 loss=2.6539 flip=0.00772 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=8875/15259 tokens=290,816,000 loss=2.5533 flip=0.00774 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=8900/15259 tokens=291,635,200 loss=2.3602 flip=0.00763 tok/s=20564
+[stage1-warmup-500m-lr15e4] step=8925/15259 tokens=292,454,400 loss=2.7189 flip=0.00765 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=8950/15259 tokens=293,273,600 loss=2.2367 flip=0.00756 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=8975/15259 tokens=294,092,800 loss=2.8547 flip=0.00757 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=9000/15259 tokens=294,912,000 loss=2.4689 flip=0.00754 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=9025/15259 tokens=295,731,200 loss=2.7085 flip=0.00747 tok/s=6916
+[stage1-warmup-500m-lr15e4] step=9050/15259 tokens=296,550,400 loss=2.5628 flip=0.00751 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=9075/15259 tokens=297,369,600 loss=2.5031 flip=0.00737 tok/s=4148
+[stage1-warmup-500m-lr15e4] step=9100/15259 tokens=298,188,800 loss=2.4793 flip=0.00738 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=9125/15259 tokens=299,008,000 loss=2.3500 flip=0.00734 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=9150/15259 tokens=299,827,200 loss=2.5206 flip=0.00720 tok/s=4153
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:22<00:00, 22.79s/it]Writing model shards: 100%|██████████| 1/1 [00:22<00:00, 22.79s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.50s/it]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.50s/it]
+[stage1-warmup-500m-lr15e4] step=9175/15259 tokens=300,646,400 loss=3.0222 flip=0.00729 tok/s=5453
+[stage1-warmup-500m-lr15e4] step=9200/15259 tokens=301,465,600 loss=2.8712 flip=0.00717 tok/s=50939
+[stage1-warmup-500m-lr15e4] step=9225/15259 tokens=302,284,800 loss=2.7916 flip=0.00705 tok/s=4148
+[stage1-warmup-500m-lr15e4] step=9250/15259 tokens=303,104,000 loss=2.8723 flip=0.00716 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=9275/15259 tokens=303,923,200 loss=3.1555 flip=0.00709 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=9300/15259 tokens=304,742,400 loss=2.8877 flip=0.00699 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=9325/15259 tokens=305,561,600 loss=2.7079 flip=0.00703 tok/s=8614
+[stage1-warmup-500m-lr15e4] step=9350/15259 tokens=306,380,800 loss=2.4376 flip=0.00694 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=9375/15259 tokens=307,200,000 loss=2.6583 flip=0.00693 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=9400/15259 tokens=308,019,200 loss=2.7195 flip=0.00689 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=9425/15259 tokens=308,838,400 loss=2.3985 flip=0.00682 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=9450/15259 tokens=309,657,600 loss=3.1136 flip=0.00665 tok/s=4714
+[stage1-warmup-500m-lr15e4] step=9475/15259 tokens=310,476,800 loss=2.6514 flip=0.00680 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=9500/15259 tokens=311,296,000 loss=2.6727 flip=0.00678 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=9525/15259 tokens=312,115,200 loss=2.3530 flip=0.00672 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=9550/15259 tokens=312,934,400 loss=2.7282 flip=0.00654 tok/s=14708
+[stage1-warmup-500m-lr15e4] step=9575/15259 tokens=313,753,600 loss=2.6219 flip=0.00662 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=9600/15259 tokens=314,572,800 loss=2.7312 flip=0.00656 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=9625/15259 tokens=315,392,000 loss=2.7452 flip=0.00653 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=9650/15259 tokens=316,211,200 loss=2.7908 flip=0.00632 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=9675/15259 tokens=317,030,400 loss=2.4949 flip=0.00649 tok/s=6092
+[stage1-warmup-500m-lr15e4] step=9700/15259 tokens=317,849,600 loss=2.2923 flip=0.00647 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=9725/15259 tokens=318,668,800 loss=2.9693 flip=0.00639 tok/s=4149
+[stage1-warmup-500m-lr15e4] step=9750/15259 tokens=319,488,000 loss=2.6039 flip=0.00634 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=9775/15259 tokens=320,307,200 loss=2.6816 flip=0.00624 tok/s=50641
+[stage1-warmup-500m-lr15e4] step=9800/15259 tokens=321,126,400 loss=2.6915 flip=0.00627 tok/s=4146
+[stage1-warmup-500m-lr15e4] step=9825/15259 tokens=321,945,600 loss=2.9922 flip=0.00618 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=9850/15259 tokens=322,764,800 loss=2.7730 flip=0.00615 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=9875/15259 tokens=323,584,000 loss=2.3636 flip=0.00612 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=9900/15259 tokens=324,403,200 loss=2.4800 flip=0.00608 tok/s=8615
+[stage1-warmup-500m-lr15e4] step=9925/15259 tokens=325,222,400 loss=2.7150 flip=0.00615 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=9950/15259 tokens=326,041,600 loss=2.3739 flip=0.00603 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=9975/15259 tokens=326,860,800 loss=2.5097 flip=0.00595 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=10000/15259 tokens=327,680,000 loss=2.7275 flip=0.00598 tok/s=4149
+[stage1-warmup-500m-lr15e4] step=10025/15259 tokens=328,499,200 loss=2.3685 flip=0.00586 tok/s=4717
+[stage1-warmup-500m-lr15e4] step=10050/15259 tokens=329,318,400 loss=2.9518 flip=0.00589 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=10075/15259 tokens=330,137,600 loss=2.3453 flip=0.00582 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=10100/15259 tokens=330,956,800 loss=2.9038 flip=0.00581 tok/s=4148
+[stage1-warmup-500m-lr15e4] step=10125/15259 tokens=331,776,000 loss=2.0466 flip=0.00573 tok/s=14699
+[stage1-warmup-500m-lr15e4] step=10150/15259 tokens=332,595,200 loss=2.7030 flip=0.00571 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=10175/15259 tokens=333,414,400 loss=2.0903 flip=0.00570 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=10200/15259 tokens=334,233,600 loss=2.6190 flip=0.00565 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=10225/15259 tokens=335,052,800 loss=2.8967 flip=0.00559 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=10250/15259 tokens=335,872,000 loss=2.7095 flip=0.00558 tok/s=6097
+[stage1-warmup-500m-lr15e4] step=10275/15259 tokens=336,691,200 loss=2.9595 flip=0.00549 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=10300/15259 tokens=337,510,400 loss=2.7069 flip=0.00546 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=10325/15259 tokens=338,329,600 loss=2.8808 flip=0.00544 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=10350/15259 tokens=339,148,800 loss=2.6672 flip=0.00539 tok/s=50712
+[stage1-warmup-500m-lr15e4] step=10375/15259 tokens=339,968,000 loss=2.5674 flip=0.00537 tok/s=4144
+[stage1-warmup-500m-lr15e4] step=10400/15259 tokens=340,787,200 loss=2.6584 flip=0.00531 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=10425/15259 tokens=341,606,400 loss=2.3660 flip=0.00532 tok/s=4149
+[stage1-warmup-500m-lr15e4] step=10450/15259 tokens=342,425,600 loss=2.7363 flip=0.00522 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=10475/15259 tokens=343,244,800 loss=2.7083 flip=0.00519 tok/s=7955
+[stage1-warmup-500m-lr15e4] step=10500/15259 tokens=344,064,000 loss=2.6227 flip=0.00512 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=10525/15259 tokens=344,883,200 loss=2.6018 flip=0.00512 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=10550/15259 tokens=345,702,400 loss=2.9702 flip=0.00507 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=10575/15259 tokens=346,521,600 loss=2.4884 flip=0.00510 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=10600/15259 tokens=347,340,800 loss=2.6055 flip=0.00500 tok/s=4511
+[stage1-warmup-500m-lr15e4] step=10625/15259 tokens=348,160,000 loss=2.8013 flip=0.00496 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=10650/15259 tokens=348,979,200 loss=2.6123 flip=0.00494 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=10675/15259 tokens=349,798,400 loss=2.7037 flip=0.00487 tok/s=4152
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:22<00:00, 22.73s/it]Writing model shards: 100%|██████████| 1/1 [00:22<00:00, 22.73s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.31s/it]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.31s/it]
+[stage1-warmup-500m-lr15e4] step=10700/15259 tokens=350,617,600 loss=2.5963 flip=0.00489 tok/s=6094
+[stage1-warmup-500m-lr15e4] step=10725/15259 tokens=351,436,800 loss=2.7583 flip=0.00481 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=10750/15259 tokens=352,256,000 loss=2.4144 flip=0.00479 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=10775/15259 tokens=353,075,200 loss=2.5530 flip=0.00478 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=10800/15259 tokens=353,894,400 loss=2.9779 flip=0.00468 tok/s=50487
+[stage1-warmup-500m-lr15e4] step=10825/15259 tokens=354,713,600 loss=2.2774 flip=0.00470 tok/s=4146
+[stage1-warmup-500m-lr15e4] step=10850/15259 tokens=355,532,800 loss=2.5647 flip=0.00458 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=10875/15259 tokens=356,352,000 loss=2.2343 flip=0.00461 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=10900/15259 tokens=357,171,200 loss=2.4982 flip=0.00452 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=10925/15259 tokens=357,990,400 loss=2.7670 flip=0.00452 tok/s=8625
+[stage1-warmup-500m-lr15e4] step=10950/15259 tokens=358,809,600 loss=2.4935 flip=0.00451 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=10975/15259 tokens=359,628,800 loss=2.5910 flip=0.00444 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=11000/15259 tokens=360,448,000 loss=2.3439 flip=0.00437 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=11025/15259 tokens=361,267,200 loss=2.5731 flip=0.00434 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=11050/15259 tokens=362,086,400 loss=2.7370 flip=0.00433 tok/s=4711
+[stage1-warmup-500m-lr15e4] step=11075/15259 tokens=362,905,600 loss=2.1942 flip=0.00427 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=11100/15259 tokens=363,724,800 loss=2.0461 flip=0.00427 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=11125/15259 tokens=364,544,000 loss=2.9595 flip=0.00418 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=11150/15259 tokens=365,363,200 loss=2.4898 flip=0.00416 tok/s=14679
+[stage1-warmup-500m-lr15e4] step=11175/15259 tokens=366,182,400 loss=2.0782 flip=0.00413 tok/s=4156
+[stage1-warmup-500m-lr15e4] step=11200/15259 tokens=367,001,600 loss=2.8418 flip=0.00410 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=11225/15259 tokens=367,820,800 loss=2.6345 flip=0.00407 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=11250/15259 tokens=368,640,000 loss=2.7665 flip=0.00399 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=11275/15259 tokens=369,459,200 loss=2.6033 flip=0.00399 tok/s=6098
+[stage1-warmup-500m-lr15e4] step=11300/15259 tokens=370,278,400 loss=2.6050 flip=0.00392 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=11325/15259 tokens=371,097,600 loss=2.7149 flip=0.00392 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=11350/15259 tokens=371,916,800 loss=2.6449 flip=0.00390 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=11375/15259 tokens=372,736,000 loss=2.9992 flip=0.00382 tok/s=50995
+[stage1-warmup-500m-lr15e4] step=11400/15259 tokens=373,555,200 loss=2.0979 flip=0.00379 tok/s=4149
+[stage1-warmup-500m-lr15e4] step=11425/15259 tokens=374,374,400 loss=2.4181 flip=0.00378 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=11450/15259 tokens=375,193,600 loss=2.7480 flip=0.00375 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=11475/15259 tokens=376,012,800 loss=2.9531 flip=0.00373 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=11500/15259 tokens=376,832,000 loss=2.4500 flip=0.00364 tok/s=8615
+[stage1-warmup-500m-lr15e4] step=11525/15259 tokens=377,651,200 loss=2.9162 flip=0.00363 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=11550/15259 tokens=378,470,400 loss=2.8035 flip=0.00363 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=11575/15259 tokens=379,289,600 loss=2.6722 flip=0.00354 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=11600/15259 tokens=380,108,800 loss=2.7421 flip=0.00354 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=11625/15259 tokens=380,928,000 loss=2.6243 flip=0.00349 tok/s=4715
+[stage1-warmup-500m-lr15e4] step=11650/15259 tokens=381,747,200 loss=2.6880 flip=0.00346 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=11675/15259 tokens=382,566,400 loss=2.9272 flip=0.00341 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=11700/15259 tokens=383,385,600 loss=2.4816 flip=0.00342 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=11725/15259 tokens=384,204,800 loss=2.3575 flip=0.00335 tok/s=14687
+[stage1-warmup-500m-lr15e4] step=11750/15259 tokens=385,024,000 loss=2.4164 flip=0.00329 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=11775/15259 tokens=385,843,200 loss=2.4341 flip=0.00332 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=11800/15259 tokens=386,662,400 loss=2.7460 flip=0.00322 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=11825/15259 tokens=387,481,600 loss=2.5540 flip=0.00319 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=11850/15259 tokens=388,300,800 loss=2.3414 flip=0.00319 tok/s=6096
+[stage1-warmup-500m-lr15e4] step=11875/15259 tokens=389,120,000 loss=2.6694 flip=0.00313 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=11900/15259 tokens=389,939,200 loss=2.6300 flip=0.00307 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=11925/15259 tokens=390,758,400 loss=2.4234 flip=0.00309 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=11950/15259 tokens=391,577,600 loss=2.3094 flip=0.00302 tok/s=50700
+[stage1-warmup-500m-lr15e4] step=11975/15259 tokens=392,396,800 loss=2.3209 flip=0.00301 tok/s=4148
+[stage1-warmup-500m-lr15e4] step=12000/15259 tokens=393,216,000 loss=2.7595 flip=0.00297 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=12025/15259 tokens=394,035,200 loss=2.6661 flip=0.00292 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=12050/15259 tokens=394,854,400 loss=2.6507 flip=0.00291 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=12075/15259 tokens=395,673,600 loss=2.8681 flip=0.00286 tok/s=8605
+[stage1-warmup-500m-lr15e4] step=12100/15259 tokens=396,492,800 loss=2.9665 flip=0.00284 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=12125/15259 tokens=397,312,000 loss=2.3787 flip=0.00280 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=12150/15259 tokens=398,131,200 loss=2.3404 flip=0.00276 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=12175/15259 tokens=398,950,400 loss=2.6551 flip=0.00272 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=12200/15259 tokens=399,769,600 loss=2.4093 flip=0.00268 tok/s=4717
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.09s/it]Writing model shards: 100%|██████████| 1/1 [00:23<00:00, 23.09s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.13s/it]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.13s/it]
+[stage1-warmup-500m-lr15e4] step=12225/15259 tokens=400,588,800 loss=2.8112 flip=0.00270 tok/s=6076
+[stage1-warmup-500m-lr15e4] step=12250/15259 tokens=401,408,000 loss=2.3038 flip=0.00264 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=12275/15259 tokens=402,227,200 loss=2.5624 flip=0.00261 tok/s=4321
+[stage1-warmup-500m-lr15e4] step=12300/15259 tokens=403,046,400 loss=2.8129 flip=0.00258 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=12325/15259 tokens=403,865,600 loss=2.3364 flip=0.00255 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=12350/15259 tokens=404,684,800 loss=2.7713 flip=0.00251 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=12375/15259 tokens=405,504,000 loss=2.5502 flip=0.00247 tok/s=11442
+[stage1-warmup-500m-lr15e4] step=12400/15259 tokens=406,323,200 loss=2.8096 flip=0.00244 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=12425/15259 tokens=407,142,400 loss=2.4386 flip=0.00240 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=12450/15259 tokens=407,961,600 loss=2.8144 flip=0.00239 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=12475/15259 tokens=408,780,800 loss=2.8237 flip=0.00234 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=12500/15259 tokens=409,600,000 loss=2.4177 flip=0.00232 tok/s=5452
+[stage1-warmup-500m-lr15e4] step=12525/15259 tokens=410,419,200 loss=2.7831 flip=0.00229 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=12550/15259 tokens=411,238,400 loss=2.6667 flip=0.00226 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=12575/15259 tokens=412,057,600 loss=3.0102 flip=0.00220 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=12600/15259 tokens=412,876,800 loss=2.4587 flip=0.00219 tok/s=25634
+[stage1-warmup-500m-lr15e4] step=12625/15259 tokens=413,696,000 loss=2.6612 flip=0.00216 tok/s=4146
+[stage1-warmup-500m-lr15e4] step=12650/15259 tokens=414,515,200 loss=2.7069 flip=0.00213 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=12675/15259 tokens=415,334,400 loss=2.3893 flip=0.00210 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=12700/15259 tokens=416,153,600 loss=2.3704 flip=0.00207 tok/s=4149
+[stage1-warmup-500m-lr15e4] step=12725/15259 tokens=416,972,800 loss=2.9996 flip=0.00202 tok/s=6918
+[stage1-warmup-500m-lr15e4] step=12750/15259 tokens=417,792,000 loss=2.6385 flip=0.00200 tok/s=4158
+[stage1-warmup-500m-lr15e4] step=12775/15259 tokens=418,611,200 loss=2.8844 flip=0.00197 tok/s=4159
+[stage1-warmup-500m-lr15e4] step=12800/15259 tokens=419,430,400 loss=2.7624 flip=0.00194 tok/s=4159
+[stage1-warmup-500m-lr15e4] step=12825/15259 tokens=420,249,600 loss=2.7569 flip=0.00190 tok/s=4161
+[stage1-warmup-500m-lr15e4] step=12850/15259 tokens=421,068,800 loss=2.8610 flip=0.00188 tok/s=4159
+[stage1-warmup-500m-lr15e4] step=12875/15259 tokens=421,888,000 loss=2.5108 flip=0.00185 tok/s=4161
+[stage1-warmup-500m-lr15e4] step=12900/15259 tokens=422,707,200 loss=2.7208 flip=0.00183 tok/s=4159
+[stage1-warmup-500m-lr15e4] step=12925/15259 tokens=423,526,400 loss=2.7499 flip=0.00180 tok/s=4161
+[stage1-warmup-500m-lr15e4] step=12950/15259 tokens=424,345,600 loss=2.3718 flip=0.00177 tok/s=10346
+[stage1-warmup-500m-lr15e4] step=12975/15259 tokens=425,164,800 loss=3.1641 flip=0.00174 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=13000/15259 tokens=425,984,000 loss=2.9808 flip=0.00169 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=13025/15259 tokens=426,803,200 loss=2.9769 flip=0.00167 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=13050/15259 tokens=427,622,400 loss=3.1872 flip=0.00164 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=13075/15259 tokens=428,441,600 loss=3.1038 flip=0.00162 tok/s=5199
+[stage1-warmup-500m-lr15e4] step=13100/15259 tokens=429,260,800 loss=3.2581 flip=0.00159 tok/s=4163
+[stage1-warmup-500m-lr15e4] step=13125/15259 tokens=430,080,000 loss=3.2759 flip=0.00156 tok/s=4165
+[stage1-warmup-500m-lr15e4] step=13150/15259 tokens=430,899,200 loss=3.2260 flip=0.00154 tok/s=4165
+[stage1-warmup-500m-lr15e4] step=13175/15259 tokens=431,718,400 loss=3.1452 flip=0.00150 tok/s=20604
+[stage1-warmup-500m-lr15e4] step=13200/15259 tokens=432,537,600 loss=3.1700 flip=0.00148 tok/s=4160
+[stage1-warmup-500m-lr15e4] step=13225/15259 tokens=433,356,800 loss=3.1325 flip=0.00146 tok/s=4165
+[stage1-warmup-500m-lr15e4] step=13250/15259 tokens=434,176,000 loss=3.1059 flip=0.00143 tok/s=4164
+[stage1-warmup-500m-lr15e4] step=13275/15259 tokens=434,995,200 loss=3.1311 flip=0.00140 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=13300/15259 tokens=435,814,400 loss=3.1819 flip=0.00137 tok/s=6921
+[stage1-warmup-500m-lr15e4] step=13325/15259 tokens=436,633,600 loss=3.0352 flip=0.00135 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=13350/15259 tokens=437,452,800 loss=3.1248 flip=0.00132 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=13375/15259 tokens=438,272,000 loss=3.2573 flip=0.00130 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=13400/15259 tokens=439,091,200 loss=3.1756 flip=0.00126 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=13425/15259 tokens=439,910,400 loss=3.0830 flip=0.00124 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=13450/15259 tokens=440,729,600 loss=3.0988 flip=0.00121 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=13475/15259 tokens=441,548,800 loss=3.0622 flip=0.00119 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=13500/15259 tokens=442,368,000 loss=3.3014 flip=0.00116 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=13525/15259 tokens=443,187,200 loss=3.2208 flip=0.00114 tok/s=10332
+[stage1-warmup-500m-lr15e4] step=13550/15259 tokens=444,006,400 loss=3.1263 flip=0.00111 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=13575/15259 tokens=444,825,600 loss=3.1285 flip=0.00108 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=13600/15259 tokens=445,644,800 loss=3.0761 flip=0.00106 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=13625/15259 tokens=446,464,000 loss=3.3117 flip=0.00104 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=13650/15259 tokens=447,283,200 loss=3.0758 flip=0.00101 tok/s=5191
+[stage1-warmup-500m-lr15e4] step=13675/15259 tokens=448,102,400 loss=3.0944 flip=0.00099 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=13700/15259 tokens=448,921,600 loss=2.9705 flip=0.00096 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=13725/15259 tokens=449,740,800 loss=3.1157 flip=0.00094 tok/s=4152
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:22<00:00, 22.62s/it]Writing model shards: 100%|██████████| 1/1 [00:22<00:00, 22.62s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.70s/it]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.70s/it]
+[stage1-warmup-500m-lr15e4] step=13750/15259 tokens=450,560,000 loss=3.0597 flip=0.00092 tok/s=6483
+[stage1-warmup-500m-lr15e4] step=13775/15259 tokens=451,379,200 loss=3.2759 flip=0.00089 tok/s=4148
+[stage1-warmup-500m-lr15e4] step=13800/15259 tokens=452,198,400 loss=3.0330 flip=0.00087 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=13825/15259 tokens=453,017,600 loss=3.2378 flip=0.00085 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=13850/15259 tokens=453,836,800 loss=3.2371 flip=0.00082 tok/s=98266
+[stage1-warmup-500m-lr15e4] step=13875/15259 tokens=454,656,000 loss=3.2396 flip=0.00081 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=13900/15259 tokens=455,475,200 loss=3.0933 flip=0.00078 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=13925/15259 tokens=456,294,400 loss=3.0566 flip=0.00076 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=13950/15259 tokens=457,113,600 loss=3.1001 flip=0.00073 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=13975/15259 tokens=457,932,800 loss=2.9578 flip=0.00072 tok/s=9408
+[stage1-warmup-500m-lr15e4] step=14000/15259 tokens=458,752,000 loss=3.0971 flip=0.00069 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=14025/15259 tokens=459,571,200 loss=3.2366 flip=0.00067 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=14050/15259 tokens=460,390,400 loss=2.9803 flip=0.00065 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=14075/15259 tokens=461,209,600 loss=2.9726 flip=0.00063 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=14100/15259 tokens=462,028,800 loss=3.1605 flip=0.00061 tok/s=4946
+[stage1-warmup-500m-lr15e4] step=14125/15259 tokens=462,848,000 loss=3.0543 flip=0.00059 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=14150/15259 tokens=463,667,200 loss=3.0304 flip=0.00057 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=14175/15259 tokens=464,486,400 loss=2.9565 flip=0.00055 tok/s=4149
+[stage1-warmup-500m-lr15e4] step=14200/15259 tokens=465,305,600 loss=3.1496 flip=0.00053 tok/s=17142
+[stage1-warmup-500m-lr15e4] step=14225/15259 tokens=466,124,800 loss=3.2096 flip=0.00051 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=14250/15259 tokens=466,944,000 loss=3.1918 flip=0.00049 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=14275/15259 tokens=467,763,200 loss=3.1889 flip=0.00047 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=14300/15259 tokens=468,582,400 loss=3.1100 flip=0.00045 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=14325/15259 tokens=469,401,600 loss=3.1936 flip=0.00043 tok/s=6490
+[stage1-warmup-500m-lr15e4] step=14350/15259 tokens=470,220,800 loss=3.0822 flip=0.00041 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=14375/15259 tokens=471,040,000 loss=3.1683 flip=0.00040 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=14400/15259 tokens=471,859,200 loss=3.1812 flip=0.00038 tok/s=4156
+[stage1-warmup-500m-lr15e4] step=14425/15259 tokens=472,678,400 loss=3.0752 flip=0.00036 tok/s=98920
+[stage1-warmup-500m-lr15e4] step=14450/15259 tokens=473,497,600 loss=3.0856 flip=0.00035 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=14475/15259 tokens=474,316,800 loss=3.1586 flip=0.00033 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=14500/15259 tokens=475,136,000 loss=3.1312 flip=0.00031 tok/s=4155
+[stage1-warmup-500m-lr15e4] step=14525/15259 tokens=475,955,200 loss=3.2129 flip=0.00030 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=14550/15259 tokens=476,774,400 loss=3.0105 flip=0.00028 tok/s=9401
+[stage1-warmup-500m-lr15e4] step=14575/15259 tokens=477,593,600 loss=3.2049 flip=0.00027 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=14600/15259 tokens=478,412,800 loss=3.0667 flip=0.00025 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=14625/15259 tokens=479,232,000 loss=3.2196 flip=0.00024 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=14650/15259 tokens=480,051,200 loss=3.2075 flip=0.00022 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=14675/15259 tokens=480,870,400 loss=3.1007 flip=0.00021 tok/s=4940
+[stage1-warmup-500m-lr15e4] step=14700/15259 tokens=481,689,600 loss=3.0163 flip=0.00019 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=14725/15259 tokens=482,508,800 loss=3.1835 flip=0.00018 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=14750/15259 tokens=483,328,000 loss=3.0212 flip=0.00017 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=14775/15259 tokens=484,147,200 loss=3.3131 flip=0.00015 tok/s=17155
+[stage1-warmup-500m-lr15e4] step=14800/15259 tokens=484,966,400 loss=3.1968 flip=0.00014 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=14825/15259 tokens=485,785,600 loss=3.2485 flip=0.00013 tok/s=4154
+[stage1-warmup-500m-lr15e4] step=14850/15259 tokens=486,604,800 loss=3.1275 flip=0.00012 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=14875/15259 tokens=487,424,000 loss=3.1156 flip=0.00011 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=14900/15259 tokens=488,243,200 loss=3.0760 flip=0.00010 tok/s=6479
+[stage1-warmup-500m-lr15e4] step=14925/15259 tokens=489,062,400 loss=3.1034 flip=0.00008 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=14950/15259 tokens=489,881,600 loss=3.1660 flip=0.00008 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=14975/15259 tokens=490,700,800 loss=3.0526 flip=0.00007 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=15000/15259 tokens=491,520,000 loss=3.0338 flip=0.00006 tok/s=98592
+[stage1-warmup-500m-lr15e4] step=15025/15259 tokens=492,339,200 loss=3.1707 flip=0.00005 tok/s=4148
+[stage1-warmup-500m-lr15e4] step=15050/15259 tokens=493,158,400 loss=3.0816 flip=0.00004 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=15075/15259 tokens=493,977,600 loss=3.1213 flip=0.00003 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=15100/15259 tokens=494,796,800 loss=3.2566 flip=0.00003 tok/s=4150
+[stage1-warmup-500m-lr15e4] step=15125/15259 tokens=495,616,000 loss=3.1169 flip=0.00002 tok/s=9396
+[stage1-warmup-500m-lr15e4] step=15150/15259 tokens=496,435,200 loss=3.1205 flip=0.00002 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=15175/15259 tokens=497,254,400 loss=3.1201 flip=0.00001 tok/s=4152
+[stage1-warmup-500m-lr15e4] step=15200/15259 tokens=498,073,600 loss=2.6432 flip=0.00001 tok/s=4153
+[stage1-warmup-500m-lr15e4] step=15225/15259 tokens=498,892,800 loss=2.9816 flip=0.00000 tok/s=4151
+[stage1-warmup-500m-lr15e4] step=15250/15259 tokens=499,712,000 loss=2.9080 flip=0.00000 tok/s=4939
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:22<00:00, 22.61s/it]Writing model shards: 100%|██████████| 1/1 [00:22<00:00, 22.61s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.83s/it]Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.83s/it]
+[stage1-warmup-500m-lr15e4] step=15259/15259 tokens=500,006,912 loss=2.3091 flip=0.00000 tok/s=4125 | val_ppl=22.23
+{
+  "timestamp_utc": "2026-12-04T11:58:00.246223+00:00",
+  "git_commit": "2435ba9",
+  "run_name": "stage1-warmup-500m-lr15e4",
+  "variant": "STAGE1_WARMUP",
+  "stage": "warmup",
+  "gpu_name": "NVIDIA L4",
+  "hourly_rate_usd": 0.71,
+  "inr_per_usd": 94.0,
+  "hours": 23.108539836004443,
+  "seed": 42,
+  "lr": 0.00015,
+  "subln_lr_mult": 2.0,
+  "tokens_seen": 500006912,
+  "tokens_per_sec": 4657.308658559584,
+  "peak_vram_gb": 19.097837448120117,
+  "best_step": 15259,
+  "best_checkpoint_dir": "/home/kavearhasi/ternary-tool/checkpoints/stage1-warmup-500m-lr15e4/best_hf",
+  "best_snapped_dir": "/home/kavearhasi/ternary-tool/checkpoints/stage1-warmup-500m-lr15e4/best_snapped",
+  "opt_flags": {
+    "fast_loop": true,
+    "frozen_quant_eval": true,
+    "prefetch": true,
+    "fused_adamw": true,
+    "loss_backend": "torch",
+    "compile_backbone": true,
+    "grad_checkpointing": false
+  },
+  "metrics": {
+    "final_train_loss": 2.3090507984161377,
+    "best_val_ppl": 22.225077870992546,
+    "fp16_base_val_ppl": 21.6410400290695,
+    "max_second_half_spike": 0.5130017757415772,
+    "projected_hours": {
+      "warmup_500M": 29.82,
+      "warmup_250M": 14.91,
+      "distill_15M": 0.89
+    }
+  },
+  "cost_usd": 16.4071,
+  "cost_inr": 1542.27
+}
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:10<55:03, 10.66s/it]Loading weights:   1%|          | 2/311 [00:11<24:04,  4.67s/it]Loading weights:  42%|████▏     | 131/311 [00:11<00:08, 22.39it/s]Loading weights:  52%|█████▏    | 162/311 [00:12<00:06, 24.00it/s]Loading weights:  58%|█████▊    | 180/311 [00:12<00:05, 25.46it/s]Loading weights:  62%|██████▏   | 193/311 [00:13<00:04, 24.40it/s]Loading weights:  65%|██████▍   | 202/311 [00:13<00:04, 25.48it/s]Loading weights:  67%|██████▋   | 209/311 [00:14<00:04, 23.17it/s]Loading weights:  69%|██████▉   | 215/311 [00:14<00:03, 24.45it/s]Loading weights:  72%|███████▏  | 224/311 [00:14<00:03, 28.71it/s]Loading weights:  74%|███████▍  | 230/311 [00:14<00:02, 28.72it/s]Loading weights:  76%|███████▌  | 236/311 [00:15<00:02, 28.72it/s]Loading weights:  78%|███████▊  | 243/311 [00:15<00:02, 30.26it/s]Loading weights:  79%|███████▉  | 247/311 [00:15<00:02, 30.10it/s]Loading weights:  81%|████████  | 252/311 [00:15<00:02, 25.26it/s]Loading weights:  83%|████████▎ | 258/311 [00:15<00:01, 26.61it/s]Loading weights:  86%|████████▌ | 266/311 [00:16<00:01, 30.65it/s]Loading weights:  87%|████████▋ | 270/311 [00:16<00:01, 27.92it/s]Loading weights:  88%|████████▊ | 274/311 [00:16<00:01, 25.90it/s]Loading weights:  90%|█████████ | 280/311 [00:16<00:01, 29.10it/s]Loading weights:  92%|█████████▏| 285/311 [00:16<00:00, 27.48it/s]Loading weights:  93%|█████████▎| 290/311 [00:16<00:00, 27.76it/s]Loading weights:  96%|█████████▌| 299/311 [00:17<00:00, 38.17it/s]Loading weights:  98%|█████████▊| 304/311 [00:17<00:00, 31.34it/s]Loading weights: 100%|██████████| 311/311 [00:17<00:00, 17.88it/s]
+{
+  "timestamp_utc": "2026-12-04T12:44:01.700946+00:00",
+  "git_commit": "2435ba9",
+  "run_name": "stage1-warmup-500m-lr15e4",
+  "variant": "STAGE1_WARMUP",
+  "stage": "warmup",
+  "gpu_name": "NVIDIA L4",
+  "hourly_rate_usd": 0.71,
+  "inr_per_usd": 94.0,
+  "hours": 0.07233451921444445,
+  "seed": 42,
+  "lr": 0.00015,
+  "subln_lr_mult": 2.0,
+  "tokens_seen": 500006912,
+  "tokens_per_sec": 0.0,
+  "peak_vram_gb": 6.663154602050781,
+  "best_step": 15259,
+  "best_checkpoint_dir": "/home/kavearhasi/ternary-tool/checkpoints/stage1-warmup-500m-lr15e4/best_hf",
+  "best_snapped_dir": "/home/kavearhasi/ternary-tool/checkpoints/stage1-warmup-500m-lr15e4/best_snapped",
+  "opt_flags": {
+    "fast_loop": true,
+    "frozen_quant_eval": true,
+    "prefetch": true,
+    "fused_adamw": true,
+    "loss_backend": "torch",
+    "compile_backbone": true,
+    "grad_checkpointing": false
+  },
+  "metrics": {
+    "final_train_loss": 2.3090507984161377,
+    "best_val_ppl": 22.225077870992546,
+    "fp16_base_val_ppl": 21.6410400290695,
+    "max_second_half_spike": 0.5130017757415772,
+    "projected_hours": {
+      "warmup_500M": Infinity,
+      "warmup_250M": Infinity,
+      "distill_15M": Infinity
+    }
+  },
+  "cost_usd": 0.0514,
+  "cost_inr": 4.83
+}
+[Fri Dec  4 12:44:13 UTC 2026] Warmup completed cleanly. Deleting Cloud Scheduler job...
+Deleted job [restart-l4-spot].
+[Fri Dec  4 12:44:22 UTC 2026] Powering off in 30s...

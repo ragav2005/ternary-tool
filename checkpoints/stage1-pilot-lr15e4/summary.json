@@ -1,0 +1,33 @@
+{
+  "timestamp_utc": "2026-11-28T20:06:36.068563+00:00",
+  "git_commit": "90ba3cc",
+  "run_name": "stage1-pilot-lr15e4",
+  "variant": "STAGE1_WARMUP",
+  "stage": "warmup",
+  "gpu_name": "NVIDIA L4",
+  "hourly_rate_usd": 0.71,
+  "inr_per_usd": 94.0,
+  "hours": 3.6889508546736116,
+  "seed": 42,
+  "lr": 0.00015,
+  "subln_lr_mult": 2.0,
+  "tokens_seen": 20021248,
+  "tokens_per_sec": 1689.4215998918799,
+  "peak_vram_gb": 16.406702518463135,
+  "best_step": 611,
+  "best_checkpoint_dir": "checkpoints/stage1-pilot-lr15e4/best_hf",
+  "best_snapped_dir": "checkpoints/stage1-pilot-lr15e4/best_snapped",
+  "metrics": {
+    "final_train_loss": 2.3753095865249634,
+    "best_val_ppl": 44.243695529978474,
+    "fp16_base_val_ppl": 21.63792461007829,
+    "max_second_half_spike": 0.03904935240745511,
+    "projected_hours": {
+      "warmup_500M": 82.21,
+      "warmup_250M": 41.11,
+      "distill_15M": 2.47
+    }
+  },
+  "cost_usd": 2.6192,
+  "cost_inr": 246.2
+}

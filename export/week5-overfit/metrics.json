@@ -1,0 +1,2670 @@
+{
+  "summary": {
+    "gpu": "Tesla T4",
+    "amp_dtype": "fp16",
+    "seq_len": 384,
+    "batch_tokens_per_step": 8,
+    "final_loss": 0.002684,
+    "min_loss": 0.000123,
+    "best_avg_loss": 0.002481,
+    "best_step": 290,
+    "tokens_per_sec": 752.1,
+    "peak_vram_gb": 11.87,
+    "phase4_target_tokens": 30000000,
+    "phase4_estimates": {
+      "warmup_0.5B_tokens": 184.66,
+      "one_distill_run_tokens": 11.08
+    },
+    "final_shadow_checkpoint": "/content/week5-overfit/final-shadow",
+    "exported_ternary_hf": "/content/week5-overfit-ternary-hf"
+  },
+  "history": [
+    {
+      "step": 1,
+      "loss": 16.577731,
+      "lr": 1.9999999999999998e-05,
+      "grad_norm": Infinity,
+      "tokens_per_sec": 0.0,
+      "peak_vram_gb": 6.79,
+      "grad_norm/q_proj": 0.0,
+      "grad_norm/k_proj": 0.0,
+      "grad_norm/v_proj": NaN,
+      "grad_norm/o_proj": 0.0,
+      "grad_norm/gate_proj": NaN,
+      "grad_norm/up_proj": NaN,
+      "grad_norm/down_proj": NaN
+    },
+    {
+      "step": 2,
+      "loss": 16.676707,
+      "lr": 3.9999999999999996e-05,
+      "grad_norm": Infinity,
+      "tokens_per_sec": 0.0,
+      "peak_vram_gb": 7.22
+    },
+    {
+      "step": 3,
+      "loss": 16.742733,
+      "lr": 5.9999999999999995e-05,
+      "grad_norm": Infinity,
+      "tokens_per_sec": 0.0,
+      "peak_vram_gb": 7.22
+    },
+    {
+      "step": 4,
+      "loss": 16.7044,
+      "lr": 7.999999999999999e-05,
+      "grad_norm": 291.427,
+      "tokens_per_sec": 0.0,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 5,
+      "loss": 13.220051,
+      "lr": 9.999999999999999e-05,
+      "grad_norm": Infinity,
+      "tokens_per_sec": 0.0,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 6,
+      "loss": 13.192241,
+      "lr": 0.00011999999999999999,
+      "grad_norm": 240.8623,
+      "tokens_per_sec": 713.8,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 7,
+      "loss": 20.689944,
+      "lr": 0.00014,
+      "grad_norm": 297.013,
+      "tokens_per_sec": 755.8,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 8,
+      "loss": 20.293434,
+      "lr": 0.00015999999999999999,
+      "grad_norm": Infinity,
+      "tokens_per_sec": 782.7,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 9,
+      "loss": 18.781767,
+      "lr": 0.00017999999999999998,
+      "grad_norm": 288.2839,
+      "tokens_per_sec": 789.1,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 10,
+      "loss": 10.86462,
+      "lr": 0.00019999999999999998,
+      "grad_norm": 91.9934,
+      "tokens_per_sec": 778.8,
+      "peak_vram_gb": 11.85,
+      "grad_norm/q_proj": 0.10690114236395364,
+      "grad_norm/k_proj": 0.11568977520407579,
+      "grad_norm/v_proj": 0.4152314895644465,
+      "grad_norm/o_proj": 0.42685837810129684,
+      "grad_norm/gate_proj": 0.35032985381129056,
+      "grad_norm/up_proj": 0.435727632545379,
+      "grad_norm/down_proj": 0.39681018663609036,
+      "ternary_flip_rate": 0.006866334733508882
+    },
+    {
+      "step": 11,
+      "loss": 12.892142,
+      "lr": 0.00021999999999999995,
+      "grad_norm": 171.7646,
+      "tokens_per_sec": 780.4,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 12,
+      "loss": 13.862395,
+      "lr": 0.00023999999999999998,
+      "grad_norm": 78.2265,
+      "tokens_per_sec": 784.2,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 13,
+      "loss": 7.869326,
+      "lr": 0.00026,
+      "grad_norm": 59.9588,
+      "tokens_per_sec": 784.2,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 14,
+      "loss": 8.090534,
+      "lr": 0.00028,
+      "grad_norm": 72.1973,
+      "tokens_per_sec": 777.4,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 15,
+      "loss": 8.277204,
+      "lr": 0.0003,
+      "grad_norm": 114.1842,
+      "tokens_per_sec": 778.6,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 16,
+      "loss": 5.9805,
+      "lr": 0.0003,
+      "grad_norm": 48.7182,
+      "tokens_per_sec": 777.9,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 17,
+      "loss": 4.730129,
+      "lr": 0.00029999088688415144,
+      "grad_norm": 26.9701,
+      "tokens_per_sec": 779.4,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 18,
+      "loss": 3.823726,
+      "lr": 0.00029996354864392417,
+      "grad_norm": 33.8119,
+      "tokens_per_sec": 780.9,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 19,
+      "loss": 4.429366,
+      "lr": 0.0002999179886011389,
+      "grad_norm": 22.9201,
+      "tokens_per_sec": 780.9,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 20,
+      "loss": 4.06638,
+      "lr": 0.00029985421229171487,
+      "grad_norm": 17.6548,
+      "tokens_per_sec": 776.3,
+      "peak_vram_gb": 11.85,
+      "grad_norm/q_proj": 0.07001498470647863,
+      "grad_norm/k_proj": 0.08178979252831634,
+      "grad_norm/v_proj": 0.2048525823111431,
+      "grad_norm/o_proj": 0.21214609967595843,
+      "grad_norm/gate_proj": 0.17547809732348957,
+      "grad_norm/up_proj": 0.19698154166889562,
+      "grad_norm/down_proj": 0.2206869908043596,
+      "ternary_flip_rate": 0.017375587281726654
+    },
+    {
+      "step": 21,
+      "loss": 2.950201,
+      "lr": 0.0002997722274649974,
+      "grad_norm": 15.8225,
+      "tokens_per_sec": 776.7,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 22,
+      "loss": 2.472265,
+      "lr": 0.00029967204408281613,
+      "grad_norm": 13.6241,
+      "tokens_per_sec": 773.8,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 23,
+      "loss": 2.307169,
+      "lr": 0.0002995536743182747,
+      "grad_norm": 24.1681,
+      "tokens_per_sec": 774.3,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 24,
+      "loss": 1.718235,
+      "lr": 0.0002994171325542714,
+      "grad_norm": 20.7412,
+      "tokens_per_sec": 775.3,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 25,
+      "loss": 2.031942,
+      "lr": 0.0002992624353817517,
+      "grad_norm": 19.5707,
+      "tokens_per_sec": 775.9,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 26,
+      "loss": 1.96403,
+      "lr": 0.0002990896015976924,
+      "grad_norm": 14.1614,
+      "tokens_per_sec": 775.7,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 27,
+      "loss": 1.36927,
+      "lr": 0.00029889865220281744,
+      "grad_norm": 12.3917,
+      "tokens_per_sec": 776.5,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 28,
+      "loss": 1.406706,
+      "lr": 0.00029868961039904624,
+      "grad_norm": 13.731,
+      "tokens_per_sec": 776.8,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 29,
+      "loss": 1.311134,
+      "lr": 0.0002984625015866745,
+      "grad_norm": 10.5705,
+      "tokens_per_sec": 777.2,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 30,
+      "loss": 1.397797,
+      "lr": 0.0002982173533612877,
+      "grad_norm": 9.4763,
+      "tokens_per_sec": 771.9,
+      "peak_vram_gb": 11.85,
+      "grad_norm/q_proj": 0.09633771261820873,
+      "grad_norm/k_proj": 0.1048086506089174,
+      "grad_norm/v_proj": 0.2115776820139317,
+      "grad_norm/o_proj": 0.21952667058146824,
+      "grad_norm/gate_proj": 0.13604196147967917,
+      "grad_norm/up_proj": 0.172199148831854,
+      "grad_norm/down_proj": 0.21431666546535363,
+      "ternary_flip_rate": 0.011117801212129139
+    },
+    {
+      "step": 31,
+      "loss": 1.376372,
+      "lr": 0.00029795419551040833,
+      "grad_norm": 10.251,
+      "tokens_per_sec": 771.9,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 32,
+      "loss": 1.070416,
+      "lr": 0.00029767306000987606,
+      "grad_norm": 10.0515,
+      "tokens_per_sec": 772.3,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 33,
+      "loss": 1.030103,
+      "lr": 0.00029737398101996267,
+      "grad_norm": 11.5618,
+      "tokens_per_sec": 772.4,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 34,
+      "loss": 0.836761,
+      "lr": 0.0002970569948812214,
+      "grad_norm": 7.087,
+      "tokens_per_sec": 772.7,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 35,
+      "loss": 0.799139,
+      "lr": 0.0002967221401100708,
+      "grad_norm": 7.094,
+      "tokens_per_sec": 773.1,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 36,
+      "loss": 0.763186,
+      "lr": 0.0002963694573941153,
+      "grad_norm": 6.584,
+      "tokens_per_sec": 774.0,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 37,
+      "loss": 0.921224,
+      "lr": 0.0002959989895872009,
+      "grad_norm": 7.5745,
+      "tokens_per_sec": 773.4,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 38,
+      "loss": 0.772557,
+      "lr": 0.00029561078170420795,
+      "grad_norm": 7.8072,
+      "tokens_per_sec": 773.6,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 39,
+      "loss": 0.596258,
+      "lr": 0.0002952048809155822,
+      "grad_norm": 6.0875,
+      "tokens_per_sec": 772.4,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 40,
+      "loss": 0.532023,
+      "lr": 0.0002947813365416023,
+      "grad_norm": 5.9442,
+      "tokens_per_sec": 770.1,
+      "peak_vram_gb": 11.85,
+      "grad_norm/q_proj": 0.08155808414139622,
+      "grad_norm/k_proj": 0.0964413440431977,
+      "grad_norm/v_proj": 0.18319407405417223,
+      "grad_norm/o_proj": 0.18971158047894351,
+      "grad_norm/gate_proj": 0.10548536224468126,
+      "grad_norm/up_proj": 0.1385804943721251,
+      "grad_norm/down_proj": 0.18592418999426485,
+      "ternary_flip_rate": 0.0076236293429420105
+    },
+    {
+      "step": 41,
+      "loss": 0.431334,
+      "lr": 0.0002943402000463875,
+      "grad_norm": 7.2038,
+      "tokens_per_sec": 770.8,
+      "peak_vram_gb": 11.85
+    },
+    {
+      "step": 42,
+      "loss": 0.667099,
+      "lr": 0.0002938815250316444,
+      "grad_norm": 6.317,
+      "tokens_per_sec": 770.4,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 43,
+      "loss": 0.708449,
+      "lr": 0.0002934053672301536,
+      "grad_norm": 6.4113,
+      "tokens_per_sec": 770.5,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 44,
+      "loss": 0.456712,
+      "lr": 0.0002929117844989978,
+      "grad_norm": 5.9753,
+      "tokens_per_sec": 770.1,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 45,
+      "loss": 0.423766,
+      "lr": 0.00029240083681253187,
+      "grad_norm": 4.3193,
+      "tokens_per_sec": 770.0,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 46,
+      "loss": 0.512171,
+      "lr": 0.00029187258625509513,
+      "grad_norm": 4.6019,
+      "tokens_per_sec": 769.5,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 47,
+      "loss": 0.300254,
+      "lr": 0.00029132709701346814,
+      "grad_norm": 3.2187,
+      "tokens_per_sec": 769.3,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 48,
+      "loss": 0.403591,
+      "lr": 0.00029076443536907277,
+      "grad_norm": 3.9392,
+      "tokens_per_sec": 767.4,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 49,
+      "loss": 0.389794,
+      "lr": 0.0002901846696899191,
+      "grad_norm": 2.787,
+      "tokens_per_sec": 767.3,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 50,
+      "loss": 0.40671,
+      "lr": 0.0002895878704222977,
+      "grad_norm": 4.5113,
+      "tokens_per_sec": 765.5,
+      "peak_vram_gb": 11.86,
+      "grad_norm/q_proj": 0.09836846814568667,
+      "grad_norm/k_proj": 0.11532029182489983,
+      "grad_norm/v_proj": 0.20740710582529148,
+      "grad_norm/o_proj": 0.20597823360806253,
+      "grad_norm/gate_proj": 0.10440511437411712,
+      "grad_norm/up_proj": 0.146188508321687,
+      "grad_norm/down_proj": 0.18879370708492477,
+      "ternary_flip_rate": 0.007275483721778506
+    },
+    {
+      "step": 51,
+      "loss": 0.346592,
+      "lr": 0.0002889741100822202,
+      "grad_norm": 4.6239,
+      "tokens_per_sec": 765.5,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 52,
+      "loss": 0.440152,
+      "lr": 0.0002883434632466077,
+      "grad_norm": 4.469,
+      "tokens_per_sec": 765.4,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 53,
+      "loss": 0.295905,
+      "lr": 0.000287696006544229,
+      "grad_norm": 3.4958,
+      "tokens_per_sec": 765.2,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 54,
+      "loss": 0.358629,
+      "lr": 0.0002870318186463901,
+      "grad_norm": 3.8277,
+      "tokens_per_sec": 765.2,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 55,
+      "loss": 0.451582,
+      "lr": 0.00028635098025737434,
+      "grad_norm": 5.1162,
+      "tokens_per_sec": 764.9,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 56,
+      "loss": 0.390361,
+      "lr": 0.00028565357410463663,
+      "grad_norm": 8.0896,
+      "tokens_per_sec": 764.6,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 57,
+      "loss": 0.386995,
+      "lr": 0.00028493968492875104,
+      "grad_norm": 5.9455,
+      "tokens_per_sec": 763.6,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 58,
+      "loss": 0.313071,
+      "lr": 0.0002842093994731145,
+      "grad_norm": 3.3536,
+      "tokens_per_sec": 763.8,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 59,
+      "loss": 0.358218,
+      "lr": 0.00028346280647340645,
+      "grad_norm": 4.4604,
+      "tokens_per_sec": 763.4,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 60,
+      "loss": 0.447804,
+      "lr": 0.0002826999966468069,
+      "grad_norm": 4.5493,
+      "tokens_per_sec": 761.7,
+      "peak_vram_gb": 11.86,
+      "grad_norm/q_proj": 0.2335897377443585,
+      "grad_norm/k_proj": 0.39981636194073517,
+      "grad_norm/v_proj": 0.28402501344555076,
+      "grad_norm/o_proj": 0.2794017721371703,
+      "grad_norm/gate_proj": 0.11682974157664328,
+      "grad_norm/up_proj": 0.16861135816324582,
+      "grad_norm/down_proj": 0.2066843901968701,
+      "ternary_flip_rate": 0.006930875778198242
+    },
+    {
+      "step": 61,
+      "loss": 0.434605,
+      "lr": 0.00028192106268097334,
+      "grad_norm": 4.8506,
+      "tokens_per_sec": 761.5,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 62,
+      "loss": 0.336577,
+      "lr": 0.00028112609922277884,
+      "grad_norm": 3.7244,
+      "tokens_per_sec": 761.7,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 63,
+      "loss": 0.308005,
+      "lr": 0.00028031520286681113,
+      "grad_norm": 3.8754,
+      "tokens_per_sec": 761.7,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 64,
+      "loss": 0.284934,
+      "lr": 0.0002794884721436361,
+      "grad_norm": 4.2341,
+      "tokens_per_sec": 761.6,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 65,
+      "loss": 0.207184,
+      "lr": 0.00027864600750782505,
+      "grad_norm": 2.5851,
+      "tokens_per_sec": 761.5,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 66,
+      "loss": 0.339676,
+      "lr": 0.000277787911325749,
+      "grad_norm": 5.3426,
+      "tokens_per_sec": 760.7,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 67,
+      "loss": 0.274391,
+      "lr": 0.0002769142878631403,
+      "grad_norm": 2.92,
+      "tokens_per_sec": 760.8,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 68,
+      "loss": 0.264516,
+      "lr": 0.00027602524327242315,
+      "grad_norm": 3.8723,
+      "tokens_per_sec": 761.0,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 69,
+      "loss": 0.267591,
+      "lr": 0.0002751208855798155,
+      "grad_norm": 4.6789,
+      "tokens_per_sec": 761.0,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 70,
+      "loss": 0.292965,
+      "lr": 0.000274201324672203,
+      "grad_norm": 2.9111,
+      "tokens_per_sec": 759.4,
+      "peak_vram_gb": 11.86,
+      "grad_norm/q_proj": 0.17568503041222375,
+      "grad_norm/k_proj": 0.20753557116791668,
+      "grad_norm/v_proj": 0.24278929869972413,
+      "grad_norm/o_proj": 0.22271940242600402,
+      "grad_norm/gate_proj": 0.09936743595141165,
+      "grad_norm/up_proj": 0.13846854190476268,
+      "grad_norm/down_proj": 0.18267634158531323,
+      "ternary_flip_rate": 0.00637614613487607
+    },
+    {
+      "step": 71,
+      "loss": 0.232896,
+      "lr": 0.00027326667228378673,
+      "grad_norm": 3.5446,
+      "tokens_per_sec": 759.5,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 72,
+      "loss": 0.23522,
+      "lr": 0.00027231704198250667,
+      "grad_norm": 2.7744,
+      "tokens_per_sec": 759.8,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 73,
+      "loss": 0.323089,
+      "lr": 0.0002713525491562421,
+      "grad_norm": 4.1974,
+      "tokens_per_sec": 760.1,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 74,
+      "loss": 0.38432,
+      "lr": 0.00027037331099879114,
+      "grad_norm": 3.6844,
+      "tokens_per_sec": 760.2,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 75,
+      "loss": 0.20486,
+      "lr": 0.00026937944649563076,
+      "grad_norm": 3.0908,
+      "tokens_per_sec": 759.7,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 76,
+      "loss": 0.211874,
+      "lr": 0.00026837107640945905,
+      "grad_norm": 2.6467,
+      "tokens_per_sec": 759.6,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 77,
+      "loss": 0.302243,
+      "lr": 0.00026734832326552144,
+      "grad_norm": 3.9375,
+      "tokens_per_sec": 759.8,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 78,
+      "loss": 0.345191,
+      "lr": 0.0002663113113367232,
+      "grad_norm": 3.4875,
+      "tokens_per_sec": 759.9,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 79,
+      "loss": 0.328772,
+      "lr": 0.00026526016662852886,
+      "grad_norm": 2.7235,
+      "tokens_per_sec": 760.2,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 80,
+      "loss": 0.290094,
+      "lr": 0.00026419501686365164,
+      "grad_norm": 3.5782,
+      "tokens_per_sec": 759.1,
+      "peak_vram_gb": 11.86,
+      "grad_norm/q_proj": 0.11730028623677684,
+      "grad_norm/k_proj": 0.14653200560871227,
+      "grad_norm/v_proj": 0.22547710083744343,
+      "grad_norm/o_proj": 0.22040781237004994,
+      "grad_norm/gate_proj": 0.10249698054260353,
+      "grad_norm/up_proj": 0.14397019837842942,
+      "grad_norm/down_proj": 0.19529405014992127,
+      "ternary_flip_rate": 0.0064408483959379655
+    },
+    {
+      "step": 81,
+      "loss": 0.411663,
+      "lr": 0.00026311599146653443,
+      "grad_norm": 4.595,
+      "tokens_per_sec": 759.3,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 82,
+      "loss": 0.24231,
+      "lr": 0.0002620232215476231,
+      "grad_norm": 3.4372,
+      "tokens_per_sec": 759.5,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 83,
+      "loss": 0.271247,
+      "lr": 0.0002609168398874358,
+      "grad_norm": 3.5947,
+      "tokens_per_sec": 758.4,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 84,
+      "loss": 0.192036,
+      "lr": 0.0002597969809204292,
+      "grad_norm": 2.5026,
+      "tokens_per_sec": 758.6,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 85,
+      "loss": 0.266136,
+      "lr": 0.00025866378071866334,
+      "grad_norm": 3.1357,
+      "tokens_per_sec": 758.6,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 86,
+      "loss": 0.208828,
+      "lr": 0.0002575173769752677,
+      "grad_norm": 2.4651,
+      "tokens_per_sec": 758.6,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 87,
+      "loss": 0.222499,
+      "lr": 0.0002563579089877106,
+      "grad_norm": 2.7983,
+      "tokens_per_sec": 758.8,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 88,
+      "loss": 0.195427,
+      "lr": 0.00025518551764087326,
+      "grad_norm": 2.1496,
+      "tokens_per_sec": 758.7,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 89,
+      "loss": 0.207494,
+      "lr": 0.00025400034538993133,
+      "grad_norm": 3.3024,
+      "tokens_per_sec": 758.6,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 90,
+      "loss": 0.244433,
+      "lr": 0.000252802536243045,
+      "grad_norm": 3.1212,
+      "tokens_per_sec": 758.0,
+      "peak_vram_gb": 11.86,
+      "grad_norm/q_proj": 0.08347601752485341,
+      "grad_norm/k_proj": 0.09357024965210231,
+      "grad_norm/v_proj": 0.13339342933624843,
+      "grad_norm/o_proj": 0.14167725024198918,
+      "grad_norm/gate_proj": 0.06825729429303576,
+      "grad_norm/up_proj": 0.08783639358090044,
+      "grad_norm/down_proj": 0.148950481125339,
+      "ternary_flip_rate": 0.007002835046677362
+    },
+    {
+      "step": 91,
+      "loss": 0.243765,
+      "lr": 0.00025159223574386114,
+      "grad_norm": 3.6643,
+      "tokens_per_sec": 757.4,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 92,
+      "loss": 0.179282,
+      "lr": 0.0002503695909538287,
+      "grad_norm": 3.0554,
+      "tokens_per_sec": 757.6,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 93,
+      "loss": 0.179073,
+      "lr": 0.00024913475043432913,
+      "grad_norm": 2.3278,
+      "tokens_per_sec": 757.8,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 94,
+      "loss": 0.211983,
+      "lr": 0.00024788786422862526,
+      "grad_norm": 3.2425,
+      "tokens_per_sec": 757.8,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 95,
+      "loss": 0.233412,
+      "lr": 0.00024662908384362963,
+      "grad_norm": 2.9954,
+      "tokens_per_sec": 757.9,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 96,
+      "loss": 0.428971,
+      "lr": 0.00024535856223149524,
+      "grad_norm": 3.2822,
+      "tokens_per_sec": 758.0,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 97,
+      "loss": 0.210614,
+      "lr": 0.00024407645377103054,
+      "grad_norm": 2.724,
+      "tokens_per_sec": 758.1,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 98,
+      "loss": 0.343944,
+      "lr": 0.00024278291424894137,
+      "grad_norm": 3.2086,
+      "tokens_per_sec": 757.6,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 99,
+      "loss": 0.557517,
+      "lr": 0.00024147810084090135,
+      "grad_norm": 4.9936,
+      "tokens_per_sec": 757.7,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 100,
+      "loss": 0.321118,
+      "lr": 0.00024016217209245374,
+      "grad_norm": 2.7959,
+      "tokens_per_sec": 756.9,
+      "peak_vram_gb": 11.86,
+      "grad_norm/q_proj": 0.09051697209138905,
+      "grad_norm/k_proj": 0.09404405434349575,
+      "grad_norm/v_proj": 0.16531199767207902,
+      "grad_norm/o_proj": 0.17470581322533785,
+      "grad_norm/gate_proj": 0.08514322052749831,
+      "grad_norm/up_proj": 0.1138729550899072,
+      "grad_norm/down_proj": 0.17487853703971862,
+      "ternary_flip_rate": 0.0060809339795793805
+    },
+    {
+      "step": 101,
+      "loss": 0.185207,
+      "lr": 0.000238835287899747,
+      "grad_norm": 2.4985,
+      "tokens_per_sec": 757.1,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 102,
+      "loss": 0.242772,
+      "lr": 0.00023749760949010596,
+      "grad_norm": 3.168,
+      "tokens_per_sec": 757.2,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 103,
+      "loss": 0.286534,
+      "lr": 0.0002361492994024415,
+      "grad_norm": 2.9781,
+      "tokens_per_sec": 757.2,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 104,
+      "loss": 0.187553,
+      "lr": 0.00023479052146750074,
+      "grad_norm": 3.0303,
+      "tokens_per_sec": 757.3,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 105,
+      "loss": 0.202421,
+      "lr": 0.00023342144078796005,
+      "grad_norm": 2.2541,
+      "tokens_per_sec": 757.5,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 106,
+      "loss": 0.207942,
+      "lr": 0.00023204222371836405,
+      "grad_norm": 2.5082,
+      "tokens_per_sec": 757.4,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 107,
+      "loss": 0.172805,
+      "lr": 0.0002306530378449117,
+      "grad_norm": 1.9106,
+      "tokens_per_sec": 757.3,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 108,
+      "loss": 0.264729,
+      "lr": 0.00022925405196509382,
+      "grad_norm": 2.6737,
+      "tokens_per_sec": 756.7,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 109,
+      "loss": 0.217756,
+      "lr": 0.00022784543606718227,
+      "grad_norm": 3.0794,
+      "tokens_per_sec": 756.7,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 110,
+      "loss": 0.165437,
+      "lr": 0.0002264273613095752,
+      "grad_norm": 2.6863,
+      "tokens_per_sec": 756.1,
+      "peak_vram_gb": 11.86,
+      "grad_norm/q_proj": 0.06904887977624324,
+      "grad_norm/k_proj": 0.08097787036257914,
+      "grad_norm/v_proj": 0.11483957187408075,
+      "grad_norm/o_proj": 0.1276499086949369,
+      "grad_norm/gate_proj": 0.058867166086696225,
+      "grad_norm/up_proj": 0.07578826833219543,
+      "grad_norm/down_proj": 0.1401771080565674,
+      "ternary_flip_rate": 0.0067805199396042595
+    },
+    {
+      "step": 111,
+      "loss": 0.224022,
+      "lr": 0.000225,
+      "grad_norm": 2.59,
+      "tokens_per_sec": 756.1,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 112,
+      "loss": 0.19014,
+      "lr": 0.0002235635255745762,
+      "grad_norm": 2.4435,
+      "tokens_per_sec": 756.3,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 113,
+      "loss": 0.177565,
+      "lr": 0.0002221181125767419,
+      "grad_norm": 2.9199,
+      "tokens_per_sec": 756.4,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 114,
+      "loss": 0.197676,
+      "lr": 0.00022066393663604508,
+      "grad_norm": 3.3873,
+      "tokens_per_sec": 756.5,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 115,
+      "loss": 0.154894,
+      "lr": 0.00021920117444680317,
+      "grad_norm": 1.7916,
+      "tokens_per_sec": 756.8,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 116,
+      "loss": 0.106362,
+      "lr": 0.0002177300037466334,
+      "grad_norm": 1.7368,
+      "tokens_per_sec": 756.9,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 117,
+      "loss": 0.144842,
+      "lr": 0.00021625060329485607,
+      "grad_norm": 1.788,
+      "tokens_per_sec": 756.5,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 118,
+      "loss": 0.15002,
+      "lr": 0.0002147631528507739,
+      "grad_norm": 2.3751,
+      "tokens_per_sec": 756.6,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 119,
+      "loss": 0.121509,
+      "lr": 0.0002132678331518298,
+      "grad_norm": 1.6184,
+      "tokens_per_sec": 756.5,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 120,
+      "loss": 0.164029,
+      "lr": 0.00021176482589164574,
+      "grad_norm": 3.0058,
+      "tokens_per_sec": 755.8,
+      "peak_vram_gb": 11.86,
+      "grad_norm/q_proj": 0.179101564996604,
+      "grad_norm/k_proj": 0.2363941013968566,
+      "grad_norm/v_proj": 0.17896093081102885,
+      "grad_norm/o_proj": 0.17155044548681198,
+      "grad_norm/gate_proj": 0.07456322515229068,
+      "grad_norm/up_proj": 0.0933558262751804,
+      "grad_norm/down_proj": 0.1437981538521999,
+      "ternary_flip_rate": 0.005181653159005302
+    },
+    {
+      "step": 121,
+      "loss": 0.268478,
+      "lr": 0.0002102543136979454,
+      "grad_norm": 3.3498,
+      "tokens_per_sec": 755.8,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 122,
+      "loss": 0.162422,
+      "lr": 0.0002087364801103637,
+      "grad_norm": 2.8346,
+      "tokens_per_sec": 755.9,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 123,
+      "loss": 0.179295,
+      "lr": 0.0002072115095581449,
+      "grad_norm": 2.1708,
+      "tokens_per_sec": 756.1,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 124,
+      "loss": 0.197536,
+      "lr": 0.0002056795873377331,
+      "grad_norm": 2.7428,
+      "tokens_per_sec": 756.1,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 125,
+      "loss": 0.192303,
+      "lr": 0.0002041408995902572,
+      "grad_norm": 2.6981,
+      "tokens_per_sec": 755.7,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 126,
+      "loss": 0.097484,
+      "lr": 0.00020259563327891316,
+      "grad_norm": 1.6862,
+      "tokens_per_sec": 755.8,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 127,
+      "loss": 0.164877,
+      "lr": 0.00020104397616624645,
+      "grad_norm": 3.5426,
+      "tokens_per_sec": 755.9,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 128,
+      "loss": 0.122561,
+      "lr": 0.0001994861167913374,
+      "grad_norm": 2.0356,
+      "tokens_per_sec": 755.9,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 129,
+      "loss": 0.186121,
+      "lr": 0.0001979222444468922,
+      "grad_norm": 5.6095,
+      "tokens_per_sec": 756.0,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 130,
+      "loss": 0.105484,
+      "lr": 0.0001963525491562421,
+      "grad_norm": 1.5744,
+      "tokens_per_sec": 755.4,
+      "peak_vram_gb": 11.86,
+      "grad_norm/q_proj": 0.05968238670430843,
+      "grad_norm/k_proj": 0.0652657659497299,
+      "grad_norm/v_proj": 0.12042798752636436,
+      "grad_norm/o_proj": 0.1270995512953782,
+      "grad_norm/gate_proj": 0.05744901089617866,
+      "grad_norm/up_proj": 0.0737096145861753,
+      "grad_norm/down_proj": 0.1385083125915275,
+      "ternary_flip_rate": 0.0048797970726376485
+    },
+    {
+      "step": 131,
+      "loss": 0.089159,
+      "lr": 0.00019477722165025418,
+      "grad_norm": 1.4891,
+      "tokens_per_sec": 755.4,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 132,
+      "loss": 0.07603,
+      "lr": 0.00019319645334415591,
+      "grad_norm": 1.7743,
+      "tokens_per_sec": 755.1,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 133,
+      "loss": 0.130515,
+      "lr": 0.00019161043631427666,
+      "grad_norm": 1.8041,
+      "tokens_per_sec": 755.3,
+      "peak_vram_gb": 11.86
+    },
+    {
+      "step": 134,
+      "loss": 0.142452,
+      "lr": 0.0001900193632747089,
+      "grad_norm": 1.8693,
+      "tokens_per_sec": 755.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 135,
+      "loss": 0.215713,
+      "lr": 0.00018842342755389169,
+      "grad_norm": 2.6109,
+      "tokens_per_sec": 755.6,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 136,
+      "loss": 0.196731,
+      "lr": 0.00018682282307111987,
+      "grad_norm": 3.4115,
+      "tokens_per_sec": 755.6,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 137,
+      "loss": 0.131045,
+      "lr": 0.00018521774431298112,
+      "grad_norm": 2.2158,
+      "tokens_per_sec": 755.7,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 138,
+      "loss": 0.115602,
+      "lr": 0.00018360838630972437,
+      "grad_norm": 2.5421,
+      "tokens_per_sec": 755.7,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 139,
+      "loss": 0.072948,
+      "lr": 0.00018199494461156203,
+      "grad_norm": 1.0359,
+      "tokens_per_sec": 755.7,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 140,
+      "loss": 0.101939,
+      "lr": 0.0001803776152649088,
+      "grad_norm": 1.975,
+      "tokens_per_sec": 755.1,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.1284316642052999,
+      "grad_norm/k_proj": 0.1617637561968545,
+      "grad_norm/v_proj": 0.15789911246120092,
+      "grad_norm/o_proj": 0.16033370847018774,
+      "grad_norm/gate_proj": 0.06972510574131612,
+      "grad_norm/up_proj": 0.09341218724404414,
+      "grad_norm/down_proj": 0.15736868995372208,
+      "ternary_flip_rate": 0.005369978859311058
+    },
+    {
+      "step": 141,
+      "loss": 0.079969,
+      "lr": 0.00017875659478856076,
+      "grad_norm": 1.4201,
+      "tokens_per_sec": 754.7,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 142,
+      "loss": 0.066909,
+      "lr": 0.00017713208014981648,
+      "grad_norm": 1.9985,
+      "tokens_per_sec": 754.8,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 143,
+      "loss": 0.073676,
+      "lr": 0.00017550426874054394,
+      "grad_norm": 1.3131,
+      "tokens_per_sec": 754.9,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 144,
+      "loss": 0.150652,
+      "lr": 0.0001738733583531959,
+      "grad_norm": 2.8112,
+      "tokens_per_sec": 755.0,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 145,
+      "loss": 0.133093,
+      "lr": 0.00017223954715677627,
+      "grad_norm": 2.2676,
+      "tokens_per_sec": 755.1,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 146,
+      "loss": 0.111119,
+      "lr": 0.00017060303367276121,
+      "grad_norm": 7.4736,
+      "tokens_per_sec": 755.1,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 147,
+      "loss": 0.189059,
+      "lr": 0.00016896401675097693,
+      "grad_norm": 2.1765,
+      "tokens_per_sec": 755.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 148,
+      "loss": 0.068889,
+      "lr": 0.00016732269554543794,
+      "grad_norm": 1.3615,
+      "tokens_per_sec": 755.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 149,
+      "loss": 0.142894,
+      "lr": 0.000165679269490148,
+      "grad_norm": 2.2415,
+      "tokens_per_sec": 754.9,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 150,
+      "loss": 0.119469,
+      "lr": 0.00016403393827486767,
+      "grad_norm": 1.7691,
+      "tokens_per_sec": 754.4,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.10607059685939857,
+      "grad_norm/k_proj": 0.11579711816340871,
+      "grad_norm/v_proj": 0.14322650166514833,
+      "grad_norm/o_proj": 0.14397670597694726,
+      "grad_norm/gate_proj": 0.06389623266901084,
+      "grad_norm/up_proj": 0.0845410787241389,
+      "grad_norm/down_proj": 0.1407285209311592,
+      "ternary_flip_rate": 0.005089905148460751
+    },
+    {
+      "step": 151,
+      "loss": 0.110764,
+      "lr": 0.00016238690182084986,
+      "grad_norm": 1.8437,
+      "tokens_per_sec": 754.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 152,
+      "loss": 0.100703,
+      "lr": 0.00016073836025654804,
+      "grad_norm": 1.819,
+      "tokens_per_sec": 754.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 153,
+      "loss": 0.068479,
+      "lr": 0.00015908851389329905,
+      "grad_norm": 2.0949,
+      "tokens_per_sec": 754.7,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 154,
+      "loss": 0.078807,
+      "lr": 0.00015743756320098332,
+      "grad_norm": 1.1139,
+      "tokens_per_sec": 754.7,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 155,
+      "loss": 0.078379,
+      "lr": 0.00015578570878366655,
+      "grad_norm": 1.5039,
+      "tokens_per_sec": 754.8,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 156,
+      "loss": 0.045566,
+      "lr": 0.00015413315135522432,
+      "grad_norm": 1.0121,
+      "tokens_per_sec": 754.8,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 157,
+      "loss": 0.098355,
+      "lr": 0.00015248009171495378,
+      "grad_norm": 1.5552,
+      "tokens_per_sec": 754.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 158,
+      "loss": 0.089327,
+      "lr": 0.00015082673072317507,
+      "grad_norm": 2.2996,
+      "tokens_per_sec": 754.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 159,
+      "loss": 0.095452,
+      "lr": 0.0001491732692768249,
+      "grad_norm": 1.5317,
+      "tokens_per_sec": 754.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 160,
+      "loss": 0.084678,
+      "lr": 0.00014751990828504622,
+      "grad_norm": 1.1661,
+      "tokens_per_sec": 753.9,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.10898864703286969,
+      "grad_norm/k_proj": 0.12850281638715533,
+      "grad_norm/v_proj": 0.18075646457089367,
+      "grad_norm/o_proj": 0.17985801050769057,
+      "grad_norm/gate_proj": 0.08143920954254036,
+      "grad_norm/up_proj": 0.10939295306208796,
+      "grad_norm/down_proj": 0.1575376893958694,
+      "ternary_flip_rate": 0.00512557483854748
+    },
+    {
+      "step": 161,
+      "loss": 0.123392,
+      "lr": 0.0001458668486447757,
+      "grad_norm": 1.5869,
+      "tokens_per_sec": 753.9,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 162,
+      "loss": 0.068035,
+      "lr": 0.0001442142912163334,
+      "grad_norm": 1.7093,
+      "tokens_per_sec": 754.0,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 163,
+      "loss": 0.037195,
+      "lr": 0.00014256243679901663,
+      "grad_norm": 1.0779,
+      "tokens_per_sec": 754.1,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 164,
+      "loss": 0.062777,
+      "lr": 0.00014091148610670097,
+      "grad_norm": 1.5265,
+      "tokens_per_sec": 754.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 165,
+      "loss": 0.057542,
+      "lr": 0.000139261639743452,
+      "grad_norm": 1.4368,
+      "tokens_per_sec": 753.9,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 166,
+      "loss": 0.093956,
+      "lr": 0.00013761309817915014,
+      "grad_norm": 2.7259,
+      "tokens_per_sec": 753.9,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 167,
+      "loss": 0.064842,
+      "lr": 0.00013596606172513234,
+      "grad_norm": 1.8149,
+      "tokens_per_sec": 754.0,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 168,
+      "loss": 0.097705,
+      "lr": 0.000134320730509852,
+      "grad_norm": 2.0246,
+      "tokens_per_sec": 754.1,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 169,
+      "loss": 0.035417,
+      "lr": 0.00013267730445456208,
+      "grad_norm": 1.2019,
+      "tokens_per_sec": 754.1,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 170,
+      "loss": 0.01855,
+      "lr": 0.00013103598324902305,
+      "grad_norm": 0.7972,
+      "tokens_per_sec": 753.8,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.0645028697258304,
+      "grad_norm/k_proj": 0.06370259926999124,
+      "grad_norm/v_proj": 0.12800270535761166,
+      "grad_norm/o_proj": 0.12605938659596883,
+      "grad_norm/gate_proj": 0.05961223754587536,
+      "grad_norm/up_proj": 0.0819598383242505,
+      "grad_norm/down_proj": 0.11579632903784472,
+      "ternary_flip_rate": 0.004587109883626302
+    },
+    {
+      "step": 171,
+      "loss": 0.166279,
+      "lr": 0.00012939696632723876,
+      "grad_norm": 3.8373,
+      "tokens_per_sec": 753.8,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 172,
+      "loss": 0.213666,
+      "lr": 0.00012776045284322368,
+      "grad_norm": 3.3654,
+      "tokens_per_sec": 753.9,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 173,
+      "loss": 0.120218,
+      "lr": 0.00012612664164680405,
+      "grad_norm": 2.4127,
+      "tokens_per_sec": 754.1,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 174,
+      "loss": 0.089884,
+      "lr": 0.00012449573125945606,
+      "grad_norm": 1.6736,
+      "tokens_per_sec": 753.8,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 175,
+      "loss": 0.070893,
+      "lr": 0.00012286791985018355,
+      "grad_norm": 1.4047,
+      "tokens_per_sec": 753.9,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 176,
+      "loss": 0.033409,
+      "lr": 0.00012124340521143926,
+      "grad_norm": 1.1774,
+      "tokens_per_sec": 754.0,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 177,
+      "loss": 0.030563,
+      "lr": 0.0001196223847350912,
+      "grad_norm": 1.095,
+      "tokens_per_sec": 753.9,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 178,
+      "loss": 0.064597,
+      "lr": 0.00011800505538843798,
+      "grad_norm": 1.4392,
+      "tokens_per_sec": 753.9,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 179,
+      "loss": 0.078988,
+      "lr": 0.00011639161369027562,
+      "grad_norm": 1.5997,
+      "tokens_per_sec": 754.0,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 180,
+      "loss": 0.053643,
+      "lr": 0.00011478225568701885,
+      "grad_norm": 1.1392,
+      "tokens_per_sec": 753.7,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.14158867754596313,
+      "grad_norm/k_proj": 0.16713009725131175,
+      "grad_norm/v_proj": 0.13598544044628663,
+      "grad_norm/o_proj": 0.14008888076496798,
+      "grad_norm/gate_proj": 0.06352845900866085,
+      "grad_norm/up_proj": 0.08189245243094842,
+      "grad_norm/down_proj": 0.12957961996881381,
+      "ternary_flip_rate": 0.0049558071863083615
+    },
+    {
+      "step": 181,
+      "loss": 0.026592,
+      "lr": 0.00011317717692888012,
+      "grad_norm": 0.8061,
+      "tokens_per_sec": 753.7,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 182,
+      "loss": 0.032262,
+      "lr": 0.00011157657244610825,
+      "grad_norm": 0.7099,
+      "tokens_per_sec": 753.7,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 183,
+      "loss": 0.075064,
+      "lr": 0.00010998063672529106,
+      "grad_norm": 1.5364,
+      "tokens_per_sec": 753.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 184,
+      "loss": 0.088523,
+      "lr": 0.00010838956368572334,
+      "grad_norm": 2.1411,
+      "tokens_per_sec": 753.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 185,
+      "loss": 0.040909,
+      "lr": 0.0001068035466558441,
+      "grad_norm": 1.383,
+      "tokens_per_sec": 753.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 186,
+      "loss": 0.056923,
+      "lr": 0.00010522277834974585,
+      "grad_norm": 1.2922,
+      "tokens_per_sec": 753.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 187,
+      "loss": 0.064136,
+      "lr": 0.0001036474508437579,
+      "grad_norm": 1.3904,
+      "tokens_per_sec": 753.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 188,
+      "loss": 0.028109,
+      "lr": 0.00010207775555310778,
+      "grad_norm": 0.9497,
+      "tokens_per_sec": 753.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 189,
+      "loss": 0.017285,
+      "lr": 0.00010051388320866257,
+      "grad_norm": 0.7041,
+      "tokens_per_sec": 753.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 190,
+      "loss": 0.046837,
+      "lr": 9.895602383375353e-05,
+      "grad_norm": 1.4776,
+      "tokens_per_sec": 753.1,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.13315711304057287,
+      "grad_norm/k_proj": 0.15111824009718153,
+      "grad_norm/v_proj": 0.10216524057770578,
+      "grad_norm/o_proj": 0.10689441965475623,
+      "grad_norm/gate_proj": 0.04458516128698082,
+      "grad_norm/up_proj": 0.059102895595438076,
+      "grad_norm/down_proj": 0.10773169666895042,
+      "ternary_flip_rate": 0.0034044742584228515
+    },
+    {
+      "step": 191,
+      "loss": 0.031327,
+      "lr": 9.740436672108685e-05,
+      "grad_norm": 0.8885,
+      "tokens_per_sec": 752.9,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 192,
+      "loss": 0.044952,
+      "lr": 9.585910040974281e-05,
+      "grad_norm": 1.5288,
+      "tokens_per_sec": 753.1,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 193,
+      "loss": 0.039687,
+      "lr": 9.432041266226686e-05,
+      "grad_norm": 1.261,
+      "tokens_per_sec": 753.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 194,
+      "loss": 0.069186,
+      "lr": 9.278849044185508e-05,
+      "grad_norm": 1.6016,
+      "tokens_per_sec": 753.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 195,
+      "loss": 0.02795,
+      "lr": 9.126351988963632e-05,
+      "grad_norm": 1.0196,
+      "tokens_per_sec": 753.5,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 196,
+      "loss": 0.028711,
+      "lr": 8.97456863020546e-05,
+      "grad_norm": 0.9605,
+      "tokens_per_sec": 753.5,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 197,
+      "loss": 0.000374,
+      "lr": 8.823517410835426e-05,
+      "grad_norm": 0.0211,
+      "tokens_per_sec": 753.6,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 198,
+      "loss": 0.061239,
+      "lr": 8.673216684817019e-05,
+      "grad_norm": 1.6642,
+      "tokens_per_sec": 753.6,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 199,
+      "loss": 0.024427,
+      "lr": 8.523684714922608e-05,
+      "grad_norm": 0.8224,
+      "tokens_per_sec": 753.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 200,
+      "loss": 0.065222,
+      "lr": 8.374939670514389e-05,
+      "grad_norm": 2.0235,
+      "tokens_per_sec": 752.9,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.21686616330561131,
+      "grad_norm/k_proj": 0.25806005713430263,
+      "grad_norm/v_proj": 0.29011862471638655,
+      "grad_norm/o_proj": 0.2845401565421646,
+      "grad_norm/gate_proj": 0.1233545106814806,
+      "grad_norm/up_proj": 0.1719763265394558,
+      "grad_norm/down_proj": 0.2403025154335504,
+      "ternary_flip_rate": 0.0025131566183907647
+    },
+    {
+      "step": 201,
+      "loss": 0.016703,
+      "lr": 8.226999625336662e-05,
+      "grad_norm": 0.7548,
+      "tokens_per_sec": 753.0,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 202,
+      "loss": 0.032006,
+      "lr": 8.079882555319684e-05,
+      "grad_norm": 0.8162,
+      "tokens_per_sec": 753.1,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 203,
+      "loss": 0.054894,
+      "lr": 7.93360633639549e-05,
+      "grad_norm": 1.4328,
+      "tokens_per_sec": 753.1,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 204,
+      "loss": 0.013752,
+      "lr": 7.788188742325803e-05,
+      "grad_norm": 0.6127,
+      "tokens_per_sec": 753.1,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 205,
+      "loss": 0.026689,
+      "lr": 7.643647442542382e-05,
+      "grad_norm": 1.2483,
+      "tokens_per_sec": 753.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 206,
+      "loss": 0.030581,
+      "lr": 7.500000000000002e-05,
+      "grad_norm": 1.066,
+      "tokens_per_sec": 752.9,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 207,
+      "loss": 0.029936,
+      "lr": 7.357263869042477e-05,
+      "grad_norm": 1.1863,
+      "tokens_per_sec": 752.9,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 208,
+      "loss": 0.02746,
+      "lr": 7.215456393281776e-05,
+      "grad_norm": 1.118,
+      "tokens_per_sec": 753.0,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 209,
+      "loss": 0.019169,
+      "lr": 7.074594803490618e-05,
+      "grad_norm": 0.6875,
+      "tokens_per_sec": 752.9,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 210,
+      "loss": 0.020742,
+      "lr": 6.934696215508828e-05,
+      "grad_norm": 0.7241,
+      "tokens_per_sec": 752.6,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.06092128465589999,
+      "grad_norm/k_proj": 0.06832623599511783,
+      "grad_norm/v_proj": 0.11958757749154734,
+      "grad_norm/o_proj": 0.1122981623511011,
+      "grad_norm/gate_proj": 0.05106322313164794,
+      "grad_norm/up_proj": 0.06894417441468442,
+      "grad_norm/down_proj": 0.09916266507121257,
+      "ternary_flip_rate": 0.002179942812238421
+    },
+    {
+      "step": 211,
+      "loss": 0.015551,
+      "lr": 6.795777628163599e-05,
+      "grad_norm": 0.6649,
+      "tokens_per_sec": 752.6,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 212,
+      "loss": 0.036513,
+      "lr": 6.65785592120399e-05,
+      "grad_norm": 0.9631,
+      "tokens_per_sec": 752.7,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 213,
+      "loss": 0.045202,
+      "lr": 6.520947853249921e-05,
+      "grad_norm": 1.296,
+      "tokens_per_sec": 752.7,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 214,
+      "loss": 0.007143,
+      "lr": 6.385070059755846e-05,
+      "grad_norm": 0.2763,
+      "tokens_per_sec": 752.6,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 215,
+      "loss": 0.014709,
+      "lr": 6.250239050989407e-05,
+      "grad_norm": 0.6305,
+      "tokens_per_sec": 752.6,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 216,
+      "loss": 0.019687,
+      "lr": 6.1164712100253e-05,
+      "grad_norm": 0.622,
+      "tokens_per_sec": 752.8,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 217,
+      "loss": 0.013543,
+      "lr": 5.983782790754623e-05,
+      "grad_norm": 0.5954,
+      "tokens_per_sec": 752.8,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 218,
+      "loss": 0.014114,
+      "lr": 5.852189915909864e-05,
+      "grad_norm": 0.5274,
+      "tokens_per_sec": 752.8,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 219,
+      "loss": 0.023238,
+      "lr": 5.72170857510586e-05,
+      "grad_norm": 4.4453,
+      "tokens_per_sec": 752.9,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 220,
+      "loss": 0.004833,
+      "lr": 5.592354622896944e-05,
+      "grad_norm": 0.2716,
+      "tokens_per_sec": 752.6,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.01297050923538661,
+      "grad_norm/k_proj": 0.014008658010438742,
+      "grad_norm/v_proj": 0.029719126956979328,
+      "grad_norm/o_proj": 0.030221851573852297,
+      "grad_norm/gate_proj": 0.01219642648371861,
+      "grad_norm/up_proj": 0.015212930779806892,
+      "grad_norm/down_proj": 0.030448867933544496,
+      "ternary_flip_rate": 0.002081773394630069
+    },
+    {
+      "step": 221,
+      "loss": 0.021593,
+      "lr": 5.4641437768504824e-05,
+      "grad_norm": 1.1109,
+      "tokens_per_sec": 752.6,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 222,
+      "loss": 0.026499,
+      "lr": 5.337091615637038e-05,
+      "grad_norm": 1.0327,
+      "tokens_per_sec": 752.7,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 223,
+      "loss": 0.005629,
+      "lr": 5.211213577137469e-05,
+      "grad_norm": 0.3886,
+      "tokens_per_sec": 752.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 224,
+      "loss": 0.043871,
+      "lr": 5.086524956567084e-05,
+      "grad_norm": 0.8674,
+      "tokens_per_sec": 752.5,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 225,
+      "loss": 0.041239,
+      "lr": 4.963040904617131e-05,
+      "grad_norm": 1.6387,
+      "tokens_per_sec": 752.6,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 226,
+      "loss": 0.002308,
+      "lr": 4.840776425613886e-05,
+      "grad_norm": 0.0924,
+      "tokens_per_sec": 752.7,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 227,
+      "loss": 0.015154,
+      "lr": 4.719746375695505e-05,
+      "grad_norm": 0.6436,
+      "tokens_per_sec": 752.7,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 228,
+      "loss": 0.00677,
+      "lr": 4.599965461006872e-05,
+      "grad_norm": 0.4262,
+      "tokens_per_sec": 752.8,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 229,
+      "loss": 0.017943,
+      "lr": 4.481448235912671e-05,
+      "grad_norm": 0.6309,
+      "tokens_per_sec": 752.8,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 230,
+      "loss": 0.010499,
+      "lr": 4.364209101228941e-05,
+      "grad_norm": 0.5304,
+      "tokens_per_sec": 752.5,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.0834464161236348,
+      "grad_norm/k_proj": 0.079361609408472,
+      "grad_norm/v_proj": 0.12436074882607402,
+      "grad_norm/o_proj": 0.12349978534158645,
+      "grad_norm/gate_proj": 0.058799392249159976,
+      "grad_norm/up_proj": 0.07885999320461469,
+      "grad_norm/down_proj": 0.09767407805906406,
+      "ternary_flip_rate": 0.001576430456978934
+    },
+    {
+      "step": 231,
+      "loss": 0.023941,
+      "lr": 4.2482623024732334e-05,
+      "grad_norm": 0.7956,
+      "tokens_per_sec": 752.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 232,
+      "loss": 0.029008,
+      "lr": 4.133621928133665e-05,
+      "grad_norm": 0.9665,
+      "tokens_per_sec": 752.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 233,
+      "loss": 0.035952,
+      "lr": 4.020301907957074e-05,
+      "grad_norm": 1.2904,
+      "tokens_per_sec": 752.5,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 234,
+      "loss": 0.008219,
+      "lr": 3.908316011256418e-05,
+      "grad_norm": 0.4829,
+      "tokens_per_sec": 752.6,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 235,
+      "loss": 0.013131,
+      "lr": 3.797677845237696e-05,
+      "grad_norm": 0.6099,
+      "tokens_per_sec": 752.6,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 236,
+      "loss": 0.012282,
+      "lr": 3.6884008533465575e-05,
+      "grad_norm": 0.4946,
+      "tokens_per_sec": 752.6,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 237,
+      "loss": 0.015728,
+      "lr": 3.580498313634831e-05,
+      "grad_norm": 0.5069,
+      "tokens_per_sec": 752.6,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 238,
+      "loss": 0.002945,
+      "lr": 3.473983337147118e-05,
+      "grad_norm": 0.2908,
+      "tokens_per_sec": 752.6,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 239,
+      "loss": 0.00702,
+      "lr": 3.3688688663276775e-05,
+      "grad_norm": 0.376,
+      "tokens_per_sec": 752.5,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 240,
+      "loss": 0.012215,
+      "lr": 3.265167673447851e-05,
+      "grad_norm": 0.4868,
+      "tokens_per_sec": 752.1,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.035002061351542095,
+      "grad_norm/k_proj": 0.03605025110785468,
+      "grad_norm/v_proj": 0.06078937289939315,
+      "grad_norm/o_proj": 0.062075922336799726,
+      "grad_norm/gate_proj": 0.02832951262520695,
+      "grad_norm/up_proj": 0.03622914063192701,
+      "grad_norm/down_proj": 0.06006143719980252,
+      "ternary_flip_rate": 0.0012095496768043156
+    },
+    {
+      "step": 241,
+      "loss": 0.016703,
+      "lr": 3.162892359054098e-05,
+      "grad_norm": 0.8664,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 242,
+      "loss": 0.012426,
+      "lr": 3.0620553504369225e-05,
+      "grad_norm": 0.6088,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 243,
+      "loss": 0.013387,
+      "lr": 2.9626689001208843e-05,
+      "grad_norm": 0.6155,
+      "tokens_per_sec": 752.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 244,
+      "loss": 0.007951,
+      "lr": 2.8647450843757897e-05,
+      "grad_norm": 0.5913,
+      "tokens_per_sec": 752.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 245,
+      "loss": 0.005026,
+      "lr": 2.7682958017493278e-05,
+      "grad_norm": 0.3703,
+      "tokens_per_sec": 752.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 246,
+      "loss": 0.006687,
+      "lr": 2.6733327716213236e-05,
+      "grad_norm": 0.3631,
+      "tokens_per_sec": 752.5,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 247,
+      "loss": 0.004918,
+      "lr": 2.5798675327796993e-05,
+      "grad_norm": 0.4189,
+      "tokens_per_sec": 752.5,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 248,
+      "loss": 0.002385,
+      "lr": 2.4879114420184543e-05,
+      "grad_norm": 0.1903,
+      "tokens_per_sec": 752.5,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 249,
+      "loss": 0.015982,
+      "lr": 2.3974756727576883e-05,
+      "grad_norm": 0.6699,
+      "tokens_per_sec": 752.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 250,
+      "loss": 0.010799,
+      "lr": 2.3085712136859668e-05,
+      "grad_norm": 0.5107,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.029516783681566912,
+      "grad_norm/k_proj": 0.032357853218012385,
+      "grad_norm/v_proj": 0.07036640463460594,
+      "grad_norm/o_proj": 0.07282780488089546,
+      "grad_norm/gate_proj": 0.03365263410853776,
+      "grad_norm/up_proj": 0.04491707702034287,
+      "grad_norm/down_proj": 0.07241817536455573,
+      "ternary_flip_rate": 0.000889292217436291
+    },
+    {
+      "step": 251,
+      "loss": 0.013505,
+      "lr": 2.2212088674250956e-05,
+      "grad_norm": 0.6765,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 252,
+      "loss": 0.001402,
+      "lr": 2.1353992492174942e-05,
+      "grad_norm": 0.1103,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 253,
+      "loss": 0.001992,
+      "lr": 2.0511527856363912e-05,
+      "grad_norm": 0.183,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 254,
+      "loss": 0.015645,
+      "lr": 1.9684797133188863e-05,
+      "grad_norm": 0.7648,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 255,
+      "loss": 0.007016,
+      "lr": 1.887390077722117e-05,
+      "grad_norm": 0.4884,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 256,
+      "loss": 0.003381,
+      "lr": 1.8078937319026654e-05,
+      "grad_norm": 0.1942,
+      "tokens_per_sec": 752.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 257,
+      "loss": 0.000422,
+      "lr": 1.7300003353193114e-05,
+      "grad_norm": 0.0243,
+      "tokens_per_sec": 752.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 258,
+      "loss": 0.003407,
+      "lr": 1.6537193526593538e-05,
+      "grad_norm": 0.2439,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 259,
+      "loss": 0.006391,
+      "lr": 1.579060052688548e-05,
+      "grad_norm": 0.4247,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 260,
+      "loss": 0.007693,
+      "lr": 1.506031507124893e-05,
+      "grad_norm": 0.4438,
+      "tokens_per_sec": 752.1,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.03694878586402171,
+      "grad_norm/k_proj": 0.03643883223010465,
+      "grad_norm/v_proj": 0.08143604519834384,
+      "grad_norm/o_proj": 0.07715737871601214,
+      "grad_norm/gate_proj": 0.03756948443300438,
+      "grad_norm/up_proj": 0.04703017253769386,
+      "grad_norm/down_proj": 0.06553621886019169,
+      "ternary_flip_rate": 0.0006645406995500837
+    },
+    {
+      "step": 261,
+      "loss": 0.006693,
+      "lr": 1.4346425895363384e-05,
+      "grad_norm": 0.4394,
+      "tokens_per_sec": 752.1,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 262,
+      "loss": 0.006538,
+      "lr": 1.3649019742625623e-05,
+      "grad_norm": 0.3544,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 263,
+      "loss": 0.001552,
+      "lr": 1.2968181353609852e-05,
+      "grad_norm": 0.0728,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 264,
+      "loss": 0.000917,
+      "lr": 1.2303993455770945e-05,
+      "grad_norm": 0.0781,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 265,
+      "loss": 0.006204,
+      "lr": 1.1656536753392287e-05,
+      "grad_norm": 0.4127,
+      "tokens_per_sec": 752.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 266,
+      "loss": 0.005759,
+      "lr": 1.1025889917779735e-05,
+      "grad_norm": 0.3864,
+      "tokens_per_sec": 752.5,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 267,
+      "loss": 0.004057,
+      "lr": 1.041212957770225e-05,
+      "grad_norm": 0.3451,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 268,
+      "loss": 0.003077,
+      "lr": 9.815330310080887e-06,
+      "grad_norm": 0.2853,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 269,
+      "loss": 0.005257,
+      "lr": 9.235564630927195e-06,
+      "grad_norm": 0.2825,
+      "tokens_per_sec": 752.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 270,
+      "loss": 0.004993,
+      "lr": 8.672902986531854e-06,
+      "grad_norm": 0.3749,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.02601527824662345,
+      "grad_norm/k_proj": 0.029510401909813994,
+      "grad_norm/v_proj": 0.05808687197361296,
+      "grad_norm/o_proj": 0.05906370579857425,
+      "grad_norm/gate_proj": 0.029844241922547126,
+      "grad_norm/up_proj": 0.03914872426010586,
+      "grad_norm/down_proj": 0.05651413018898298,
+      "ternary_flip_rate": 0.000394439697265625
+    },
+    {
+      "step": 271,
+      "loss": 0.010845,
+      "lr": 8.127413744904804e-06,
+      "grad_norm": 0.7336,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 272,
+      "loss": 0.002039,
+      "lr": 7.599163187468111e-06,
+      "grad_norm": 0.1274,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 273,
+      "loss": 0.002904,
+      "lr": 7.0882155010021646e-06,
+      "grad_norm": 0.2562,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 274,
+      "loss": 0.000738,
+      "lr": 6.594632769846353e-06,
+      "grad_norm": 0.0565,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 275,
+      "loss": 0.001281,
+      "lr": 6.118474968355525e-06,
+      "grad_norm": 0.0946,
+      "tokens_per_sec": 752.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 276,
+      "loss": 0.004418,
+      "lr": 5.659799953612438e-06,
+      "grad_norm": 0.3364,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 277,
+      "loss": 0.002805,
+      "lr": 5.218663458397715e-06,
+      "grad_norm": 0.2538,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 278,
+      "loss": 0.001437,
+      "lr": 4.7951190844177976e-06,
+      "grad_norm": 0.0973,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 279,
+      "loss": 0.001801,
+      "lr": 4.389218295792002e-06,
+      "grad_norm": 0.1498,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 280,
+      "loss": 0.003779,
+      "lr": 4.001010412799138e-06,
+      "grad_norm": 0.2539,
+      "tokens_per_sec": 752.0,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.022934189331745,
+      "grad_norm/k_proj": 0.02587321054815888,
+      "grad_norm/v_proj": 0.053637815988031155,
+      "grad_norm/o_proj": 0.054198568615821306,
+      "grad_norm/gate_proj": 0.026807273413221443,
+      "grad_norm/up_proj": 0.036328417794745646,
+      "grad_norm/down_proj": 0.04859835977215559,
+      "ternary_flip_rate": 0.0002277601332891555
+    },
+    {
+      "step": 281,
+      "loss": 0.006754,
+      "lr": 3.6305426058846565e-06,
+      "grad_norm": 0.4099,
+      "tokens_per_sec": 752.0,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 282,
+      "loss": 0.001155,
+      "lr": 3.2778598899291465e-06,
+      "grad_norm": 0.1243,
+      "tokens_per_sec": 752.1,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 283,
+      "loss": 0.002783,
+      "lr": 2.9430051187785962e-06,
+      "grad_norm": 0.2199,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 284,
+      "loss": 0.001693,
+      "lr": 2.6260189800372755e-06,
+      "grad_norm": 0.2032,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 285,
+      "loss": 0.0004,
+      "lr": 2.3269399901239215e-06,
+      "grad_norm": 0.0264,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 286,
+      "loss": 0.002034,
+      "lr": 2.0458044895916513e-06,
+      "grad_norm": 0.1562,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 287,
+      "loss": 0.002228,
+      "lr": 1.7826466387122595e-06,
+      "grad_norm": 0.1387,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 288,
+      "loss": 0.003984,
+      "lr": 1.5374984133254887e-06,
+      "grad_norm": 0.1427,
+      "tokens_per_sec": 752.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 289,
+      "loss": 0.000603,
+      "lr": 1.3103896009537207e-06,
+      "grad_norm": 0.0541,
+      "tokens_per_sec": 752.4,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 290,
+      "loss": 0.003597,
+      "lr": 1.101347797182539e-06,
+      "grad_norm": 0.3103,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.036196530397879505,
+      "grad_norm/k_proj": 0.03580620764797463,
+      "grad_norm/v_proj": 0.07400831723218912,
+      "grad_norm/o_proj": 0.06893265254426417,
+      "grad_norm/gate_proj": 0.03162707120428483,
+      "grad_norm/up_proj": 0.040671180946908005,
+      "grad_norm/down_proj": 0.05695683155519189,
+      "ternary_flip_rate": 7.144610087076823e-05
+    },
+    {
+      "step": 291,
+      "loss": 0.004208,
+      "lr": 9.103984023075772e-07,
+      "grad_norm": 0.2102,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 292,
+      "loss": 0.001315,
+      "lr": 7.375646182482875e-07,
+      "grad_norm": 0.1669,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 293,
+      "loss": 0.001401,
+      "lr": 5.828674457286131e-07,
+      "grad_norm": 0.1275,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 294,
+      "loss": 0.000766,
+      "lr": 4.4632568172527916e-07,
+      "grad_norm": 0.052,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 295,
+      "loss": 0.000123,
+      "lr": 3.2795591718381975e-07,
+      "grad_norm": 0.0097,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 296,
+      "loss": 0.000429,
+      "lr": 2.2777253500257386e-07,
+      "grad_norm": 0.0372,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 297,
+      "loss": 0.004665,
+      "lr": 1.4578770828511664e-07,
+      "grad_norm": 0.3521,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 298,
+      "loss": 0.006132,
+      "lr": 8.201139886109264e-08,
+      "grad_norm": 0.2315,
+      "tokens_per_sec": 752.2,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 299,
+      "loss": 0.003787,
+      "lr": 3.6451356075817285e-08,
+      "grad_norm": 0.2713,
+      "tokens_per_sec": 752.3,
+      "peak_vram_gb": 11.87
+    },
+    {
+      "step": 300,
+      "loss": 0.002684,
+      "lr": 9.113115848546903e-09,
+      "grad_norm": 0.2883,
+      "tokens_per_sec": 752.1,
+      "peak_vram_gb": 11.87,
+      "grad_norm/q_proj": 0.02205997770498801,
+      "grad_norm/k_proj": 0.02149307289383309,
+      "grad_norm/v_proj": 0.03966826556824484,
+      "grad_norm/o_proj": 0.03894808864498978,
+      "grad_norm/gate_proj": 0.019047963369001136,
+      "grad_norm/up_proj": 0.023365321186625362,
+      "grad_norm/down_proj": 0.03819180972079292,
+      "ternary_flip_rate": 1.5767415364583335e-05
+    }
+  ]
+}
